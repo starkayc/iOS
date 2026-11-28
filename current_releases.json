@@ -18,7 +18,7 @@
   },
   "ARMSX2": {
     "release_type": "any",
-    "version": "iOSv2.6.1"
+    "version": "nightly-20261128"
   },
   "BCD": {
     "release_type": "any",
@@ -164,7 +164,7 @@
   },
   "WQFiles": {
     "release_type": "stable",
-    "version": "0.9.30"
+    "version": "0.9.31"
   },
   "Wrath": {
     "release_type": "stable",
