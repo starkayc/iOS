@@ -8,6 +8,71 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "ARMSX2",
+      "bundleIdentifier": "com.armsx2.ios.nightly",
+      "developerName": "ARMSX2",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.armsx2.ios.nightly.png",
+      "localizedDescription": "ARMSX2 - The Playstation 2 Emulator for ARM64 Platforms",
+      "subtitle": "",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/ARMSX2.nig-20261128.ipa",
+          "size": 41401943,
+          "version": "20261128",
+          "buildVersion": "261",
+          "date": "2026-11-28T18:40:59Z",
+          "minOSVersion": "17.4",
+          "localizedDescription": "Automated nightly build for community testing (unsigned).\n\nEvery download is named ARMSX2-nightly-DATE-COMMIT-PLATFORM, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n• macOS arm64: macOS-arm64.tar.xz\n• Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n• Windows arm64: Windows-arm64.zip\n• RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n• Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n• Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n• iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n• Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n• iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\nWhat's new\n• iOS(fix): fixed airplay on iOS 27+\n• Credit katsanva in code for PR #1069\n• GS: guard copy road, DATE chain, and hash cache limits against deferred scratch copies\n• GS: defer plain scratch copies and cache derived mip steps\n• Android: a row a game doesn't show keeps its place in the first tab's order\n• Shader Resolution: 67 percent by default on Android, as on ARMSX3\n• Shader Resolution: the RetroArch shader chain at 100, 75, 67 or 50 percent of full size\n• Android: RetroPoints by RetroAchievements' own name\n• Android: a row dragged in the arrange view follows the finger\n• Android: saves stay in their card, the menu reopens at its scroll, a dragged row stays put, RA key without a sync\n• Android: slider arrows, a reorderable first tab, peek, swipe between tabs, disc choices, Vertical Stretch, RetroPoints\n• Android: accept typed VIEW intents from launchers\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261126...c727c2d13c973a8144cf5abfb553b060d0c90d01"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "ARMSX2 uses local network access for PS2 online play through DEV9 sockets.",
+          "NSMotionUsageDescription": "ARMSX2 uses device motion to control the emulated right analog stick when Gyroscope Camera is enabled."
+        }
+      },
+      "version": "20261128",
+      "versionDate": "2026-11-28T18:40:59Z",
+      "size": 41401943,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/ARMSX2.nig-20261128.ipa"
+    },
+    {
+      "name": "WQ Files",
+      "bundleIdentifier": "cz.kolbi.wqfiles",
+      "developerName": "kolbicz",
+      "iconURL": "https://starkayc.github.io/iOS/icons/cz.kolbi.wqfiles.png",
+      "localizedDescription": "File browser, app data manager and cache cleaner for iOS 26 and 27 (worse_query, no jailbreak)",
+      "subtitle": "File browser, app data manager and cache cleaner for iOS 26…",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.31.ipa",
+          "size": 2291693,
+          "version": "0.9.31",
+          "buildVersion": "116",
+          "date": "2026-11-28T15:25:42Z",
+          "minOSVersion": "26.0",
+          "localizedDescription": "Requires: iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. Not supported: iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see Tested devices.\nNeeds: a sideloading tool that keeps the App Group entitlement; see Signing in the README.\n\nWorse Query Files 0.9.31\n\nChange permissions in Get Info, Import as Backup works on iOS 27.2.1, and a clearer \"Backup was edited\" warning.\n\nNew\n\n• Change permissions: in the file browser, long-press an item → Get Info → tap Permissions. Turn Read, Write and Execute on or off for Owner, Group and Everyone, or tap the top row and type a value like 644 or 755.\n• Taking read or write away from the owner (or execute, for a folder) asks first: the app the item belongs to, and WQ Files itself, may no longer be able to use it.\n• Only the owner of an item can change its permissions, so most system files can't be changed; WQ Files says so.\n• Links, app containers, the folders above them, and WQ Files' backups are never changed. Where the file browser is read-only, the Permissions row is too.\n• \"Backup was edited\" names the files: new app backups keep a list of their files. When a backup no longer matches what was saved, the warning names up to three files per folder that were changed, removed or added, and the Log lists all of them with their sizes. Backups made with earlier versions have no list, so the warning says that instead.\n\nFixed\n\n• Import as Backup on iOS 27.2.1 (#72): every import of an Apps Manager backup (and of any ZIP holding an app's container metadata file) failed with \"Operation not permitted\", because iOS refuses to create a file with that name. WQ Files now unpacks it under another name and still uses it to check that the backup belongs to the app you tapped.\n• No message after an import (#72): when an import finished while the Files sheet was still closing, its result (success or error) was never shown, so nothing seemed to happen. The message now appears once the sheet has closed.\n\nKnown issue\n\n• Import as Backup → Folder still doesn't return the picked folder on some devices (#72). Picking a ZIP or .adbk file with File works.\n\nCredit\n\nNew design: GpGp700. Sandbox technique: worse_query by Taj C (forcequit). Container enumeration: KAMUI by murk-sus. Resumable scans: hhh2210. Custom inspectors idea: deltaII. Translations: iosrxwy and FrogTool (Simplified Chinese), kinboy56 (Japanese), hfip (Arabic), hooray804 (Korean), Reinascape (Russian), romlayvn-93 (Vietnamese), buraakkcayir (Turkish review). Thanks to truongtv22 for tracking down the Import as Backup failure on device and for the first fix (#79), and to everyone who sent screenshots and Logs. GPL-3.0-or-later.\n\nSHA-256 of WQFiles.ipa: ea22834e373c020305f639b6ca683ddf45a813963a9f47652096b5f517d48db8"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Wi-Fi Sharing lets browsers on your network open the folder you share."
+        }
+      },
+      "version": "0.9.31",
+      "versionDate": "2026-11-28T15:25:42Z",
+      "size": 2291693,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.31.ipa"
+    },
+    {
       "name": "Get More Ram",
       "bundleIdentifier": "com.aigch.nmsl",
       "developerName": "hugeBlack",
@@ -32,39 +97,6 @@
       "versionDate": "2026-11-27T16:35:48Z",
       "size": 2449921,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Get-More-Ram.pre-f9f483b.ipa"
-    },
-    {
-      "name": "WQ Files",
-      "bundleIdentifier": "cz.kolbi.wqfiles",
-      "developerName": "kolbicz",
-      "iconURL": "https://starkayc.github.io/iOS/icons/cz.kolbi.wqfiles.png",
-      "localizedDescription": "File browser, app data manager and cache cleaner for iOS 26 and 27 (worse_query, no jailbreak)",
-      "subtitle": "File browser, app data manager and cache cleaner for iOS 26…",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.30.ipa",
-          "size": 2268148,
-          "version": "0.9.30",
-          "buildVersion": "115",
-          "date": "2026-11-26T11:23:07Z",
-          "minOSVersion": "26.0",
-          "localizedDescription": "Requires: iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. Not supported: iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see Tested devices.\nNeeds: a sideloading tool that keeps the App Group entitlement; see Signing in the README.\n\nWorse Query Files 0.9.30\n\nShortcuts actions, and a round of fixes after a full review of the code: safer restores and imports, fewer hangs, and faster lists.\n\nNew\n\n• Shortcuts actions: WQ Files now adds actions to the Shortcuts app, for shortcuts and automations.\n• Files: List Folder, Get File, Save File, Copy, Move, Rename, New Folder and Delete. They take full paths and work in any app's container, like the file browser.\n• Apps: Clean App Caches and Back Up App Data, by bundle identifier. Clean App Caches also takes the identifier of an app extension, as the Cache Cleaner lists them.\n• List Folder and Get File always work. Everything that changes files needs Settings → Allow Shortcuts to Change Files, which is off until you turn it on. Deleting and cleaning also need Allow Deleting.\n• The actions follow the app's rules: deleted files go to Recently Deleted, a replaced file is kept in Backups, and nothing is replaced by accident: Copy and Save File give \"Name 2\" for a name that is taken, and Move, Rename and New Folder refuse it.\n• An action that had to wait more than 20 seconds because WQ Files was busy is not run, so nothing is changed after Shortcuts has reported a failure.\n• Most action names and descriptions in the Shortcuts app are in English for now.\n• See Shortcuts in the README.\n• Cache Cleaner: the long-press menu of an app has Copy Bundle ID, handy for the Shortcuts actions.\n\nFixed\n\nFiles and folders\n\n• Sort by Size: when folder sizes finished measuring, the list was put in the new order but the rows on screen weren't. A tap, a swipe to delete or the long-press menu could then act on a different item than the row showed. The rows follow the order now.\n• Folder sizes after an error: after pulling down on a folder that first couldn't be listed, sizes were not measured until you left and came back.\n• Folders with é, ü, Korean or similar characters in their path could leave the access cache stuck, so every folder was refused until Settings → Reset Access Cache. They open normally now, and a cache that is already stuck is repaired on its own.\n• Folders WQ Files couldn't open were sometimes reported as cleaned or deleted, with nothing removed. They are reported as not accessible.\n• Pictures over 4 MB showed cut off, or as a hex dump. They are read whole and scaled down for viewing.\n• Alphabet index with Folders on Top listed its letters out of order in folders that hold both folders and files.\n• Container roots and WQ Files' own backup folders could be moved or renamed in the file browser. They are refused, as deleting them already was.\n• Renaming, moving or uploading a file to a -wal or -journal name next to a database another app has open is refused, as creating one already was.\n• Importing several files with Keep Both: when a database got a new name (\"db 2.sqlite\"), its -wal and -shm files kept their old names and landed next to the database that was already there, which could damage it. They now get the same new name.\n\nApps and backups\n\n• Import as Backup: on some devices nothing could be selected in the Files sheet (#72). It now asks first whether you want to pick a file or a folder, and writes to the Log what the Files sheet returned.\n• An interrupted restore that can't be undone (the app was removed or reinstalled since, or its safety backup was deleted) blocked every restore of every app, with the same message at each launch. It is closed with a note that says where the data from before is.\n• Imported backups with only Documents or only Library: restoring one emptied the other folder of the app. It is left as it is now, and the import says when a folder is missing.…"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.security.application-groups"
-        ],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "Wi-Fi Sharing lets browsers on your network open the folder you share."
-        }
-      },
-      "version": "0.9.30",
-      "versionDate": "2026-11-26T11:23:07Z",
-      "size": 2268148,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.30.ipa"
     },
     {
       "name": "ARMSX2",
@@ -165,38 +197,6 @@
       "versionDate": "2026-11-25T12:47:58Z",
       "size": 231480629,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.721.ipa"
-    },
-    {
-      "name": "ARMSX2",
-      "bundleIdentifier": "com.armsx2.ios.nightly",
-      "developerName": "ARMSX2",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.armsx2.ios.nightly.png",
-      "localizedDescription": "ARMSX2 - The Playstation 2 Emulator for ARM64 Platforms",
-      "subtitle": "",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/ARMSX2.nig-20261124.ipa",
-          "size": 41101991,
-          "version": "20261124",
-          "buildVersion": "260",
-          "date": "2026-11-25T00:49:03Z",
-          "minOSVersion": "17.4",
-          "localizedDescription": "Automated nightly build for community testing (unsigned).\n\nEvery download is named ARMSX2-nightly-DATE-COMMIT-PLATFORM, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n• macOS arm64: macOS-arm64.tar.xz\n• Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n• Windows arm64: Windows-arm64.zip\n• RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n• Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n• Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n• iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n• Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n• iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\nWhat's new\n• iOS: skip the indentation commit in git blame\n• Translations: the MaliSX2 driver notice in all 19 languages\n• Android: regenerate the PGO profile on the source with the VU1 chunk store and the EE two-issue timing model\n• microVU: the program memory bound is 192 MiB\n• VU1 chunk store: a lookup that installs a body writes no log line\n• VU AOT: a routine keeps up to 32 tiered bodies\n• VU AOT: a routine's finished jobs wait for their own copies\n• VU AOT: a tiered body taken in at a copy leaves its root's job for a copy outside it\n• VU1 chunk store: a routine brings back as many of the tier's bodies as a head keeps\n• VU1 chunk store: only a copy whose tiered body cannot be placed asks at its first run\n• VU1 chunk store: a routine brings back the 16 plain bodies used last\n• VU1 chunk store: print its counters at each reset, and count the first tiered placement since the reset\n• VU AOT: the tier's state goes in the chunk store's pack, and sidecar records go\n• VU1: the chunk store's pack replaces program images\n• VU1 chunk store: keep its bodies in the program cache's pack\n• VU1 chunk store: the skipped count includes the compiles of bail targets\n• VU AOT: a job always takes the port's first pass of its root\n• VU1 chunk store: delete the retire path for a change of options\n• microVU: delete the VU1 lookup shift test hook\n• VU AOT: delete the live tier's body hook\n• Tests: the VU AOT tier's job and tripwire bookkeeping of a routine's copies\n• VU1 chunk store: keep the 16 plain bodies of a root used last\n• microVU: reset when the programs and their blocks hold 96 MiB\n• VU AOT: a tier-up job scans its micro image for sticky readers\n• VU AOT: count a compiling dispatch with the state it searched with\n• microVU: IbitHack Imm11 of LQ, SQ, ILW and ISW in one sbfx\n• microVU: VU1 IbitHack immediates load from the placement's micro memory\n• VU1 chunk store: tests for IbitHack reads across the top and below the root\n• Tests: run the T-bit end tests on VU1 as well as VU0\n• microVU: placed copies of a VU1 chunk share the jump tables of its code\n• VU AOT: a finished job waits for a copy that needs it, and the jump path does not ask again at once\n• VU AOT: close four holes in the tier's bookkeeping of a routine's copies\n• VU AOT: delete the sidecar format\n• VU AOT: the tier-up log line gives the routine's jump entries too\n• VU AOT: a routine's regions are built once and shared by every copy\n• microVU: a VU1 JR or JALR takes its block from the placement's slot\n• Tests: compare BAL and JALR link values and TPC whole in the chunk store and reload tests\n• microVU: keep compiled VU1 chunks by what the compiler read, and install them instead of compiling again\n• microVU: VU1 code reaches its blocks and its links out of a chunk through placement slots\n• microVU: VU1 code takes its micro-memory addresses from a root…"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "ARMSX2 uses local network access for PS2 online play through DEV9 sockets.",
-          "NSMotionUsageDescription": "ARMSX2 uses device motion to control the emulated right analog stick when Gyroscope Camera is enabled."
-        }
-      },
-      "version": "20261124",
-      "versionDate": "2026-11-25T00:49:03Z",
-      "size": 41101991,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/ARMSX2.nig-20261124.ipa"
     },
     {
       "name": "Debrify",
