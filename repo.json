@@ -8,6 +8,42 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "BCD",
+      "bundleIdentifier": "com.thebcd69.bcd",
+      "developerName": "thebcd69",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.thebcd69.bcd.png",
+      "localizedDescription": "BCD: Windows games on iPhone and iPad. Steam and GOG built in.",
+      "subtitle": "BCD: Windows games on iPhone and iPad. Steam and GOG built…",
+      "tintColor": "3c94fc",
+      "category": "games",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.724.ipa",
+          "size": 236294165,
+          "version": "0.1.724",
+          "buildVersion": "724",
+          "date": "2026-11-30T09:42:15Z",
+          "minOSVersion": "18.0",
+          "localizedDescription": "BCD can put the game on an external display while keeping the controls on your device. This release also fixes specific shutdown and startup failures in Reignbreaker, Slay the Spire 2, Unravel and Trine 2, and adds new Auto-Tune options based on the logs players sent.\n\nTV and external displays\n\n• Connect through AirPlay or a cable and start a game. When iOS provides BCD with an external display, BCD puts the game picture on that screen and keeps the touch controls and session menus on your iPhone or iPad. The picture uses the external screen's bounds and your Aspect & scaling setting.\n• Touch input on your device works as a trackpad for the game on the other screen. A connected mouse uses device-side pointer mapping while the picture is on the external display.\n• If the external display disconnects mid-game, the picture moves back to the device. When the game ends, iOS can return to mirroring.\n• To keep regular mirroring during games, choose Mirror the device under Settings › All settings › External display or TV, or set tv-output = mirror in bcd.cfg. The setting is read when the display connects.\n\nGame and launcher fixes\n\n• Reignbreaker. BCD returns to the library when the game exits normally and the system Dock host subsequently crashes during shutdown and stays down. The game and the host are checked separately so a running game keeps its session.\n• Slay the Spire 2. Fixed a reservation bug in the pool-window-cut option. The temporary reservation now stops before the chosen address, leaving room for the JIT pool.\n• Unravel and the EA app. When the EA service's 64-bit child fails to map its Windows runtime under BCD's advisory address limit, BCD can retry above that limit if the optional hook zone is disabled.\n• Trine 2 on Epic Games. The signed-in launcher reads the effective Auto-Tune settings before deciding whether to hold BCD Host for the game start. This makes the host-start option take effect when supplied by Auto-Tune.\n• Grand Theft Auto V Enhanced. For local starts using the Rockstar services option, BCD writes the services batch with the effective game settings before starting Wine.\n• Sword Art Online: Integral Factor. Wine can complete a memory protection change when a DLL export name is outside readable memory.\n• Risk of Rain 2. The source-built Direct3D 11 renderer skips draws that depend on a graphics pipeline Metal failed to create.\n• DELTARUNE. BCD Dock measures the executable window in the selected Steam installation.\n\nAuto-Tune compatibility options\n\nAuto-Tune offers these settings when it sees the matching failure. Each option applies to the game when enabled.\n\n| Game or launcher | What Auto-Tune can try |\n| --- | --- |\n| F1 2020 in Direct3D 12 | d3d12-make-resident = 1 can acknowledge supported, already-backed resources when the game keeps calling MakeResident before its first frame. |\n| Cyberpunk 2077 | oversize-reserve-spread = 1 can move an overlapping 32 GiB reservation beyond the earlier 16 GiB range. The pipeline-library setting is offered separately when startup stalls in CreatePipelineLibrary. |\n| Dead or Alive 4 | Enable AVX emulation when its runtime tries to execute an AVX instruction with AVX disabled. |\n| Borderlands 2 | Try emulated Direct3D 9 when the native launcher exhausts its 32-bit address space. |\n| The EA app | Try a split JIT pool or retry the second pool region, depending on which allocation failed. |\n| Tape to Tape and Spyro Reignited Trilogy | Keep compatible x64 images in their original mappings when image copies are filling the JIT pool. |\n| The Elder Scrolls III: Morrowind | Try the Direct3D 8 path through Direct3D 9 when Wine cannot create the game's OpenGL context. |\n| Trails in the Sky demo | Supply a virtual display path when the launch produced an empty display list and a one-pixel window. |\n| ARC Raiders | Make Wine's optional Windows Installer libraries available when the startup loader needs them. |…"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "BCD uses the local network to pair with this device for JIT, without a computer, and, if you turn it on in Settings, to download Steam games from a PC on this network or to send the live log to your own devices on this Wi-Fi.",
+          "NSPhotoLibraryAddUsageDescription": "BCD saves the screenshots you take in a game to your photo library. It never reads your photos."
+        }
+      },
+      "version": "0.1.724",
+      "versionDate": "2026-11-30T09:42:15Z",
+      "size": 236294165,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.724.ipa"
+    },
+    {
       "name": "ARMSX2",
       "bundleIdentifier": "com.armsx2.ios.nightly",
       "developerName": "ARMSX2",
@@ -161,42 +197,6 @@
       "versionDate": "2026-11-25T22:41:34Z",
       "size": 22247678,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/RyukSign.rel-4.2.0.ipa"
-    },
-    {
-      "name": "BCD",
-      "bundleIdentifier": "com.thebcd69.bcd",
-      "developerName": "thebcd69",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.thebcd69.bcd.png",
-      "localizedDescription": "BCD: Windows games on iPhone and iPad. Steam and GOG built in.",
-      "subtitle": "BCD: Windows games on iPhone and iPad. Steam and GOG built…",
-      "tintColor": "3c94fc",
-      "category": "games",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.721.ipa",
-          "size": 231480629,
-          "version": "0.1.721",
-          "buildVersion": "721",
-          "date": "2026-11-25T12:47:58Z",
-          "minOSVersion": "18.0",
-          "localizedDescription": "BCD is in alpha: an early stage of development, before beta. Many games run, many do not yet, and things can break between builds. When a game fails, please send a log.\n\nEverything new in this release is experimental and has been tried on only a few devices so far. It may work great on yours, or it may not work at all. Either way, a log helps a lot.\n\nTried a game on an earlier build? Reset its settings first. On the game's page: Options › Recommended settings › Reset to Recommended. The recommended list changed for 17 games in this release.\n\nThis build brings everything since 0.1.712:\n• a fix for the launch crash on the iOS 27.2 beta;\n• Steam Cloud saves that games could not see;\n• a round of fixes from the logs you sent and from the #game-reports channel;\n• LiveContainer 3.8.14 support for the built-in JIT helper;\n• live logs over Wi-Fi;\n• an option to see the game's cursor in Mouse-look;\n• a fix for bcd.cfg losing every setting over one odd character, fixes for videos in 32-bit games and two new switches that save CPU time.\n\nFixed: the launch crash on the iOS 27.2 beta\n\n0.1.712 crashed at once on the iOS 27.2 beta when a Steam account was signed in. Two of Apple's date comparisons are new in iOS 27.2, and the beta says it is 27.2 without having them yet. BCD now compares dates in a way that gives the same result on every iOS. The build now also fails on my build Mac if a new call of that kind ever comes in.\n\nSteam Cloud: saves the game could not see (changed default)\n\nSome games keep their saves through Steam Cloud's own interface: The Binding of Isaac, Don't Starve and Slay the Spire 2, for example. Players reported \"no cloud saves\" in such games. BCD downloaded the files, but the game started a new profile.\n\n• Why: in a BCD Dock session such a game sees only the files Valve's client lists in its own file list (remotecache.vdf). BCD downloaded your saves next to that list but did not add them to it. The game saw no saves, started a new profile, and that new profile could later be uploaded over the old one.\n• What changed: after each comparison, before the game starts, BCD now writes Valve's list when a save that is the same on the device and in the cloud is missing from it. A game whose list already names its saves, and a game with no such saves, gets no write. The rewrite existed before, but it was off.\n• Going back: in Settings › All settings, env.MADEIRA_STEAM_CLOUD_REMOTECACHE (Steam Cloud: Valve's client's file list) offers three choices:\n• When a save is missing from it (the new default);\n• After every comparison;\n• Never (as before).\n• Not covered: games that keep their saves in their own folders through Steam's automatic cloud (Cult of the Lamb, for example). If yours lost its save, please send the log of a start right after you see the empty save.\n• The log now counts, at each comparison, how many saves the list names and how many it misses. It counts only and names no files.\n\nFixed in games (from the logs you sent and #game-reports)\n\nEach was made from a log and checked by tests on a Mac.\n\n• Cyberpunk 2077 now gets far: on one 12 GB iPhone it played for one to two minutes at about 30 FPS. Then Metal ended it for a blend setting it does not allow on a second render target. BCD now builds such a pipeline without that blend.\n• The Binding of Isaac: Repentance+ still crashed with the 32-bit memory settings that 0.1.712 put in its recommended settings: the game's memory library asks for memory without naming an upper limit, and the settings only looked at requests that name one. Such a request now also stays inside the game's own part of the address space.\n• Hitman: Blood Money stopped in its start-up code every time (14 logs). Its recommended settings now make BCD's translator check every instruction against the program's current bytes (env.FEX_SMCCHECKS = full). It is slower.…"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.developer.kernel.extended-virtual-addressing",
-          "com.apple.developer.kernel.increased-memory-limit",
-          "get-task-allow"
-        ],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "BCD uses the local network to pair with this device for JIT, without a computer, and, if you turn it on in Settings, to download Steam games from a PC on this network or to send the live log to your own devices on this Wi-Fi.",
-          "NSPhotoLibraryAddUsageDescription": "BCD saves the screenshots you take in a game to your photo library. It never reads your photos."
-        }
-      },
-      "version": "0.1.721",
-      "versionDate": "2026-11-25T12:47:58Z",
-      "size": 231480629,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.721.ipa"
     },
     {
       "name": "Debrify",
