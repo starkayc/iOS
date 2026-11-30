@@ -1,7 +1,7 @@
 {
   "Aidoku": {
     "release_type": "stable",
-    "version": "0.9-4"
+    "version": "0.9.1"
   },
   "AirCard": {
     "release_type": "stable",
@@ -99,7 +99,7 @@
   },
   "NeoFreeBird": {
     "release_type": "stable",
-    "version": "7.3.1",
+    "version": "7.4.0",
     "asset_pattern": "sideloaded-Twitter"
   },
   "Nuvio": {
@@ -164,7 +164,7 @@
   },
   "WQFiles": {
     "release_type": "stable",
-    "version": "0.9.31"
+    "version": "0.9.32"
   },
   "Wrath": {
     "release_type": "stable",
