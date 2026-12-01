@@ -8,6 +8,81 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "Andarium",
+      "bundleIdentifier": "com.imxieyi.andarium",
+      "developerName": "imxieyi",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.imxieyi.andarium.png",
+      "localizedDescription": "Run real Linux kernel natively on iOS",
+      "subtitle": "",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Kernarium.rel-andarium-1.2.ipa",
+          "size": 1269242800,
+          "version": "1.2",
+          "buildVersion": "19",
+          "date": "2026-12-01T15:01:20Z",
+          "minOSVersion": "26.0",
+          "localizedDescription": "What's new\n• Screen area: Android now fills the whole screen by default. Choose Safe area, Extend to bottom or Whole screen under Screen area on Home.\n• JIT: JIT now turns on by itself when StikDebug attaches: on iPhone and iPad, tap Turn on JIT in Performance on Home. JIT improves CPU performance by more than 100% while reducing host load by about 5%. 32-bit apps run much slower with JIT, so leave JIT off if you use them. JIT is optional and experimental.\n• Keep media playing: music and podcasts now keep playing after you leave Andarium, with controls on the Lock Screen and in the Dynamic Island. It is the default choice under Background on Home. Other apps and games still pause.\n• Picture in Picture: on iPhone and iPad, Android can now keep running in a small window while you use other apps. Choose Picture in Picture under Background on Home.\n• Send feedback: email the developer from the Info menu on Home, or from Settings while the virtual machine runs, with screenshots and a bug report if you like.\n• Fixes and improvements:\n• Android starts and reopens apps about 10% faster than in 1.1 (without JIT)\n• The side keys now fade when idle, and Settings sets how much\n• When Android asks for the location while Location is off, a notice offers to turn it on\n• Home now warns when Andarium was installed without the Increased Memory Limit capability\n• With root on, Home can start Android in safe mode and reinstall the Magisk app\n• A terminal app on the device can now connect to ADB over network\n• Fixed Android failing to start on some devices with iOS 26\n• Fixed some 32-bit apps closing as soon as they open\n• Fixed Android losing the location while the device stays still\n\nThanks to the contributors of #30 (whole screen on a folding iPhone), #31 (side keys that fade) and #72 (starting on iOS 26).\n\nSideloading\nYou can sideload the app with AltStore or SideStore. Add this source there to get updates:\n\nhttps://raw.githubusercontent.com/imxieyi/Kernarium/main/sideload/source.json\n\nSee the Sideloading page for the steps, the requirements and the memory capabilities.\n\nPrebuilt artifacts\n• android-6.18-…-order3-fix-d1.tar.gz: the accepted Android kernel bundle. Extract it into .build/kernel/artifacts/.\n• lineage24-…-r33.tar.gz: the accepted Android system release.\n• lineage24-…-r33-aot.tar.gz: the AOT artifact of that release. Extract both anywhere, then run android/lineage-24/tools/install-release.py --source <dir>/lineage24-mainline6.18-4k-20261201-los24-r33 --aot-artifact <dir>/lineage24-mainline6.18-4k-20261201-los24-r33-aot."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "Andarium uses Bluetooth only when you turn on Bluetooth LE, so that apps in the virtual machine can use it.",
+          "NSCameraUsageDescription": "Andarium uses the camera only when you turn on Camera, so that apps in the virtual machine can use it.",
+          "NSLocalNetworkUsageDescription": "Apps running in Andarium use this to connect to devices on your local network, such as printers, media servers and computers, and ADB over network uses it to let a computer on your network connect to Andarium. Internet access doesn't need it.",
+          "NSLocationWhenInUseUsageDescription": "Andarium shares this device's location only when you turn on Location, so that apps in the virtual machine can use it.",
+          "NSMicrophoneUsageDescription": "Andarium records from the microphone only when you turn on Microphone, so that apps in the virtual machine can use it."
+        }
+      },
+      "version": "1.2",
+      "versionDate": "2026-12-01T15:01:20Z",
+      "size": 1269242800,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Kernarium.rel-andarium-1.2.ipa"
+    },
+    {
+      "name": "osu!",
+      "bundleIdentifier": "sh.ppy.osulazer",
+      "developerName": "ppy",
+      "iconURL": "https://starkayc.github.io/iOS/icons/sh.ppy.osulazer.png",
+      "localizedDescription": "rhythm is just a *click* away!",
+      "subtitle": "",
+      "tintColor": "3c94fc",
+      "category": "games",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1201.0-tachyon.ipa",
+          "size": 269202172,
+          "version": "2026.1201.0-tachyon",
+          "buildVersion": "2026.1201.0",
+          "date": "2026-12-01T05:55:50Z",
+          "minOSVersion": "15.0",
+          "localizedDescription": "What's Changed\n• Move PlaylistsRoomFreestyleSelect to dedicated Playlists namespace by @diquoks in https://github.com/ppy/osu/pull/39190\n• Allow issuing duels from any screen by @LiquidPL in https://github.com/ppy/osu/pull/39204\n• Add ranked play tier progress bar by @LiquidPL in https://github.com/ppy/osu/pull/39134\n• Show multiplayer/playlists header inside title wedge on freestyle select screens by @diquoks in https://github.com/ppy/osu/pull/39214\n• Fix skin.ini not always reloading correctly after an external edit by @peppy in https://github.com/ppy/osu/pull/39217\n• Do not immediately disconnect from spectator server when API requests start failing by @bdach in https://github.com/ppy/osu/pull/39218\n• Fix imports failing due to lack of thread safety on global importers list by @bdach in https://github.com/ppy/osu/pull/39224\n• Fix \"disposed object\" errors on disconnecting from spectator server hubs by @bdach in https://github.com/ppy/osu/pull/39225\n• Rework user beatmap tag picker to match web by @LiquidPL in https://github.com/ppy/osu/pull/36989\n• Fix \"failed to calculate beatmap difficulty\" notifications when displaying empty beatmap in song select with flashlight active by @bdach in https://github.com/ppy/osu/pull/39231\n• Fix Target Practice failing to apply to some beatmaps due to indexing out of range by @bdach in https://github.com/ppy/osu/pull/39232\n• Remove cancel and clear button keywords from keybinding search by @Joehuu in https://github.com/ppy/osu/pull/39230\n• Exclude more noisy connectivity exceptions from logging to sentry by @bdach in https://github.com/ppy/osu/pull/39240\n• Add animation for conveying ranked queueing state by @LiquidPL in https://github.com/ppy/osu/pull/39024\n• Improve settings validation in ModUtils.InstantiateValidModsForRuleset() by @bdach in https://github.com/ppy/osu/pull/39241\n• Add medium value size to ProfileValueDisplay by @LiquidPL in https://github.com/ppy/osu/pull/39236\n• Add localisation support to online play screens' headers by @diquoks in https://github.com/ppy/osu/pull/39216\n• formdropdown - contentcontainer resize so it fits inside the border by @JanGolicnik in https://github.com/ppy/osu/pull/38707\n• Improve estimation of legacy maximum score on some maps via a closer-to-stable calculation of DifficultyPeppyStars by @bdach in https://github.com/ppy/osu/pull/39172\n• Introduce SettingsFilterableGroup to store inseparable settings by @diquoks in https://github.com/ppy/osu/pull/38114\n• Ensure buttons don't overlap when resized mid-footer content change by @LiquidPL in https://github.com/ppy/osu/pull/39125\n• Add overall statistics update panel for extended score statistics view by @bdach in https://github.com/ppy/osu/pull/39243\n• Add timing statistics panel for extended score statistics view by @bdach in https://github.com/ppy/osu/pull/39248\n• Add solo play card for new profile design by @LiquidPL in https://github.com/ppy/osu/pull/39252\n• Fix tooltip multiline spacing (and adjust design slightly) by @peppy in https://github.com/ppy/osu/pull/39254\n• Show awarded date on badge tooltips by @LiquidPL in https://github.com/ppy/osu/pull/39258\n• Pass entire user stats object to TierProgressBar by @LiquidPL in https://github.com/ppy/osu/pull/39265\n• Add web localisation support to various pluralisable strings across overlays by @diquoks in https://github.com/ppy/osu/pull/39256\n• Unify ranking tier colours by @LiquidPL in https://github.com/ppy/osu/pull/39246\n• Publish RoomID and RoomName for matchmaking rooms by @smoogipoo in https://github.com/ppy/osu/pull/39266\n• Add ruleset-specific statistics to extended score statistics view by @bdach in https://github.com/ppy/osu/pull/39255\n• Add support for online offset by @bdach in https://github.com/ppy/osu/pull/39259\n• Add health graph to extended score statistics view by @bdach in https://github.com/ppy/osu/pull/39269\n\nNew Contributors\n• @JanGolicnik made their first contribution in https://github.com/ppy/osu/pull/38707…"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "beta-reports-active",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "We don't use Bluetooth.",
+          "NSCameraUsageDescription": "We don't use the camera.",
+          "NSMicrophoneUsageDescription": "We don't use the microphone."
+        }
+      },
+      "version": "2026.1201.0-tachyon",
+      "versionDate": "2026-12-01T05:55:50Z",
+      "size": 269202172,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1201.0-tachyon.ipa"
+    },
+    {
       "name": "Aidoku",
       "bundleIdentifier": "app.aidoku.Aidoku",
       "developerName": "Aidoku",
@@ -368,44 +443,6 @@
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Wrath.rel-0.1.3.ipa"
     },
     {
-      "name": "Andarium",
-      "bundleIdentifier": "com.imxieyi.andarium",
-      "developerName": "imxieyi",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.imxieyi.andarium.png",
-      "localizedDescription": "Run real Linux kernel natively on iOS",
-      "subtitle": "",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Kernarium.rel-andarium-1.1.ipa",
-          "size": 1248669708,
-          "version": "1.1",
-          "buildVersion": "16",
-          "date": "2026-11-22T18:45:39Z",
-          "minOSVersion": "26.0",
-          "localizedDescription": "What's new\n• Root access: apps you allow in Magisk can now run as root. Turn on Root access on Home, and the next start installs the official Magisk app.\n• AOT: Android's system libraries now run from code translated ahead of time, so Android runs faster. It is on by default, in Performance on Home.\n• 120 Hz: on a ProMotion iPhone or iPad, Android can now run at 120 Hz for smoother motion, using more battery. It is off until you turn it on in Performance on Home.\n• Add to Home Screen: on iPhone and iPad with iOS 27, put an Android app's icon on the Home Screen, and open the app from there, from Shortcuts or with Siri.\n• VoiceOver and TalkBack: Andarium now works with VoiceOver. To hear Android's screen, turn on TalkBack under Accessibility.\n• Frame rate when hot: Android now lowers the frame rate only when the device is very hot. To keep it even then, set When hot to Full frame rate under Performance.\n• Text messages: Android can now receive a text message that you write. Choose Send text message… in Settings while Android is running, and it arrives as an incoming text.\n• Update notice: when a newer version is out, Home tells you and shows how to update. It checks once a day, and you can turn it off in Info.\n• iOS 26: the app now runs on iOS 26 or later.\n• Fixes:\n• Fixed the virtual machine's Wi-Fi dropping briefly when you return to Andarium\n• Fixed face scans failing in some apps that use the front camera\n• Fixed connections hanging after the device moves from Wi-Fi to cellular data\n• Fixed apps failing to reach servers for a while after the network returns\n• VP9 videos now play with the device's hardware decoder\n\nSideloading\nYou can sideload the app with AltStore or SideStore.\n\nThe easy way is to add the source, so updates show up in AltStore or SideStore:\n\nhttps://raw.githubusercontent.com/imxieyi/Kernarium/main/sideload/source.json\n\nAlternatively, install the IPA by hand:\n\n1. Download Andarium-1.1-16.ipa on the device. It's about 1 GB.\n2. Open AltStore or SideStore, tap + in My Apps and pick the IPA.\n\nA few things to know:\n\n• iOS 26 or later is required.\n• The app uses the Increased Memory Limit and Extended Virtual Addressing entitlements.\n• A free Apple ID works, but the app expires after 7 days and must be refreshed in AltStore or SideStore.\n• With a free Apple ID, Android gets less memory. AltStore 2.2 or later keeps the increased memory limit, SideStore doesn't by default. Extended virtual addressing needs a paid developer account.\n• JIT is optional and experimental. To use it, assign the universal script to Andarium in StikDebug once, then open Andarium from StikDebug.\n• To update by hand, install the new IPA with the same Apple ID and the same tool. It replaces the old version and keeps your virtual machine.\n\nPrebuilt artifacts\n• android-6.18-…-ca1.tar.gz: the accepted Android kernel bundle. Extract it into .build/kernel/artifacts/.\n• lineage24-…-r29.tar.gz: the accepted Android system release.\n• lineage24-…-r29-aot.tar.gz: the AOT artifact of that release. Extract both anywhere, then run android/lineage-24/tools/install-release.py --source <dir>/lineage24-mainline6.18-4k-20261121-los24-r29 --aot-artifact <dir>/lineage24-mainline6.18-4k-20261121-los24-r29-aot."
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.developer.kernel.extended-virtual-addressing",
-          "com.apple.developer.kernel.increased-memory-limit",
-          "get-task-allow"
-        ],
-        "privacy": {
-          "NSCameraUsageDescription": "Andarium uses the camera only when you turn on Camera, so that apps in the virtual machine can use it.",
-          "NSLocalNetworkUsageDescription": "Apps running in Andarium use this to connect to devices on your local network, such as printers, media servers and computers, and ADB over network uses it to let a computer on your network connect to Andarium. Internet access doesn't need it.",
-          "NSLocationWhenInUseUsageDescription": "Andarium shares this device's location only when you turn on Location, so that apps in the virtual machine can use it.",
-          "NSMicrophoneUsageDescription": "Andarium records from the microphone only when you turn on Microphone, so that apps in the virtual machine can use it."
-        }
-      },
-      "version": "1.1",
-      "versionDate": "2026-11-22T18:45:39Z",
-      "size": 1248669708,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Kernarium.rel-andarium-1.1.ipa"
-    },
-    {
       "name": "Vesper",
       "bundleIdentifier": "app.vesper",
       "developerName": "DjangoCustard225",
@@ -569,42 +606,6 @@
       "versionDate": "2026-11-17T09:01:54Z",
       "size": 28504713,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Doer.rel-1.8.8.1.ipa"
-    },
-    {
-      "name": "osu!",
-      "bundleIdentifier": "sh.ppy.osulazer",
-      "developerName": "ppy",
-      "iconURL": "https://starkayc.github.io/iOS/icons/sh.ppy.osulazer.png",
-      "localizedDescription": "rhythm is just a *click* away!",
-      "subtitle": "",
-      "tintColor": "3c94fc",
-      "category": "games",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1117.0-lazer.ipa",
-          "size": 269016022,
-          "version": "2026.1117.0-lazer",
-          "buildVersion": "2026.1117.0",
-          "date": "2026-11-17T08:51:12Z",
-          "minOSVersion": "15.0",
-          "localizedDescription": "What's Changed\n• Move matchmaking pool fetching to QueueController by @LiquidPL in https://github.com/ppy/osu/pull/39189\n• Add store component for ranked play division data by @LiquidPL in https://github.com/ppy/osu/pull/39163\n• Update framework by @peppy in https://github.com/ppy/osu/pull/39210\n• Copy user setting for effect volume to hitsound volume by @peppy in https://github.com/ppy/osu/pull/39208\n\nFull Changelog: https://github.com/ppy/osu/compare/2026.1115.0-lazer...2026.1117.0-lazer"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "beta-reports-active",
-          "get-task-allow"
-        ],
-        "privacy": {
-          "NSBluetoothAlwaysUsageDescription": "We don't use Bluetooth.",
-          "NSCameraUsageDescription": "We don't use the camera.",
-          "NSMicrophoneUsageDescription": "We don't use the microphone."
-        }
-      },
-      "version": "2026.1117.0-lazer",
-      "versionDate": "2026-11-17T08:51:12Z",
-      "size": 269016022,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1117.0-lazer.ipa"
     },
     {
       "name": "Nuvio Enhanced",
