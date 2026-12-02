@@ -8,6 +8,70 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "ARMSX2",
+      "bundleIdentifier": "com.armsx2.ios.nightly",
+      "developerName": "ARMSX2",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.armsx2.ios.nightly.png",
+      "localizedDescription": "ARMSX2 - The Playstation 2 Emulator for ARM64 Platforms",
+      "subtitle": "",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/ARMSX2.nig-20261202.ipa",
+          "size": 41401936,
+          "version": "20261202",
+          "buildVersion": "261",
+          "date": "2026-12-02T05:17:33Z",
+          "minOSVersion": "17.4",
+          "localizedDescription": "Automated nightly build for community testing (unsigned).\n\nEvery download is named ARMSX2-nightly-DATE-COMMIT-PLATFORM, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n• macOS arm64: macOS-arm64.tar.xz\n• Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n• Windows arm64: Windows-arm64.zip\n• RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n• Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n• Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n• iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n• Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n• iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\nWhat's new\n• OSD: ARMSX2 3.0 on Android\n• Android: a pause asked for while a game boots is kept\n• Android: notifications wait while the game is paused\n• PS2 Mode: Delete for imported songs and videos\n• About: the licenses test counts FFmpeg's entry\n• About: FFmpeg in the third-party licenses\n• Controller Preview: the readings beside the pad on a wide screen\n• Controller Preview: a screen of its own, from Settings > Controls and the quick menu\n• Controller Preview: PS2 Mode's page fits on one screen\n• PS2 Mode: Icon in the in-game menu, under Transparent\n• PS2 Mode: the saves' icons carry on under a save's Information; an album's stand-in room in its colour\n• Controller Preview: holding B leaves PS2 Mode's page; the hold counts the button mapped to Circle\n• PS2 Mode: an album opens without a flash of black\n• Icons: an icon loaded once is kept a while, so one drawn again shows at once\n• PS2 Mode: Transparent in the in-game menu, under Restart\n• Controls: Settings > Controls opens the Controller Preview too\n• PS2 Mode: Time Notation, Date Notation and Aspect Ratio stand under Use Device Time; one Language\n• PS2 Mode: the Controls tab ends with the Controller Preview too\n• PS2 Mode: a settings tab opens without a flash of its name or of the cubes\n• Controller Preview: drawn with the on-screen controls' own art, and in PS2 Mode\n• PS2 Mode: Leave the Browser? asks first; Browser Settings can turn it off\n• PS2 Mode: a save's Information stands on its card's saves however it is opened, out to the edges in Full Screen\n• Android(controls): add live controller preview panel\n• Remote Play: offers and answers go out after the usual four seconds again\n• PS2 Mode: Format now? takes a tap on Yes or No\n• PS2 Mode: the DVD player's video shaders look up Vulkan 1.1's functions, so the Android 8 build links\n• Remote Play: the router search's comments give how long it takes\n• Remote Play: the first online invite after the app starts carries the router's port too\n• PS2 Mode: Arabic and Persian read right to left, their letters joined\n• PS2 Mode: its on-screen keyboard never mirrors either\n• PS2 Mode: its screens never mirror, whatever language the app or the phone reads in\n• Android: the layout reads the way ARMSX2's language reads, not the phone's\n• Touch controls: a tap on an on-screen stick can click it (L3 / R3)\n• PS2 Mode: a dialog stands on a cleared screen; the page's own items fade out under it\n• PS2 Mode: the memory card import's Replace / Keep both and slot prompts as the console's dialog\n• Memory Cards: an import named as a card already here asks Replace or Keep both, and a new card offers its slots\n• PS2 Mode: Menu Style, System Configuration's lists several settings at a time; Apply & Restart only in a game\n• PS2 Mode: a grid's name in the in-game menu starts after START Resume…"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "ARMSX2 uses local network access for PS2 online play through DEV9 sockets.",
+          "NSMotionUsageDescription": "ARMSX2 uses device motion to control the emulated right analog stick when Gyroscope Camera is enabled."
+        }
+      },
+      "version": "20261202",
+      "versionDate": "2026-12-02T05:17:33Z",
+      "size": 41401936,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/ARMSX2.nig-20261202.ipa"
+    },
+    {
+      "name": "RyukSign",
+      "bundleIdentifier": "ryuk2.anoxclan.com",
+      "developerName": "faroukbmiled",
+      "iconURL": "https://starkayc.github.io/iOS/icons/ryuk2.anoxclan.com.png",
+      "localizedDescription": "Feather but better",
+      "subtitle": "",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/RyukSign.rel-4.3.0.ipa",
+          "size": 22479916,
+          "version": "4.3.0",
+          "buildVersion": "2dbf78cc8947292c963bcef71fbde7ffad2180b4",
+          "date": "2026-12-02T03:07:32Z",
+          "minOSVersion": "16.0",
+          "localizedDescription": "What's new in 4.3.0\n\nNew\n\n• Added signing presets that save every signing setting, including bundle ID, icon and tweaks\n• Added Undo when deleting apps, sources and tweaks\n• Added Library sorting by name, date or size\n• Added Settings search that finds any option and jumps right to it\n• Added retry for failed downloads and a Recent downloads list\n• Added certificate expiry reminders\n• Added in-app translation for descriptions and release notes in other languages\n• Added Re-sign, Install and Get Info when swiping right on a Library app\n• Added a Reset button to the Name, Identifier and Version editors\n• Added an Add Certificate shortcut when signing without a certificate\n• Added a confirmation before deleting a certificate\n• Added a Library Identifiers toggle in Signing Options\n\nImprovements\n\n• Improved the Settings layout with clear sections and a new App Updates screen\n• Improved translations across alerts, notifications and Live Activities\n• Improved accessibility labels for icon buttons\n\nFixes\n\n• Fixed the library and certificates being wiped when the device is low on storage\n• Fixed changing the app icon on iPad\n• Fixed reordering or deleting certificates changing which certificate signs\n• Fixed unrelated apps showing up in the identifier picker\n• Fixed downloads getting stuck when saving the file fails\n\nFull changelog: https://github.com/faroukbmiled/RyukSign/compare/v4.2.0...v4.3.0\n\n<sub>Built 2026-12-02 from 720868e</sub>"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "RyukSign uses the local network to pair this device and to share files with Web Manager.",
+          "NSUserNotificationUsageDescription": "RyukSign will notify you when downloads complete and are ready to import."
+        }
+      },
+      "version": "4.3.0",
+      "versionDate": "2026-12-02T03:07:32Z",
+      "size": 22479916,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/RyukSign.rel-4.3.0.ipa"
+    },
+    {
       "name": "EeveeSpotifyReincarnated",
       "bundleIdentifier": "com.spotify.client",
       "developerName": "SideloadLabs",
@@ -320,38 +384,6 @@
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.724.ipa"
     },
     {
-      "name": "ARMSX2",
-      "bundleIdentifier": "com.armsx2.ios.nightly",
-      "developerName": "ARMSX2",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.armsx2.ios.nightly.png",
-      "localizedDescription": "ARMSX2 - The Playstation 2 Emulator for ARM64 Platforms",
-      "subtitle": "",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/ARMSX2.nig-20261129.ipa",
-          "size": 41401946,
-          "version": "20261129",
-          "buildVersion": "261",
-          "date": "2026-11-29T17:28:06Z",
-          "minOSVersion": "17.4",
-          "localizedDescription": "Automated nightly build for community testing (unsigned).\n\nEvery download is named ARMSX2-nightly-DATE-COMMIT-PLATFORM, so builds\nfrom different nights stay distinguishable after you have downloaded them.\n\n• macOS arm64: macOS-arm64.tar.xz\n• Linux arm64: Linux-arm64.AppImage, for 4K, 16K and 64K page kernels alike\n• Windows arm64: Windows-arm64.zip\n• RetroArch on Linux arm64: Linux-arm64-libretro-core.tar.zst\n• Bare-display kmsdrm handhelds: Linux-arm64-SDL-handheld.tar.zst (Rocknix and Batocera run compositors, so use the Qt AppImage there instead)\n• Android: Android-arm64.apk (installs as ARMSX2 Nightly, alongside the stable app)\n• iOS: iOS-arm64.ipa, unsigned, sideload it (installs as ARMSX2 Nightly, alongside the stable app)\n\nComing from an old nightly? Nightlies are now a separate app, ARMSX2 Nightly, next to stable.\n\n• Android: stable cannot install over an old nightly. Back up your saves and memory cards, uninstall the old nightly, then install the stable APK.\n• iOS: your old nightly is the ARMSX2 iOS app and still has your saves. Copy them into ARMSX2 Nightly with the Files app.\n\nWhat's new\n• No notable changes since the last nightly.\n\nFull changelog: https://github.com/ARMSX2/ARMSX2/compare/nightly-20261128...c727c2d13c973a8144cf5abfb553b060d0c90d01"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "ARMSX2 uses local network access for PS2 online play through DEV9 sockets.",
-          "NSMotionUsageDescription": "ARMSX2 uses device motion to control the emulated right analog stick when Gyroscope Camera is enabled."
-        }
-      },
-      "version": "20261129",
-      "versionDate": "2026-11-29T17:28:06Z",
-      "size": 41401946,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/ARMSX2.nig-20261129.ipa"
-    },
-    {
       "name": "Get More Ram",
       "bundleIdentifier": "com.aigch.nmsl",
       "developerName": "hugeBlack",
@@ -408,38 +440,6 @@
       "versionDate": "2026-11-25T19:03:43Z",
       "size": 41420239,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/ARMSX2.rel-iOSv2.6.1.ipa"
-    },
-    {
-      "name": "RyukSign",
-      "bundleIdentifier": "ryuk2.anoxclan.com",
-      "developerName": "faroukbmiled",
-      "iconURL": "https://starkayc.github.io/iOS/icons/ryuk2.anoxclan.com.png",
-      "localizedDescription": "Feather but better",
-      "subtitle": "",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/RyukSign.rel-4.2.0.ipa",
-          "size": 22247678,
-          "version": "4.2.0",
-          "buildVersion": "2dbf78cc8947292c963bcef71fbde7ffad2180b4",
-          "date": "2026-11-25T22:41:34Z",
-          "minOSVersion": "16.0",
-          "localizedDescription": "What's new in 4.2.0\n\nNew\n\n• Added on-device pairing on iOS 27, no computer needed for a pairing file\n• Added certificate reordering with Move to Top, used everywhere you pick a certificate\n• Added certificate search\n• Added Japanese translation by @kinboy56\n\nImprovements\n\n• Improved installs to show progress while the app is sent to iOS\n\nFixes\n\n• Fixed installs failing after the SSL certificate renews\n• Fixed installs staying stuck halfway when iOS hides install progress\n• Fixed untranslated text in the Tweak Manager\n\nInstall\n\n• Download RyukSign.ipa from the assets below and sign it, or\n• Add the RyukSign source to get updates in the app: https://raw.githubusercontent.com/faroukbmiled/RyukSign/main/app-repo.json\n\nFull changelog: https://github.com/faroukbmiled/RyukSign/compare/v4.1.0...v4.2.0\n\n<sub>Built 2026-11-25 from 49ccb30</sub>"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "RyukSign uses the local network to pair this device and to share files with Web Manager.",
-          "NSUserNotificationUsageDescription": "RyukSign will notify you when downloads complete and are ready to import."
-        }
-      },
-      "version": "4.2.0",
-      "versionDate": "2026-11-25T22:41:34Z",
-      "size": 22247678,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/RyukSign.rel-4.2.0.ipa"
     },
     {
       "name": "Debrify",
