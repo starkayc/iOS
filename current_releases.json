@@ -156,7 +156,8 @@
   },
   "Stremio": {
     "release_type": "stable",
-    "version": "2.1.3b28"
+    "version": "2.1.3b28",
+    "asset_pattern": "iOS"
   },
   "Tsumiru": {
     "release_type": "stable",
