@@ -8,6 +8,63 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "Stremio Origin",
+      "bundleIdentifier": "app.stremioorigin.ios",
+      "developerName": "stremio-origin",
+      "iconURL": "https://starkayc.github.io/iOS/icons/app.stremioorigin.ios.png",
+      "localizedDescription": "Stremio Origin for iPhone and iPad: a native app for Stremio addons, written in C.",
+      "subtitle": "Stremio Origin for iPhone and iPad: a native app for…",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Stremio-Origin.rel-1.2.2.ipa",
+          "size": 32596138,
+          "version": "1.2.2",
+          "buildVersion": "10202",
+          "date": "2026-12-02T00:39:48Z",
+          "minOSVersion": "15.0",
+          "localizedDescription": "Stremio Origin 1.2.2 for iPhone and iPad\n\nStability fixes: crashes on iPhone and iPad, in the device reports, in text wrapping and in network connections. Sign-in also works sideways.\n\nInstall\nDownload stremio-origin-ios-1.2.2.ipa (below) and install it over 1.2.1 with Sideloadly, AltStore or SideStore. Step by step."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Stremio Origin looks for your TVs on this Wi-Fi so you can play on them."
+        }
+      },
+      "version": "1.2.2",
+      "versionDate": "2026-12-02T00:39:48Z",
+      "size": 32596138,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Stremio-Origin.rel-1.2.2.ipa"
+    },
+    {
+      "name": "Stremio",
+      "bundleIdentifier": "com.stremio.pal",
+      "developerName": "gorlev",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.stremio.pal.png",
+      "localizedDescription": "Unofficial AltStore-format source collection for Stremio iOS and tvOS",
+      "subtitle": "Unofficial AltStore-format source collection for Stremio…",
+      "tintColor": "3c94fc",
+      "category": "entertainment",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Stremio.rel-2.1.3b28.ipa",
+          "size": 88297123,
+          "version": "2.1.3",
+          "buildVersion": "28",
+          "date": "2026-11-24T12:24:37Z",
+          "minOSVersion": "15.0",
+          "localizedDescription": "Mirror of Stremio 2.1.3 (build 28), published 2026-11-23.\n\nThis is an unofficial mirror. The IPAs here are the unmodified files Stremio publishes on dl.strem.io, byte for byte — this repo does not build, repackage or re-sign anything. Stremio holds all rights to the app; if you represent them and want a build removed, open an issue and it will be.\n\nFiles\n\n| Platform | File | Size | Minimum OS |\n| --- | --- | --- | --- |\n| iOS | stremio_iOS.ipa | 88.3 MB | 15.0 |\n| tvOS | stremio_tvOS.ipa | 78.1 MB | 15.0 |\n\nVerify your download\n\nshasum -a 256 -c SHA256SUMS.txt\n\nThese are the same hashes the JSON sources carry, so a signing app that verifies integrity accepts either copy.\n\nUpstream originals\n\n• iOS: https://dl.strem.io/apple/2.1.3b28/ios/stremio_iOS.ipa\n• tvOS: https://dl.strem.io/apple/2.1.3b28/tvos/stremio_tvOS.ipa\n\nUpstream release notes\n\nFeatures\n\n• Redesigned toast notifications with adaptive layouts and Liquid Glass styling on supported systems.\n• Added dismissible toast cards with swipe gestures and stacked notifications.\n• Added in-app notifications and modals with artwork and action buttons.\n\nFixes\n\n• Dialogs now appear one at a time, preventing announcements, profile selection, subtitle prompts and add-on confirmations from conflicting.\n• Preserved rounded-button styling on Mac, including Liquid Glass effects on supported versions and custom backgrounds on macOS 12.\n\nInstalling: add the source to your signing app instead of downloading by hand — see the README. These assets exist so a build stays reachable even if it is pulled from the CDN."
+        }
+      ],
+      "appPermissions": {},
+      "version": "2.1.3",
+      "versionDate": "2026-11-24T12:24:37Z",
+      "size": 88297123,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Stremio.rel-2.1.3b28.ipa"
+    },
+    {
       "name": "Tsumiru",
       "bundleIdentifier": "com.suwayomi.tachideskSorayomi",
       "developerName": "Suwayomi",
