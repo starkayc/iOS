@@ -24,7 +24,7 @@
     {
       "name": "ARMSX2",
       "repo": "ARMSX2/ARMSX2",
-      "release_type": "any",
+      "release_type": "stable",
       "display_name": "ARMSX2"
     },
     {
@@ -109,11 +109,6 @@
       "asset_pattern": "iOS"
     },
     {
-      "name": "Mangayomi",
-      "repo": "kodjodevf/mangayomi",
-      "release_type": "stable"
-    },
-    {
       "name": "MiniWatts",
       "repo": "ResistanceTo/MiniWatts",
       "release_type": "stable"
@@ -196,6 +191,17 @@
       "name": "StikDebug",
       "repo": "StikDebug/StikDebug",
       "release_type": "stable"
+    },
+    {
+      "name": "Stremio Origin",
+      "repo": "stremio-origin/ios",
+      "release_type": "stable"
+    },
+    {
+      "name": "Stremio",
+      "repo": "gorlev/stremio-altstore",
+      "release_type": "stable",
+      "asset_pattern": "iOS"
     },
     {
       "name": "Tsumiru",

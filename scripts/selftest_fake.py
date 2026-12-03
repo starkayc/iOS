@@ -182,6 +182,10 @@ class FakeGitHub:
             }
         if "/releases?per_page=100" in url:
             repo = url.split("/repos/", 1)[1].split("/releases", 1)[0]
+            if repo not in self.repos:
+                raise lib.GitHubError(
+                    f"HTTP 404 Not Found for {url}", status=404
+                )
             releases = self.repos[repo]["releases"]
             page = int(url.split("&page=", 1)[1]) if "&page=" in url else 1
             return releases[(page - 1) * 100:page * 100]
