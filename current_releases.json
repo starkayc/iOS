@@ -17,8 +17,8 @@
     "asset_pattern": "GLASS"
   },
   "ARMSX2": {
-    "release_type": "any",
-    "version": "nightly-20261202"
+    "release_type": "stable",
+    "version": "iOSv2.6.1"
   },
   "BCD": {
     "release_type": "any",
@@ -84,10 +84,6 @@
     "release_type": "stable",
     "version": "3.0.0",
     "asset_pattern": "iOS"
-  },
-  "Mangayomi": {
-    "release_type": "stable",
-    "version": "0.9.97"
   },
   "MiniWatts": {
     "release_type": "stable",

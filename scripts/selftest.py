@@ -382,6 +382,79 @@ def test_channel_with_nothing_publishable_is_not_a_failure():
     check(worked is False, "and it publishes nothing")
 
 
+def _seed_gone_repo_fixture(tmp):
+    fake = build_fixture(tmp)
+    seed_up_to_date(fake, tmp)
+    lib.SOURCES_JSON.write_text(json.dumps({"sources": [
+        {"name": "Feather", "repo": "claration/Feather",
+         "release_type": "stable"},
+        {"name": "Ksign", "repo": "Nyasami/Ksign",
+         "release_type": "prerelease"},
+        {"name": "Nuvio Enhanced", "repo": "luqmanfadlli/NuvioMobile-iOS",
+         "release_type": "stable"},
+        {"name": "Ferrite", "repo": "Ferrite-iOS/Ferrite",
+         "release_type": "stable"},
+        {"name": "Mangayomi", "repo": "kodjodevf/mangayomi",
+         "release_type": "stable"},
+    ]}, indent=2), encoding="utf-8")
+    return fake
+
+
+def test_removed_repo_is_skipped_not_failed():
+    print("\n── update_source: a removed repo is skipped, not a failure ──")
+    tmp = Path(tempfile.mkdtemp())
+    _seed_gone_repo_fixture(tmp)
+
+    report = lib.check_for_updates()
+    check(report["gone"] == ["Mangayomi"],
+          f"the removed repo is reported as gone (got {report['gone']})")
+
+    worked, failures = update_source_report()
+    check(failures == [],
+          f"a removed repo does not fail the run (got {failures})")
+    check(worked is False, "and it publishes nothing")
+
+
+def test_gone_repo_does_not_block_stale_asset_cleanup():
+    print("\n── update_source: a removed repo does not disable deletion ──")
+    tmp = Path(tempfile.mkdtemp())
+    fake = _seed_gone_repo_fixture(tmp)
+    fake.assets["Feather.rel-2.8.0.ipa"] = {
+        "id": 99, "name": "Feather.rel-2.8.0.ipa", "size": 10,
+        "browser_download_url": "https://up/stale",
+    }
+
+    _worked, failures = update_source_report()
+    check(failures == [],
+          f"the run is clean, so the pipeline may delete (got {failures})")
+
+    rc = sr.sync_release("test", no_delete=bool(failures),
+                         client=FakeReleaseFactory(fake)("test"))
+    check(rc == 0, "sync_release exited 0")
+    check("Feather.rel-2.8.0.ipa" not in fake.assets,
+          "the unreferenced asset was pruned while a repo was gone")
+
+
+def test_transient_error_still_fails_the_run():
+    print("\n── update_source: a rate limit is still a failure ──")
+    tmp = Path(tempfile.mkdtemp())
+    build_fixture(tmp)
+    seed_current_releases(tmp)
+
+    def limited(url, token=None):
+        raise lib.GitHubError(
+            "HTTP 403 rate limit exceeded for " + url, status=403
+        )
+
+    lib.github_api = limited
+    report = lib.check_for_updates()
+    check(report["gone"] == [],
+          f"a rate limit is not reported as gone (got {report['gone']})")
+    _worked, failures = update_source_report()
+    check(sorted(failures) == ["Feather", "Ferrite", "Ksign", "Nuvio Enhanced"],
+          f"a rate limit still fails every unreadable app ({failures})")
+
+
 def test_release_pages_walk_past_page_one():
     print("\n── latest_release_info: an IPA beyond page one is found ──")
     releases = [
@@ -1765,6 +1838,9 @@ def main():
     test_check_releases()
     test_check_releases_all_fail()
     test_channel_with_nothing_publishable_is_not_a_failure()
+    test_removed_repo_is_skipped_not_failed()
+    test_gone_repo_does_not_block_stale_asset_cleanup()
+    test_transient_error_still_fails_the_run()
     test_update_source_unchanged()
     test_update_source_missing_asset()
     test_fetch_outcome_states()

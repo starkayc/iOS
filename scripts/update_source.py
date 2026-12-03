@@ -208,6 +208,9 @@ def update_source_report(
         expected = e["expected_filename"]
 
         if info is None:
+            if e.get("gone"):
+                _keep_recorded(name)
+                continue
             cli.error(f"{name}: could not determine the latest release")
             # An unread app is a failure; an empty channel is a skip.
             if e.get("api_error"):

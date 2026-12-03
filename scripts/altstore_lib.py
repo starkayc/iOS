@@ -654,6 +654,7 @@ def check_for_updates(token: Optional[str] = None) -> dict:
       }, …],
       "any_changed": bool,
       "release_assets": {asset name: asset dict} from ipa-assets,
+      "gone": [names of sources whose repo returned 404, skipped],
     }
     """
     sources = load_sources()
@@ -680,6 +681,7 @@ def check_for_updates(token: Optional[str] = None) -> dict:
 
     entries = []
     any_changed = False
+    gone: list[str] = []
     for source in sources:
         name = source["name"]
         repo = source["repo"]
@@ -704,8 +706,13 @@ def check_for_updates(token: Optional[str] = None) -> dict:
         try:
             info = latest_release_info(repo, release_type, token)
         except Exception as e:
-            entry["api_error"] = str(e)
-            diag.error(f"{name}: API error: {e}")
+            if isinstance(e, GitHubError) and e.status == 404:
+                diag.warn(f"{name}: {repo} is gone — skipping it")
+                gone.append(name)
+                entry["gone"] = True
+            else:
+                entry["api_error"] = str(e)
+                diag.error(f"{name}: API error: {e}")
         entry["info"] = info
         if info is None:
             entries.append(entry)
@@ -739,6 +746,7 @@ def check_for_updates(token: Optional[str] = None) -> dict:
         "entries": entries,
         "any_changed": any_changed,
         "release_assets": release_assets,
+        "gone": gone,
     }
 
 
