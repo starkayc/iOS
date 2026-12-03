@@ -150,6 +150,14 @@
     "release_type": "stable",
     "version": "3.2.2"
   },
+  "Stremio Origin": {
+    "release_type": "stable",
+    "version": "1.2.2"
+  },
+  "Stremio": {
+    "release_type": "stable",
+    "version": "2.1.3b28"
+  },
   "Tsumiru": {
     "release_type": "stable",
     "version": "1.6.6"
