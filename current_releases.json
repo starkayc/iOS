@@ -22,7 +22,7 @@
   },
   "BCD": {
     "release_type": "any",
-    "version": "0.1.724"
+    "version": "0.1.1000"
   },
   "Debrify": {
     "release_type": "prerelease",
@@ -78,7 +78,7 @@
   },
   "LSX4": {
     "release_type": "stable",
-    "version": "ios-jit-128.9934"
+    "version": "ios-jit-128.9954"
   },
   "Lume": {
     "release_type": "stable",
