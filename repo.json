@@ -8,6 +8,42 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "osu!",
+      "bundleIdentifier": "sh.ppy.osulazer",
+      "developerName": "ppy",
+      "iconURL": "https://starkayc.github.io/iOS/icons/sh.ppy.osulazer.png",
+      "localizedDescription": "rhythm is just a *click* away!",
+      "subtitle": "",
+      "tintColor": "3c94fc",
+      "category": "games",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1204.0-tachyon.ipa",
+          "size": 269319263,
+          "version": "2026.1204.0-tachyon",
+          "buildVersion": "2026.1204.0",
+          "date": "2026-12-04T11:30:45Z",
+          "minOSVersion": "15.0",
+          "localizedDescription": "What's Changed\n• Fix menu beatmap background being incorrect when switching back to previous beatmap quickly by @Joehuu in https://github.com/ppy/osu/pull/39270\n• Add local edit checks before all beatmap downloads by @peppy in https://github.com/ppy/osu/pull/39257\n• Add Rotten Fruits mod into the osu!catch ruleset by @Tenexxt in https://github.com/ppy/osu/pull/37065\n• Add \"circle size\" and \"cs\" keywords to auto cursor size setting by @Joehuu in https://github.com/ppy/osu/pull/39192\n• Add flow key counter display by @cdwcgt in https://github.com/ppy/osu/pull/38760\n• Add support for displaying tournament timers by @bdach in https://github.com/ppy/osu/pull/39274\n• Add localisation support to skin editor and skin components by @diquoks in https://github.com/ppy/osu/pull/38194\n• Add profile overlay season/spotlight display by @LiquidPL in https://github.com/ppy/osu/pull/39242\n• Add \"Perfect Timing\" mod setting to Relax (RX) mod by @crkit-chan in https://github.com/ppy/osu/pull/34350\n• Fix hitsound audio level not being affected by quick retry/exit hotkeys by @peppy in https://github.com/ppy/osu/pull/39279\n• Allow placing notes while in hold placement mode if duration is zero by @peppy in https://github.com/ppy/osu/pull/39276\n• Accept IScoreInfo interface in performance calculator instead of ScoreInfo by @bdach in https://github.com/ppy/osu/pull/39249\n• Don't use \"Unknown\" as author when skin has no author set by @peppy in https://github.com/ppy/osu/pull/39278\n• Add pinned badge profile card by @LiquidPL in https://github.com/ppy/osu/pull/39283\n• Add performance breakdown to extended score statistics view by @bdach in https://github.com/ppy/osu/pull/39280\n• Migrate playlist room screen to the new footer by @LiquidPL in https://github.com/ppy/osu/pull/39111\n\nNew Contributors\n• @crkit-chan made their first contribution in https://github.com/ppy/osu/pull/34350\n\nFull Changelog: https://github.com/ppy/osu/compare/2026.1201.0-tachyon...2026.1204.0-tachyon"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "beta-reports-active",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "We don't use Bluetooth.",
+          "NSCameraUsageDescription": "We don't use the camera.",
+          "NSMicrophoneUsageDescription": "We don't use the microphone."
+        }
+      },
+      "version": "2026.1204.0-tachyon",
+      "versionDate": "2026-12-04T11:30:45Z",
+      "size": 269319263,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1204.0-tachyon.ipa"
+    },
+    {
       "name": "BCD",
       "bundleIdentifier": "com.thebcd69.bcd",
       "developerName": "thebcd69",
@@ -334,42 +370,6 @@
       "versionDate": "2026-12-01T15:01:20Z",
       "size": 1269242800,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Kernarium.rel-andarium-1.2.ipa"
-    },
-    {
-      "name": "osu!",
-      "bundleIdentifier": "sh.ppy.osulazer",
-      "developerName": "ppy",
-      "iconURL": "https://starkayc.github.io/iOS/icons/sh.ppy.osulazer.png",
-      "localizedDescription": "rhythm is just a *click* away!",
-      "subtitle": "",
-      "tintColor": "3c94fc",
-      "category": "games",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1201.0-tachyon.ipa",
-          "size": 269202172,
-          "version": "2026.1201.0-tachyon",
-          "buildVersion": "2026.1201.0",
-          "date": "2026-12-01T05:55:50Z",
-          "minOSVersion": "15.0",
-          "localizedDescription": "What's Changed\n• Move PlaylistsRoomFreestyleSelect to dedicated Playlists namespace by @diquoks in https://github.com/ppy/osu/pull/39190\n• Allow issuing duels from any screen by @LiquidPL in https://github.com/ppy/osu/pull/39204\n• Add ranked play tier progress bar by @LiquidPL in https://github.com/ppy/osu/pull/39134\n• Show multiplayer/playlists header inside title wedge on freestyle select screens by @diquoks in https://github.com/ppy/osu/pull/39214\n• Fix skin.ini not always reloading correctly after an external edit by @peppy in https://github.com/ppy/osu/pull/39217\n• Do not immediately disconnect from spectator server when API requests start failing by @bdach in https://github.com/ppy/osu/pull/39218\n• Fix imports failing due to lack of thread safety on global importers list by @bdach in https://github.com/ppy/osu/pull/39224\n• Fix \"disposed object\" errors on disconnecting from spectator server hubs by @bdach in https://github.com/ppy/osu/pull/39225\n• Rework user beatmap tag picker to match web by @LiquidPL in https://github.com/ppy/osu/pull/36989\n• Fix \"failed to calculate beatmap difficulty\" notifications when displaying empty beatmap in song select with flashlight active by @bdach in https://github.com/ppy/osu/pull/39231\n• Fix Target Practice failing to apply to some beatmaps due to indexing out of range by @bdach in https://github.com/ppy/osu/pull/39232\n• Remove cancel and clear button keywords from keybinding search by @Joehuu in https://github.com/ppy/osu/pull/39230\n• Exclude more noisy connectivity exceptions from logging to sentry by @bdach in https://github.com/ppy/osu/pull/39240\n• Add animation for conveying ranked queueing state by @LiquidPL in https://github.com/ppy/osu/pull/39024\n• Improve settings validation in ModUtils.InstantiateValidModsForRuleset() by @bdach in https://github.com/ppy/osu/pull/39241\n• Add medium value size to ProfileValueDisplay by @LiquidPL in https://github.com/ppy/osu/pull/39236\n• Add localisation support to online play screens' headers by @diquoks in https://github.com/ppy/osu/pull/39216\n• formdropdown - contentcontainer resize so it fits inside the border by @JanGolicnik in https://github.com/ppy/osu/pull/38707\n• Improve estimation of legacy maximum score on some maps via a closer-to-stable calculation of DifficultyPeppyStars by @bdach in https://github.com/ppy/osu/pull/39172\n• Introduce SettingsFilterableGroup to store inseparable settings by @diquoks in https://github.com/ppy/osu/pull/38114\n• Ensure buttons don't overlap when resized mid-footer content change by @LiquidPL in https://github.com/ppy/osu/pull/39125\n• Add overall statistics update panel for extended score statistics view by @bdach in https://github.com/ppy/osu/pull/39243\n• Add timing statistics panel for extended score statistics view by @bdach in https://github.com/ppy/osu/pull/39248\n• Add solo play card for new profile design by @LiquidPL in https://github.com/ppy/osu/pull/39252\n• Fix tooltip multiline spacing (and adjust design slightly) by @peppy in https://github.com/ppy/osu/pull/39254\n• Show awarded date on badge tooltips by @LiquidPL in https://github.com/ppy/osu/pull/39258\n• Pass entire user stats object to TierProgressBar by @LiquidPL in https://github.com/ppy/osu/pull/39265\n• Add web localisation support to various pluralisable strings across overlays by @diquoks in https://github.com/ppy/osu/pull/39256\n• Unify ranking tier colours by @LiquidPL in https://github.com/ppy/osu/pull/39246\n• Publish RoomID and RoomName for matchmaking rooms by @smoogipoo in https://github.com/ppy/osu/pull/39266\n• Add ruleset-specific statistics to extended score statistics view by @bdach in https://github.com/ppy/osu/pull/39255\n• Add support for online offset by @bdach in https://github.com/ppy/osu/pull/39259\n• Add health graph to extended score statistics view by @bdach in https://github.com/ppy/osu/pull/39269\n\nNew Contributors\n• @JanGolicnik made their first contribution in https://github.com/ppy/osu/pull/38707…"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "beta-reports-active",
-          "get-task-allow"
-        ],
-        "privacy": {
-          "NSBluetoothAlwaysUsageDescription": "We don't use Bluetooth.",
-          "NSCameraUsageDescription": "We don't use the camera.",
-          "NSMicrophoneUsageDescription": "We don't use the microphone."
-        }
-      },
-      "version": "2026.1201.0-tachyon",
-      "versionDate": "2026-12-01T05:55:50Z",
-      "size": 269202172,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1201.0-tachyon.ipa"
     },
     {
       "name": "Aidoku",
