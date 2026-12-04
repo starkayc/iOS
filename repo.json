@@ -8,6 +8,77 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "BCD",
+      "bundleIdentifier": "com.thebcd69.bcd",
+      "developerName": "thebcd69",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.thebcd69.bcd.png",
+      "localizedDescription": "BCD: Windows games on iPhone and iPad. Steam and GOG built in.",
+      "subtitle": "BCD: Windows games on iPhone and iPad. Steam and GOG built…",
+      "tintColor": "3c94fc",
+      "category": "games",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1000.ipa",
+          "size": 239041250,
+          "version": "0.1.1000",
+          "buildVersion": "1000",
+          "date": "2026-12-04T04:32:18Z",
+          "minOSVersion": "18.0",
+          "localizedDescription": "BCD 0.1.1000 (Beta)\n\nBCD moves from alpha to beta with a new Arcade interface, a Store catalog, Steam achievements, local mod management, compatibility reports and additional game compatibility improvements. This release includes all changes since BCD 0.1.724.\n\nStore, achievements and mods\n\n• Browse games from connected stores in Arcade’s Store tab. Filter by provider, search your catalog, sort by title and open a game’s existing details and install flow.\n• Open a Steam game’s Achievements to see icons and descriptions. Account progress is shown when Steam provides it.\n• Mods opens Steam Workshop for eligible games. For verified Steam installations on this device, import a file, folder or ZIP at a new path without overwriting existing files. Each file can be up to 16 MiB and each mod up to 32 MiB. Disable or re-enable imports, or remove them while preserving changed or added files.\n• Compatibility lets you save a result on your device and choose whether to submit it for review. The page can also display reviewed community results when they become available.\n• Arm an optional two- or four-hour gameplay measurement and start, pause or finish it from the in-game menu. It measures game frame submissions, not physical display refreshes; gaps of two seconds or more are excluded. Results include average FPS, 1% low and high FPS, sampled time and device information. A local chart shows FPS over time, and you can choose whether to include the summary in a compatibility report.\n\nArcade\n\nBCD introduces the redesigned Arcade interface. To switch back, choose Settings › Appearance › Interface design › Classic (727).\n\nSteam downloads\n\n• On iOS 26 and later, an active Steam download can continue when you leave BCD if iOS grants background time. Its Live Activity picks up the current game and byte count when background time begins after the transfer has started.\n• When iOS pauses a transfer, returning to BCD resumes the queue in its original order. Games you paused yourself stay paused.\n\nInput and compatibility\n\n• Touch trackpad, mouse-look and Aim each have an optional acceleration setting. The Duo lower touchpad uses the trackpad setting in relative mode.\n• Turing Complete has an updated Zink compatibility profile and a scoped executable-page recheck for a startup failure.\n• A Wine device-name conversion now terminates its output within the allocated buffer.\n\nGame and launcher fixes\n\n• Sonic Rumble Party and Sword Art Online: Integral Factor. BCD validates the readable range of a reused Windows image before copying it into the JIT pool. This prevents the copy from stalling on a page the image no longer owns.\n• Mass Effect 2. BCD keeps the session open after the EA launch stub hands off when its launcher helper is still running.\n• Bendy and the Dark Revival. Windows processes keep the iOS process name intact, avoiding a native crash caused by a stale process-name pointer during system calls.\n• Pentiment. An optional 64-bit Windows Speech library is available at the path the game uses for speech initialization.\n• BioShock Remastered. BCD can request an owned shared depot through the installing app after a manifest refusal under the depot's owner app. Valve issues the key and download permission to the signed-in account.\n• OpenCode. The Windows memory allocator rejects a soft reservation whose requested offset cannot be tracked.\n• Hello Neighbor. ARM64EC thread startup handles an exhausted lookup-cache allocation through normal cleanup.\n• BioShock. The 32-bit Shader Model 4 compiler supports half-precision addition and multiplication; a separate clip-distance shader issue is still diagnosed independently.\n• SnowRunner. DXMT applies texture limits to internal two-dimensional requests and swap-chain resizes. Failed Metal texture allocations are excluded from the live texture count.\n• Ori and the Blind Forest. WoW64 keeps enough repeated self-modifying-code messages for diagnosis and samples the rest.\n\nCompatibility options and diagnostics…"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "BCD uses the local network to pair with this device for JIT, without a computer, and, if you turn it on in Settings, to download Steam games from a PC on this network or to send the live log to your own devices on this Wi-Fi.",
+          "NSPhotoLibraryAddUsageDescription": "BCD saves the screenshots you take in a game to your photo library. It never reads your photos."
+        }
+      },
+      "version": "0.1.1000",
+      "versionDate": "2026-12-04T04:32:18Z",
+      "size": 239041250,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1000.ipa"
+    },
+    {
+      "name": "LSX4",
+      "bundleIdentifier": "com.llayerlinux.LSX4RuntimeProbe",
+      "developerName": "lpfoj",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.llayerlinux.LSX4RuntimeProbe.png",
+      "localizedDescription": "The first working open-source PlayStation 4/5 emulator for Android & iOS",
+      "subtitle": "The first working open-source PlayStation 4/5 emulator for…",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/LSX4.rel-ios-jit-128.9954.ipa",
+          "size": 77020574,
+          "version": "128.9954",
+          "buildVersion": "128.9954",
+          "date": "2026-12-04T00:23:02Z",
+          "minOSVersion": "12.0",
+          "localizedDescription": "Download IPA | IPA + English instructions\n\n• Fixed games failing to start on iOS 27.2.1 and later with fex_mapped_entry_failed (status -5), including The Last of Us Remastered.\n• Other regional editions now use the same per-game settings as the tested ones: God of War III Remastered US (CUSA01623), The Last of Us Remastered US and EU digital (CUSA00552, CUSA00557) and Bloodborne (CUSA00900, CUSA00207, CUSA01363, CUSA03023, CUSA00208, CUSA00299). Without them God of War III could stop on a black screen at start.\n• Lower memory use, so heavy games have more room on iPhones with less RAM.\n• If iOS closes a game because it ran out of memory, LSX4 now says so on the next launch and shows the memory limit of your iPhone.\n• Larger on-screen face buttons with a little more space between them.\n\nInstallation guide\n\niOS 26+, JIT. Update using the same signing account and bundle ID. Keep app extensions enabled when signing."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Локальное соединение на iPhone для подготовки JIT через LocalDevVPN."
+        }
+      },
+      "version": "128.9954",
+      "versionDate": "2026-12-04T00:23:02Z",
+      "size": 77020574,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/LSX4.rel-ios-jit-128.9954.ipa"
+    },
+    {
       "name": "Stremio Origin",
       "bundleIdentifier": "app.stremioorigin.ios",
       "developerName": "stremio-origin",
@@ -437,42 +508,6 @@
       "versionDate": "2026-11-30T11:23:15Z",
       "size": 2368670,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.32.ipa"
-    },
-    {
-      "name": "BCD",
-      "bundleIdentifier": "com.thebcd69.bcd",
-      "developerName": "thebcd69",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.thebcd69.bcd.png",
-      "localizedDescription": "BCD: Windows games on iPhone and iPad. Steam and GOG built in.",
-      "subtitle": "BCD: Windows games on iPhone and iPad. Steam and GOG built…",
-      "tintColor": "3c94fc",
-      "category": "games",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.724.ipa",
-          "size": 236294165,
-          "version": "0.1.724",
-          "buildVersion": "724",
-          "date": "2026-11-30T09:42:15Z",
-          "minOSVersion": "18.0",
-          "localizedDescription": "BCD can put the game on an external display while keeping the controls on your device. This release also fixes specific shutdown and startup failures in Reignbreaker, Slay the Spire 2, Unravel and Trine 2, and adds new Auto-Tune options based on the logs players sent.\n\nTV and external displays\n\n• Connect through AirPlay or a cable and start a game. When iOS provides BCD with an external display, BCD puts the game picture on that screen and keeps the touch controls and session menus on your iPhone or iPad. The picture uses the external screen's bounds and your Aspect & scaling setting.\n• Touch input on your device works as a trackpad for the game on the other screen. A connected mouse uses device-side pointer mapping while the picture is on the external display.\n• If the external display disconnects mid-game, the picture moves back to the device. When the game ends, iOS can return to mirroring.\n• To keep regular mirroring during games, choose Mirror the device under Settings › All settings › External display or TV, or set tv-output = mirror in bcd.cfg. The setting is read when the display connects.\n\nGame and launcher fixes\n\n• Reignbreaker. BCD returns to the library when the game exits normally and the system Dock host subsequently crashes during shutdown and stays down. The game and the host are checked separately so a running game keeps its session.\n• Slay the Spire 2. Fixed a reservation bug in the pool-window-cut option. The temporary reservation now stops before the chosen address, leaving room for the JIT pool.\n• Unravel and the EA app. When the EA service's 64-bit child fails to map its Windows runtime under BCD's advisory address limit, BCD can retry above that limit if the optional hook zone is disabled.\n• Trine 2 on Epic Games. The signed-in launcher reads the effective Auto-Tune settings before deciding whether to hold BCD Host for the game start. This makes the host-start option take effect when supplied by Auto-Tune.\n• Grand Theft Auto V Enhanced. For local starts using the Rockstar services option, BCD writes the services batch with the effective game settings before starting Wine.\n• Sword Art Online: Integral Factor. Wine can complete a memory protection change when a DLL export name is outside readable memory.\n• Risk of Rain 2. The source-built Direct3D 11 renderer skips draws that depend on a graphics pipeline Metal failed to create.\n• DELTARUNE. BCD Dock measures the executable window in the selected Steam installation.\n\nAuto-Tune compatibility options\n\nAuto-Tune offers these settings when it sees the matching failure. Each option applies to the game when enabled.\n\n| Game or launcher | What Auto-Tune can try |\n| --- | --- |\n| F1 2020 in Direct3D 12 | d3d12-make-resident = 1 can acknowledge supported, already-backed resources when the game keeps calling MakeResident before its first frame. |\n| Cyberpunk 2077 | oversize-reserve-spread = 1 can move an overlapping 32 GiB reservation beyond the earlier 16 GiB range. The pipeline-library setting is offered separately when startup stalls in CreatePipelineLibrary. |\n| Dead or Alive 4 | Enable AVX emulation when its runtime tries to execute an AVX instruction with AVX disabled. |\n| Borderlands 2 | Try emulated Direct3D 9 when the native launcher exhausts its 32-bit address space. |\n| The EA app | Try a split JIT pool or retry the second pool region, depending on which allocation failed. |\n| Tape to Tape and Spyro Reignited Trilogy | Keep compatible x64 images in their original mappings when image copies are filling the JIT pool. |\n| The Elder Scrolls III: Morrowind | Try the Direct3D 8 path through Direct3D 9 when Wine cannot create the game's OpenGL context. |\n| Trails in the Sky demo | Supply a virtual display path when the launch produced an empty display list and a one-pixel window. |\n| ARC Raiders | Make Wine's optional Windows Installer libraries available when the startup loader needs them. |…"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.developer.kernel.extended-virtual-addressing",
-          "com.apple.developer.kernel.increased-memory-limit",
-          "get-task-allow"
-        ],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "BCD uses the local network to pair with this device for JIT, without a computer, and, if you turn it on in Settings, to download Steam games from a PC on this network or to send the live log to your own devices on this Wi-Fi.",
-          "NSPhotoLibraryAddUsageDescription": "BCD saves the screenshots you take in a game to your photo library. It never reads your photos."
-        }
-      },
-      "version": "0.1.724",
-      "versionDate": "2026-11-30T09:42:15Z",
-      "size": 236294165,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.724.ipa"
     },
     {
       "name": "Get More Ram",
@@ -959,41 +994,6 @@
       "versionDate": "2026-11-08T22:05:57Z",
       "size": 16924687,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/StikDebug.rel-3.2.2.ipa"
-    },
-    {
-      "name": "LSX4",
-      "bundleIdentifier": "com.llayerlinux.LSX4RuntimeProbe",
-      "developerName": "lpfoj",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.llayerlinux.LSX4RuntimeProbe.png",
-      "localizedDescription": "The first working open-source PlayStation 4/5 emulator for Android & iOS",
-      "subtitle": "The first working open-source PlayStation 4/5 emulator for…",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/LSX4.rel-ios-jit-128.9934.ipa",
-          "size": 77017813,
-          "version": "128.9934",
-          "buildVersion": "128.9934",
-          "date": "2026-11-08T00:33:06Z",
-          "minOSVersion": "12.0",
-          "localizedDescription": "Download IPA · IPA + English instructions\n\n• Fixed visual issues in select games, including green video frames in The Last of Us Remastered and title-screen flicker in God of War III Remastered.\n• Updated per-game settings and presets, including a presentation setting for God of War III Remastered.\n\nInstallation guide\n\niOS 26+ · JIT. Update using the same signing account and bundle ID. Keep app extensions enabled when signing."
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.developer.kernel.extended-virtual-addressing",
-          "com.apple.developer.kernel.increased-memory-limit",
-          "get-task-allow"
-        ],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "Локальное соединение на iPhone для подготовки JIT через LocalDevVPN."
-        }
-      },
-      "version": "128.9934",
-      "versionDate": "2026-11-08T00:33:06Z",
-      "size": 77017813,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/LSX4.rel-ios-jit-128.9934.ipa"
     },
     {
       "name": "MiniWatts",
