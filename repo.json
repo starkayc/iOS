@@ -8,6 +8,84 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "Apollo",
+      "bundleIdentifier": "com.christianselig.Apollo",
+      "developerName": "Apollo-Reborn",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.christianselig.Apollo.png",
+      "localizedDescription": "iOS tweak for Apollo Reddit app - use your own API keys, unlocked Ultra features, and other enhancements",
+      "subtitle": "iOS tweak for Apollo Reddit app - use your own API keys…",
+      "tintColor": "3c94fc",
+      "category": "social",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Apollo-Reborn.rel-1.15.11_4.2.0.ipa",
+          "size": 135015868,
+          "version": "4.2.0",
+          "buildVersion": "305",
+          "date": "2026-12-04T21:05:49Z",
+          "minOSVersion": "15.0",
+          "localizedDescription": "Features\n\n• Add Reddit's For You feed to Home: pick For You in Home's Sort by… menu to see the posts Reddit picks for you, drawn with Apollo's own post cards (#1641: @jordanearle)\n• It needs a signed-in account: API-Key-Free accounts load it right away, and API-key accounts sign in to reddit.com once, the same sign-in Polls use. It stays on across launches until you pick another sort\n• Add GraphQL (Beta) for API-Key-Free accounts: with Use GraphQL on, Apollo loads a subreddit's posts, a post's comments and their \"more replies\" through Reddit's GraphQL API, the one Reddit's own apps use, which Reddit counts separately from the usual rate limit (#1811, #1818: @DeltAndy123, @icpryde)\n• Off by default under Accounts & API Keys → Routes → GraphQL (Beta). It covers a subreddit's Best, Hot, New and Top, its details, threads and lookups by ID such as your subreddits' icons; Home, r/all, profiles, search and everything you post take the usual route, as does anything it can't answer\n• While the usual route waits out a rate limit, a subreddit's next page and a thread's \"more replies\" keep loading through GraphQL\n• Turn the composer's formatting bar into a floating Liquid Glass capsule with every option in one strip you swipe sideways, including Spoiler, Strikethrough, Header, lists, Code, Text Faces and SpongeText that used to sit behind ••• (#1718, #1799: @IllIIllIllIllII, @icpryde)\n• r/ and u/ suggestions and Add Title To Link now show inside the capsule, and the strip scrolls even with Disable Left Swipes and Disable Right Swipes on; the classic look keeps Apollo's bar\n• Give the comment and post composers a modern look on iOS 26: on Liquid Glass, Distinguish and Sticky become capsules, the \"replying to\" text sits in a rounded card and Post fills with your accent, and new posts' Media, Link and Text tabs use rounded cards like Poll (#1723: @IllIIllIllIllII)\n• The rounded post tabs show on the classic look on iOS 26 too, and on the closed iPhone Duo the post-type picker no longer runs under the status column\n• Play GIF galleries in the feed: Reddit galleries with GIFs now use the swipe-through gallery instead of a still three-image collage, and the page you're on plays muted and looping while it's on screen (#1776: @IllIIllIllIllII)\n• It follows Apollo's Autoplay GIFs/Videos setting, and galleries that mix images and GIFs work too\n• Open follow-up choices as submenus in Liquid Glass menus, such as Top's time ranges under Sort and the Delete confirmation under a post's or comment's •••, instead of closing the menu and opening a new one (#1766: @DeltAndy123)\n• This also covers Add to Multireddit, Default Posts Sort, Default Reddit to Load → Multireddit and moderator menus such as Comment Nuke, the Mod Log filters, Unapprove and Unmute Modmail\n• Add Reddit Tracking under Privacy so your accounts aren't tied together: Apollo stops sending this phone's ID when it asks Reddit for a signed-out token, keeps Reddit's visitor cookies off requests made as your accounts, and clears Reddit's leftover site data before another web sign-in (#1816: @icpryde)\n• Send Device ID and Keep Reddit Cookies bring the old behavior back and are off by default; a User Agent picker offers Default or this device's Safari, which stays current after iOS updates\n• Show a red suspension banner when Reddit has suspended your account, with the time left and a tap to read Reddit's notice, instead of comments failing with \"Authentication Error\" and API-Key-Free accounts hitting the rate limit with no reason given (#1772: @icpryde)\n• It reminds you at most once a day (once a week for a permanent suspension), its ••• has Remind Me in a Week and Don't Remind Me Again, and Suspension Banner under Accounts & API Keys turns it off\n• On API-Key-Free accounts, \"Reddit Rate Limit Reached\" now shows once per limit and once more when you come back after a minute away, instead of every time you open Control Center or the notification shade…"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "aps-environment",
+          "com.apple.developer.associated-domains",
+          "com.apple.developer.group-session",
+          "com.apple.developer.icloud-container-identifiers",
+          "com.apple.developer.ubiquity-kvstore-identifier",
+          "com.apple.developer.weatherkit",
+          "com.apple.security.application-groups",
+          "keychain-access-groups"
+        ],
+        "privacy": {
+          "NSCameraUsageDescription": "Used to take photos to upload for sharing.",
+          "NSFaceIDUsageDescription": "Unlock Apollo when re-opening in order to prevent unauthorized access.",
+          "NSLocationWhenInUseUsageDescription": "Checked once to calculate sunset/sunrise times for the location.",
+          "NSMotionUsageDescription": "Detect rotations in Media Viewer and offer corresponding options.",
+          "NSPhotoLibraryAddUsageDescription": "Save media to photo library.",
+          "NSPhotoLibraryUsageDescription": "Used to save media or to select images to upload for sharing."
+        }
+      },
+      "version": "4.2.0",
+      "versionDate": "2026-12-04T21:05:49Z",
+      "size": 135015868,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Apollo-Reborn.rel-1.15.11_4.2.0.ipa"
+    },
+    {
+      "name": "WQ Files",
+      "bundleIdentifier": "cz.kolbi.wqfiles",
+      "developerName": "kolbicz",
+      "iconURL": "https://starkayc.github.io/iOS/icons/cz.kolbi.wqfiles.png",
+      "localizedDescription": "File browser, app data manager and cache cleaner for iOS 26 and 27 (worse_query, no jailbreak)",
+      "subtitle": "File browser, app data manager and cache cleaner for iOS 26…",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.40.ipa",
+          "size": 2411848,
+          "version": "0.9.40",
+          "buildVersion": "122",
+          "date": "2026-12-04T19:39:34Z",
+          "minOSVersion": "26.0",
+          "localizedDescription": "Requires: iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. Not supported: iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see Tested devices.\nNeeds: a sideloading tool that keeps the App Group entitlement; see Signing in the README.\n\nWorse Query Files 0.9.40\n\nSee what a restore would change before you run it, restores that no longer give up when the app keeps writing, backups of App Groups that move between devices, three more Shortcuts actions, and a crash report in the Log.\n\nNew\n\n• Compare a backup with the current data: the Restore …? question has a new button, Compare with Current Data…. It lists what changed, was deleted or is new since the backup, so you see what the restore replaces, brings back and removes. It works for apps and App Groups.\n• Nothing is changed by comparing. Restore… on that screen leads back to the restore question.\n• The screen shows the first 300 items of each list; the Log gets all of them.\n• A backup made before 0.9.31 has no file list, so comparing it takes longer: its files are read first.\n• Share any backup: with more than one backup of an app or App Group, Share a Backup… (n) asks which one to share. Before, only the latest could be shared.\n• Import as Backup for App Groups: a group's menu (Apps → tap an app → App Groups… (n) → the group) now has Import as Backup…. It takes a group backup shared from WQ Files, as its ZIP or as the unpacked folder, so App Group data can move to another device like app data.\n• Three more Shortcuts actions (thirteen in total):\n• Back Up App Group takes a group identifier and gives the backup folder.\n• List App Backups takes an app's bundle ID or a group identifier and gives its backup folders, newest first. It only reads, so it works without Allow Shortcuts to Change Files.\n• Restore App Backup takes a backup folder and restores it into its app or App Group. It does not ask, so use it with care: the current data is backed up first and put back if anything fails, as in the app. A backup that is unverified or was changed after it was made is refused; restore those in WQ Files.\n• Crash report in the Log: if WQ Files crashes, the next start says so and puts a report into the Log: the exception or signal, the stack, and for an exception the last Log lines before it. Nothing is sent anywhere. If you report a crash, please share the Log.\n\nFixed\n\n• Restore failed when the app kept writing: before a restore, WQ Files copies the app's current data so it can be put back. If a file changed during that copy, the restore stopped with \"The source changed while it was being copied\". This happened most right after an app was installed or opened (reported for TikTok after a reinstall).\n• The copy is now tried up to three times, a few seconds apart.\n• If the data still changes, nothing is touched and WQ Files asks: Try Again after closing the app, or Restore Anyway. With Restore Anyway the copy of the current data is taken as it is; a file being written at that moment may be incomplete in it. Such a copy is labelled \"taken while the app was writing\".\n• Back Up Data stays strict: a backup you make yourself is only saved when nothing changed while it was copied. It also retries three times, and then says to close the app.\n• Crash in Apps with Show → Backed Up: pulling down to refresh could crash the app. The Backed Up list also emptied and filled again after every rescan; it now keeps its rows. Not yet confirmed by the reporter: if it still crashes, the new crash report in the Log will say where.\n• iPad: text hidden under the tab bar: on an iPad the tab bar floats at the top and covered the line \"Last scanned … · Pull to refresh\" on Apps and Cache Cleaner. The line is now shown in the list there. The file viewers can still have a line under the tab bar on an iPad.…"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Wi-Fi Sharing lets browsers on your network open the folder you share."
+        }
+      },
+      "version": "0.9.40",
+      "versionDate": "2026-12-04T19:39:34Z",
+      "size": 2411848,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.40.ipa"
+    },
+    {
       "name": "osu!",
       "bundleIdentifier": "sh.ppy.osulazer",
       "developerName": "ppy",
@@ -477,39 +555,6 @@
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/NeoFreeBird.rel-7.4.0.ipa"
     },
     {
-      "name": "WQ Files",
-      "bundleIdentifier": "cz.kolbi.wqfiles",
-      "developerName": "kolbicz",
-      "iconURL": "https://starkayc.github.io/iOS/icons/cz.kolbi.wqfiles.png",
-      "localizedDescription": "File browser, app data manager and cache cleaner for iOS 26 and 27 (worse_query, no jailbreak)",
-      "subtitle": "File browser, app data manager and cache cleaner for iOS 26…",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.32.ipa",
-          "size": 2368670,
-          "version": "0.9.32",
-          "buildVersion": "117",
-          "date": "2026-11-30T11:23:15Z",
-          "minOSVersion": "26.0",
-          "localizedDescription": "Requires: iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. Not supported: iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see Tested devices.\nNeeds: a sideloading tool that keeps the App Group entitlement; see Signing in the README.\n\nWorse Query Files 0.9.32\n\nBack up an app's App Groups, release notes in the app, file actions that work while searching, and restore errors that name the file.\n\nNew\n\n• Back up App Groups: many apps keep most of their data in an App Group rather than in their own folder (WhatsApp keeps its chats and media there, see #78). In Apps, tap an app → App Groups… (n) to see the groups it probably uses, with their sizes.\n• Each group has Back Up Data, Restore Backup, Share Latest Backup (AirDrop…), Open Data Folder and Copy Identifier. Back Up All backs up every group of the app at once.\n• Group backups appear in App Backups under the group's identifier, with the same checks as app backups: a content hash, the file list, the \"Backup was edited\" warning, and a backup of the current data before every restore.\n• Restoring a group asks first and names the installed apps that probably use it, since they all see the change. Close those apps before restoring.\n• Group backups are separate from the app's own backup: back up both when you need everything.\n• iOS doesn't record which app owns a group, so groups are matched by name: groups named after the app, and other groups from the same developer. A group named unlike its app isn't listed; open it from the App Groups folder instead.\n• Release notes in the app: Settings → Release Notes lists every version, newest first, and shows its notes without a connection (#75). In the classic design the row is in the tools list on the start screen. The notes are in English.\n\nFixed\n\n• Language in LiveContainer: the language picked in Settings → Language had no effect when WQ Files ran inside LiveContainer, so the app could stay in a language you couldn't change (#77). WQ Files now loads the picked language itself. Not yet confirmed in LiveContainer: if it still doesn't switch, please send the Log.\n• System Default still follows the language iOS starts the app in. If that is the wrong one in LiveContainer, pick a language from the list.\n• File actions while searching: with the search field open in the file browser, Share as ZIP, Share, Rename, Delete and the other actions that open a sheet or ask first did nothing, and their messages weren't shown. They now work from search results, and closing a progress window no longer closes the search.\n• \"Backup was edited\" for older backups: backups made before 0.9.31 have no file list, so the warning now says plainly that it can't name the changed files, instead of listing nothing.\n\nChanged\n\n• Clearer restore errors: when a restore stops because its copy of the backup doesn't match the backup (\"The copied tree could not be verified\"), the message now names the first file that differs, and the Log lists up to 20 differences with sizes and permissions. If the backup itself changed during the restore, it says that instead. Nothing is changed in either case. If you see this, please send the Log.\n\nKnown issue\n\n• Import as Backup → Folder does nothing when WQ Files was installed directly over USB with ios-deploy or ideviceinstaller: iOS then doesn't hand the picked folder back to the app (#72, found by truongtv22 on iOS 27.2.1). Install with AltStore, SideStore or another tool from Signing instead, or zip the folder and pick the ZIP with File. See Troubleshooting.\n\nCredit…"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.security.application-groups"
-        ],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "Wi-Fi Sharing lets browsers on your network open the folder you share."
-        }
-      },
-      "version": "0.9.32",
-      "versionDate": "2026-11-30T11:23:15Z",
-      "size": 2368670,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.32.ipa"
-    },
-    {
       "name": "Get More Ram",
       "bundleIdentifier": "com.aigch.nmsl",
       "developerName": "hugeBlack",
@@ -794,51 +839,6 @@
       "versionDate": "2026-11-16T06:50:50Z",
       "size": 75485382,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Nuvio-Enhanced.rel-1.0.0.ipa"
-    },
-    {
-      "name": "Apollo",
-      "bundleIdentifier": "com.christianselig.Apollo",
-      "developerName": "Apollo-Reborn",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.christianselig.Apollo.png",
-      "localizedDescription": "iOS tweak for Apollo Reddit app - use your own API keys, unlocked Ultra features, and other enhancements",
-      "subtitle": "iOS tweak for Apollo Reddit app - use your own API keys…",
-      "tintColor": "3c94fc",
-      "category": "social",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Apollo-Reborn.rel-1.15.11_4.1.0.ipa",
-          "size": 129416970,
-          "version": "4.1.0",
-          "buildVersion": "304",
-          "date": "2026-11-14T03:22:21Z",
-          "minOSVersion": "15.0",
-          "localizedDescription": "Features\n\n• Add a Subreddit Switcher choice of Classic or Modern under Interface → Display & Navigation: Classic brings back Apollo's original Favorites popup for title taps and Posts tab holds, and Modern keeps the search sheet (#1604: @IllIIllIllIllII)\n• Classic is the default on regular iPhones, so updating from 4.0.x brings the popup back; Modern is the default on iPhone Duo\n• Modern now opens with the keyboard up and starts loading your pick right away, and on the iPhone Duo holding the Posts tab opens the switcher from the side rail and when unfolded\n• Add Jump Button Navigation so the comment jump button can step through comments posted since your last visit instead of top-level threads; press and hold to go back one (#1506: @IllIIllIllIllII)\n• Choose Threads (default) or New Comments under Settings → General below Jump Button Position, or from a post's ••• menu; the button shows a NEW label in that mode\n• Add Tint Tab Bar Icons to give unselected tab icons a muted shade of your theme's accent, on the classic and Liquid Glass tab bars and the iPhone Duo side rail (#1684: @IllIIllIllIllII, @AcornElf)\n• Add Accent Navigation Buttons on Liquid Glass to draw Back, toolbar and menu buttons in your theme's accent; titles stay neutral\n• Both are off by default under Settings → Appearance → Theme Manager → Options\n• Add Unread Badges under Interface to show the Inbox's unread count as a small dot on the tab bar and on the Inbox's Notifications and Chat tabs, and to color unread badges with your theme's accent instead of red (#1680: @icpryde, @AcornElf)\n• Compact Dot on Tab Bar, Compact Dot in Inbox (shown while modern Chat is on) and Theme Color are each off by default\n• Show Hidden & Deleted in Apollo's own post and comment lists, so results follow your post size, thumbnails, text size, themes, swipe actions and menus, and open their threads like anywhere else (#1485: @IllIIllIllIllII)\n• Items keep their Hidden, Removed or Deleted label, removed posts keep their saved title and media, and the Posts tab has its own Compact Posts / Large Thumbnails button\n• Add a Spelling setting under Interface → Display & Navigation: Apollo Reborn's screens now use American spelling to match Apollo, and choosing British changes the whole app's spelling to British (#1648: @IllIIllIllIllII)\n• Posts, comments, usernames and subreddit names keep the spelling they were written with\n• Add All+ to blend NSFW posts back into r/all by Reddit's own hot ranking, the way old Reddit's r/all showed them (#1472: @nnastasi)\n• Off by default: turn on Show NSFW in r/all under Posts & Feeds → All+; it applies to the Hot, Best and Rising sorts, and an optional NSFW boost slider moves them higher\n• Make swipes on the open iPhone Duo follow your finger: Back within a pane, closing a thread, opening and closing the subreddit list and leaving a profile, with a forward swipe to bring a closed thread or profile back (#1656: @IllIIllIllIllII)\n• With Disable Left Swipes on, swipe right anywhere in a pane to go Back, folded or unfolded, while galleries and carousels keep their own swipes (#1476: @nnastasi)\n• Turning Split View on or off no longer squashes post and comment text or makes the title bar jump, and sideways drags no longer open posts or start the text loupe\n• Add a draggable divider between the feed and thread in the open iPhone Duo's landscape split view: hold the grip and drag to resize, and Apollo remembers your width (#1672: @IllIIllIllIllII)\n• It snaps near ⅓, 40%, 50% and 60%; double-tap the grip to return to 50/50\n• Use the Focused feed layout in open portrait on the iPhone Duo too, and switch layouts from feeds and threads opened in Inbox, Account and Search (#1682, #1652: @IllIIllIllIllII)\n• Tall images, galleries and videos now fill the Focused column instead of half its width…"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "aps-environment",
-          "com.apple.developer.associated-domains",
-          "com.apple.developer.group-session",
-          "com.apple.developer.icloud-container-identifiers",
-          "com.apple.developer.ubiquity-kvstore-identifier",
-          "com.apple.developer.weatherkit",
-          "com.apple.security.application-groups",
-          "keychain-access-groups"
-        ],
-        "privacy": {
-          "NSCameraUsageDescription": "Used to take photos to upload for sharing.",
-          "NSFaceIDUsageDescription": "Unlock Apollo when re-opening in order to prevent unauthorized access.",
-          "NSLocationWhenInUseUsageDescription": "Checked once to calculate sunset/sunrise times for the location.",
-          "NSMotionUsageDescription": "Detect rotations in Media Viewer and offer corresponding options.",
-          "NSPhotoLibraryAddUsageDescription": "Save media to photo library.",
-          "NSPhotoLibraryUsageDescription": "Used to save media or to select images to upload for sharing."
-        }
-      },
-      "version": "4.1.0",
-      "versionDate": "2026-11-14T03:22:21Z",
-      "size": 129416970,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Apollo-Reborn.rel-1.15.11_4.1.0.ipa"
     },
     {
       "name": "Ketamine",
