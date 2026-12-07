@@ -8,6 +8,65 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "Stremio",
+      "bundleIdentifier": "com.stremio.pal",
+      "developerName": "gorlev",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.stremio.pal.png",
+      "localizedDescription": "Unofficial AltStore-format source collection for Stremio iOS and tvOS",
+      "subtitle": "Unofficial AltStore-format source collection for Stremio…",
+      "tintColor": "3c94fc",
+      "category": "entertainment",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Stremio.rel-2.1.4b29.ipa",
+          "size": 88270094,
+          "version": "2.1.4",
+          "buildVersion": "29",
+          "date": "2026-12-07T18:56:31Z",
+          "minOSVersion": "15.0",
+          "localizedDescription": "Mirror of Stremio 2.1.4 (build 29), published 2026-12-07.\n\nThis is an unofficial mirror. The IPAs here are the unmodified files Stremio publishes on dl.strem.io, byte for byte — this repo does not build, repackage or re-sign anything. Stremio holds all rights to the app; if you represent them and want a build removed, open an issue and it will be.\n\nFiles\n\n| Platform | File | Size | Minimum OS |\n| --- | --- | --- | --- |\n| iOS | stremio_iOS.ipa | 88.3 MB | 15.0 |\n| tvOS | stremio_tvOS.ipa | 78.0 MB | 15.0 |\n\nVerify your download\n\nshasum -a 256 -c SHA256SUMS.txt\n\nThese are the same hashes the JSON sources carry, so a signing app that verifies integrity accepts either copy.\n\nUpstream originals\n\n• iOS: https://dl.strem.io/apple/2.1.4b29/ios/stremio_iOS.ipa\n• tvOS: https://dl.strem.io/apple/2.1.4b29/tvos/stremio_tvOS.ipa\n\nUpstream release notes\n\nStremio 2.1.4 (build 29).\n\nInstalling: add the source to your signing app instead of downloading by hand — see the README. These assets exist so a build stays reachable even if it is pulled from the CDN."
+        }
+      ],
+      "appPermissions": {},
+      "version": "2.1.4",
+      "versionDate": "2026-12-07T18:56:31Z",
+      "size": 88270094,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Stremio.rel-2.1.4b29.ipa"
+    },
+    {
+      "name": "WQ Files",
+      "bundleIdentifier": "cz.kolbi.wqfiles",
+      "developerName": "kolbicz",
+      "iconURL": "https://starkayc.github.io/iOS/icons/cz.kolbi.wqfiles.png",
+      "localizedDescription": "File browser, app data manager and cache cleaner for iOS 26 and 27 (worse_query, no jailbreak)",
+      "subtitle": "File browser, app data manager and cache cleaner for iOS 26…",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.50.ipa",
+          "size": 3618141,
+          "version": "0.9.50",
+          "buildVersion": "124",
+          "date": "2026-12-07T19:05:23Z",
+          "minOSVersion": "26.0",
+          "localizedDescription": "Requires: iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. Not supported: iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see Tested devices.\nNeeds: a sideloading tool that keeps the App Group entitlement; see Signing in the README.\n\nWorse Query Files 0.9.50\n\nFolder sizes are back where 0.9.40 showed \"size unavailable\", 30 new languages, a separate switch for Shortcuts that read files, and restores that go through when you chose Restore Anyway.\n\nShortcuts that read files stop working until you turn on a new switch. List Folder, Get File and List App Backups now need Allow Shortcuts to Read Files in Settings, which is off. Copy and Move need it too, together with Allow Shortcuts to Change Files. Shortcuts that only clean caches, back up or restore are not affected.\n\nNew\n\n• 30 new languages: Bengali, Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, Estonian, Filipino, Finnish, French, Greek, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Latvian, Lithuanian, Malay, Norwegian, Persian, Romanian, Serbian, Slovak, Slovenian, Swedish, Tamil, Ukrainian and Urdu, by Mr3242-Scripter (#84). WQ Files now comes in 44 languages; pick one in Settings → Language.\n• Shortcuts actions in your language: the names, descriptions and summaries of WQ Files' actions in the Shortcuts app are translated now. Before, they were always in English.\n• Allow Shortcuts to Read Files: a new switch in Settings, off by default (#85). Up to 0.9.40, any shortcut could list folders and get files from any app's data without asking. A shortcut that can read files can also send them anywhere, so turn it on only if you run shortcuts you trust.\n• Guide: clean caches with Shortcuts: a step-by-step guide to a shortcut that cleans the caches of the apps you choose, with one tap or every night.\n\nFixed\n\n• \"Size unavailable\" for some apps: since 0.9.40, some apps (reported for Alipay) and folders showed no size. The faster way of measuring from 0.9.40 fails on some folders; WQ Files now measures those the old way instead of giving up.\n• Folder sizes after a change: after deleting, moving or saving in a folder, a measurement that was still running could put the old size back.\n• Restore Anyway could still fail: if the app kept writing to a folder during the restore, the restore stopped even after you chose Restore Anyway. It now goes through, and so does putting your data back if the restore fails. The folder list is read again for each attempt, so a folder the app creates in the meantime no longer fails them all.\n• Compare with Current Data missed folders that the backup doesn't have and the restore empties. They are listed as new now.\n• Shortcuts could change WQ Files' own files: changing actions now work only in WQ Files' Documents, not in its other folders. A file moved into its tmp was removed at the next start, even with Allow Deleting off.\n• Unsaved changes: tapping the selected tab while an editor had unsaved changes left without asking. It asks now.\n• Media playback could close an unrelated file after a video or audio file failed to open.\n• Wi-Fi Sharing pages use the language picked in WQ Files and are laid out right to left in Arabic, Hebrew, Persian and Urdu.\n• Delete backups: the message when deleting several backups reads correctly for any number, in every language.\n\nChanged\n\n• README: the Tools section has an overview table and a part for each tool.\n\nCredit\n\nNew design: GpGp700. Sandbox technique: worse_query by Taj C (forcequit). Container enumeration: KAMUI by murk-sus. Resumable scans: hhh2210. Custom inspectors idea: deltaII. Shortcuts read switch: Earth10514TW. Translations: Mr3242-Scripter (30 languages), iosrxwy and FrogTool (Simplified Chinese), kinboy56 (Japanese), hfip (Arabic), hooray804 (Korean), Reinascape (Russian), romlayvn-93 (Vietnamese), buraakkcayir (Turkish review). Thanks to everyone who reported the missing sizes. GPL-3.0-or-later.…"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Wi-Fi Sharing lets browsers on your network open the folder you share."
+        }
+      },
+      "version": "0.9.50",
+      "versionDate": "2026-12-07T19:05:23Z",
+      "size": 3618141,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.50.ipa"
+    },
+    {
       "name": "MiniWatts",
       "bundleIdentifier": "org.zhaohe.MiniWatts",
       "developerName": "ResistanceTo",
@@ -77,39 +136,6 @@
       "versionDate": "2026-12-04T21:05:49Z",
       "size": 135015868,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Apollo-Reborn.rel-1.15.11_4.2.0.ipa"
-    },
-    {
-      "name": "WQ Files",
-      "bundleIdentifier": "cz.kolbi.wqfiles",
-      "developerName": "kolbicz",
-      "iconURL": "https://starkayc.github.io/iOS/icons/cz.kolbi.wqfiles.png",
-      "localizedDescription": "File browser, app data manager and cache cleaner for iOS 26 and 27 (worse_query, no jailbreak)",
-      "subtitle": "File browser, app data manager and cache cleaner for iOS 26…",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.40.ipa",
-          "size": 2411848,
-          "version": "0.9.40",
-          "buildVersion": "122",
-          "date": "2026-12-04T19:39:34Z",
-          "minOSVersion": "26.0",
-          "localizedDescription": "Requires: iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. Not supported: iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see Tested devices.\nNeeds: a sideloading tool that keeps the App Group entitlement; see Signing in the README.\n\nWorse Query Files 0.9.40\n\nSee what a restore would change before you run it, restores that no longer give up when the app keeps writing, backups of App Groups that move between devices, three more Shortcuts actions, and a crash report in the Log.\n\nNew\n\n• Compare a backup with the current data: the Restore …? question has a new button, Compare with Current Data…. It lists what changed, was deleted or is new since the backup, so you see what the restore replaces, brings back and removes. It works for apps and App Groups.\n• Nothing is changed by comparing. Restore… on that screen leads back to the restore question.\n• The screen shows the first 300 items of each list; the Log gets all of them.\n• A backup made before 0.9.31 has no file list, so comparing it takes longer: its files are read first.\n• Share any backup: with more than one backup of an app or App Group, Share a Backup… (n) asks which one to share. Before, only the latest could be shared.\n• Import as Backup for App Groups: a group's menu (Apps → tap an app → App Groups… (n) → the group) now has Import as Backup…. It takes a group backup shared from WQ Files, as its ZIP or as the unpacked folder, so App Group data can move to another device like app data.\n• Three more Shortcuts actions (thirteen in total):\n• Back Up App Group takes a group identifier and gives the backup folder.\n• List App Backups takes an app's bundle ID or a group identifier and gives its backup folders, newest first. It only reads, so it works without Allow Shortcuts to Change Files.\n• Restore App Backup takes a backup folder and restores it into its app or App Group. It does not ask, so use it with care: the current data is backed up first and put back if anything fails, as in the app. A backup that is unverified or was changed after it was made is refused; restore those in WQ Files.\n• Crash report in the Log: if WQ Files crashes, the next start says so and puts a report into the Log: the exception or signal, the stack, and for an exception the last Log lines before it. Nothing is sent anywhere. If you report a crash, please share the Log.\n\nFixed\n\n• Restore failed when the app kept writing: before a restore, WQ Files copies the app's current data so it can be put back. If a file changed during that copy, the restore stopped with \"The source changed while it was being copied\". This happened most right after an app was installed or opened (reported for TikTok after a reinstall).\n• The copy is now tried up to three times, a few seconds apart.\n• If the data still changes, nothing is touched and WQ Files asks: Try Again after closing the app, or Restore Anyway. With Restore Anyway the copy of the current data is taken as it is; a file being written at that moment may be incomplete in it. Such a copy is labelled \"taken while the app was writing\".\n• Back Up Data stays strict: a backup you make yourself is only saved when nothing changed while it was copied. It also retries three times, and then says to close the app.\n• Crash in Apps with Show → Backed Up: pulling down to refresh could crash the app. The Backed Up list also emptied and filled again after every rescan; it now keeps its rows. Not yet confirmed by the reporter: if it still crashes, the new crash report in the Log will say where.\n• iPad: text hidden under the tab bar: on an iPad the tab bar floats at the top and covered the line \"Last scanned … · Pull to refresh\" on Apps and Cache Cleaner. The line is now shown in the list there. The file viewers can still have a line under the tab bar on an iPad.…"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.security.application-groups"
-        ],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "Wi-Fi Sharing lets browsers on your network open the folder you share."
-        }
-      },
-      "version": "0.9.40",
-      "versionDate": "2026-12-04T19:39:34Z",
-      "size": 2411848,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.40.ipa"
     },
     {
       "name": "osu!",
@@ -248,32 +274,6 @@
       "versionDate": "2026-12-02T00:39:48Z",
       "size": 32596138,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Stremio-Origin.rel-1.2.2.ipa"
-    },
-    {
-      "name": "Stremio",
-      "bundleIdentifier": "com.stremio.pal",
-      "developerName": "gorlev",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.stremio.pal.png",
-      "localizedDescription": "Unofficial AltStore-format source collection for Stremio iOS and tvOS",
-      "subtitle": "Unofficial AltStore-format source collection for Stremio…",
-      "tintColor": "3c94fc",
-      "category": "entertainment",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Stremio.rel-2.1.3b28.ipa",
-          "size": 88297123,
-          "version": "2.1.3",
-          "buildVersion": "28",
-          "date": "2026-11-24T12:24:37Z",
-          "minOSVersion": "15.0",
-          "localizedDescription": "Mirror of Stremio 2.1.3 (build 28), published 2026-11-23.\n\nThis is an unofficial mirror. The IPAs here are the unmodified files Stremio publishes on dl.strem.io, byte for byte — this repo does not build, repackage or re-sign anything. Stremio holds all rights to the app; if you represent them and want a build removed, open an issue and it will be.\n\nFiles\n\n| Platform | File | Size | Minimum OS |\n| --- | --- | --- | --- |\n| iOS | stremio_iOS.ipa | 88.3 MB | 15.0 |\n| tvOS | stremio_tvOS.ipa | 78.1 MB | 15.0 |\n\nVerify your download\n\nshasum -a 256 -c SHA256SUMS.txt\n\nThese are the same hashes the JSON sources carry, so a signing app that verifies integrity accepts either copy.\n\nUpstream originals\n\n• iOS: https://dl.strem.io/apple/2.1.3b28/ios/stremio_iOS.ipa\n• tvOS: https://dl.strem.io/apple/2.1.3b28/tvos/stremio_tvOS.ipa\n\nUpstream release notes\n\nFeatures\n\n• Redesigned toast notifications with adaptive layouts and Liquid Glass styling on supported systems.\n• Added dismissible toast cards with swipe gestures and stacked notifications.\n• Added in-app notifications and modals with artwork and action buttons.\n\nFixes\n\n• Dialogs now appear one at a time, preventing announcements, profile selection, subtitle prompts and add-on confirmations from conflicting.\n• Preserved rounded-button styling on Mac, including Liquid Glass effects on supported versions and custom backgrounds on macOS 12.\n\nInstalling: add the source to your signing app instead of downloading by hand — see the README. These assets exist so a build stays reachable even if it is pulled from the CDN."
-        }
-      ],
-      "appPermissions": {},
-      "version": "2.1.3",
-      "versionDate": "2026-11-24T12:24:37Z",
-      "size": 88297123,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Stremio.rel-2.1.3b28.ipa"
     },
     {
       "name": "Tsumiru",
