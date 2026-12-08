@@ -8,6 +8,42 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "BCD",
+      "bundleIdentifier": "com.thebcd69.bcd",
+      "developerName": "thebcd69",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.thebcd69.bcd.png",
+      "localizedDescription": "BCD: Windows games on iPhone and iPad. Steam and GOG built in.",
+      "subtitle": "BCD: Windows games on iPhone and iPad. Steam and GOG built…",
+      "tintColor": "3c94fc",
+      "category": "games",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1005.ipa",
+          "size": 239422382,
+          "version": "0.1.1005",
+          "buildVersion": "1005",
+          "date": "2026-12-08T05:15:35Z",
+          "minOSVersion": "18.0",
+          "localizedDescription": "BCD 0.1.1005 (Beta)\n\nBCD 0.1.1005 brings opt-in single-pass Native Metal Post-FX + .cube 3D LUT color grading across Direct3D, OpenGL/Zink and Vulkan, real Steam achievement icons, 1 GiB / 4 GiB streaming local mod imports for texture mods, a clearer Performance HUD battery percentage (Batt XX%), fast permanent folder deletion inside drive_c, customizable Windows Desktop entries, smoother Steam downloads, iOS 27 external display support, and engine, Auto-Tune and recommended-settings fixes based on 0.1.1000 beta reports.\n\nVisual effects, Achievements, Mods & HUD\n\n• Native Metal Post-FX + .cube 3D LUT (opt-in, zero GPU cost when Off).\n• Single-pass Metal shader (Settings › Graphics › Visual effects (Post-FX), game page Display, and live in-game menu › Display): FXAA, CAS sharpening (5-tap), soft Bloom, Brightness / Contrast / Gamma, Vibrance, hardware trilinear Adobe .cube 3D LUT (2³–65³), CRT scanlines/curvature, and Vignette, with built-in Off / Crisp / Vivid / Cinema / CRT Retro / Noir / Custom presets.\n• Works across Direct3D 9/10/11/12 (DXMT), OpenGL (Zink / GLES), and all Vulkan backends (MoltenVK, MoltenVK-patched, and KosmicKrisp on Metal 4). Runs after upscalers (MetalFX Spatial, Lossless Scaling) and frame generators (MetalFX FrameGen, VideoToolbox Frame Interpolation, Lossless Scaling FrameGen) and stays completely off with zero extra Metal passes whenever presets/effects are disabled.\n• Steam achievement icons. Achievement lists now load each achievement's actual Steam icon (upgraded to HTTPS with CDN fallback and bounded disk thumbnail caching) instead of falling back to the generic medal placeholder.\n• Streaming local mod imports (up to 1 GiB/file & 4 GiB/mod). Removed the 32 MiB in-memory cap on local mod imports via streaming disk staging and ZIP64 support (1 GiB per file, 4 GiB per mod / ZIP, 16,384 entries) so large texture and asset mods import cleanly without spiking memory.\n• Performance HUD battery percentage (Batt XX%). Layout 4 (Report) and Custom HUD › Heat and battery › Battery (%) now label remaining device battery as Batt XX% (amber under 20%, red at or below 10%) and guard UIDevice battery monitoring so the reading stays visible alongside other telemetry.\n\nNew features & interface fixes\n\n• Fast permanent folder deletion inside drive_c. Games copied directly into wine/drive_c from a computer can now be permanently deleted from the game's page or Settings › Storage, without going through the iOS Files app. System folders, saves, external drives and store roots remain protected.\n• Windows Desktop customization. Rename the Windows Desktop entry, pick a custom cover image, and add .exe or .bat shortcuts from Desktop options (Add to Windows Desktop).\n• Arcade theme sync. On first launch, Arcade automatically follows iOS Dark/Light appearance until you pick a different theme.\n• External display / TV mode on iOS 27. Registers UISceneAccessory.externalNonInteractive so external displays work properly on iOS 27.\n• Touch controls. Fixed an issue where \"tap to hold\" could cancel early, and synced touch preset changes cleanly with Settings.\n• External storage. Fixed relative path traversal in GameMover when moving games across symlinked storage roots.\n• Smoother Steam downloads. Moved DepotDownloader's chunk loop off the main actor, switched progress ticks to incremental updates, and cached Auto-Tune and compatibility lookups so the interface stays responsive while downloading large games.\n• Live logs & privacy scrubbing. Strict /api/log path matching with optional Keychain key persistence and reset in Settings, plus expanded log scrubbing for GitHub tokens, Bearer headers and credential key-value pairs.\n• Library scan & Dock crash reporting. Add-a-game and library folder scans now ignore crash-handler executables (crashhandler, crashreport, crashpad). BCD Dock now surfaces a crashed child game process even when its wrapper exits with code 0.\n\nEngine & game fixes…"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "BCD uses the local network to pair with this device for JIT, without a computer, and, if you turn it on in Settings, to download Steam games from a PC on this network or to send the live log to your own devices on this Wi-Fi.",
+          "NSPhotoLibraryAddUsageDescription": "BCD saves the screenshots you take in a game to your photo library. It never reads your photos."
+        }
+      },
+      "version": "0.1.1005",
+      "versionDate": "2026-12-08T05:15:35Z",
+      "size": 239422382,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1005.ipa"
+    },
+    {
       "name": "Stremio",
       "bundleIdentifier": "com.stremio.pal",
       "developerName": "gorlev",
@@ -172,42 +208,6 @@
       "versionDate": "2026-12-04T11:30:45Z",
       "size": 269319263,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1204.0-tachyon.ipa"
-    },
-    {
-      "name": "BCD",
-      "bundleIdentifier": "com.thebcd69.bcd",
-      "developerName": "thebcd69",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.thebcd69.bcd.png",
-      "localizedDescription": "BCD: Windows games on iPhone and iPad. Steam and GOG built in.",
-      "subtitle": "BCD: Windows games on iPhone and iPad. Steam and GOG built…",
-      "tintColor": "3c94fc",
-      "category": "games",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1000.ipa",
-          "size": 239041250,
-          "version": "0.1.1000",
-          "buildVersion": "1000",
-          "date": "2026-12-04T04:32:18Z",
-          "minOSVersion": "18.0",
-          "localizedDescription": "BCD 0.1.1000 (Beta)\n\nBCD moves from alpha to beta with a new Arcade interface, a Store catalog, Steam achievements, local mod management, compatibility reports and additional game compatibility improvements. This release includes all changes since BCD 0.1.724.\n\nStore, achievements and mods\n\n• Browse games from connected stores in Arcade’s Store tab. Filter by provider, search your catalog, sort by title and open a game’s existing details and install flow.\n• Open a Steam game’s Achievements to see icons and descriptions. Account progress is shown when Steam provides it.\n• Mods opens Steam Workshop for eligible games. For verified Steam installations on this device, import a file, folder or ZIP at a new path without overwriting existing files. Each file can be up to 16 MiB and each mod up to 32 MiB. Disable or re-enable imports, or remove them while preserving changed or added files.\n• Compatibility lets you save a result on your device and choose whether to submit it for review. The page can also display reviewed community results when they become available.\n• Arm an optional two- or four-hour gameplay measurement and start, pause or finish it from the in-game menu. It measures game frame submissions, not physical display refreshes; gaps of two seconds or more are excluded. Results include average FPS, 1% low and high FPS, sampled time and device information. A local chart shows FPS over time, and you can choose whether to include the summary in a compatibility report.\n\nArcade\n\nBCD introduces the redesigned Arcade interface. To switch back, choose Settings › Appearance › Interface design › Classic (727).\n\nSteam downloads\n\n• On iOS 26 and later, an active Steam download can continue when you leave BCD if iOS grants background time. Its Live Activity picks up the current game and byte count when background time begins after the transfer has started.\n• When iOS pauses a transfer, returning to BCD resumes the queue in its original order. Games you paused yourself stay paused.\n\nInput and compatibility\n\n• Touch trackpad, mouse-look and Aim each have an optional acceleration setting. The Duo lower touchpad uses the trackpad setting in relative mode.\n• Turing Complete has an updated Zink compatibility profile and a scoped executable-page recheck for a startup failure.\n• A Wine device-name conversion now terminates its output within the allocated buffer.\n\nGame and launcher fixes\n\n• Sonic Rumble Party and Sword Art Online: Integral Factor. BCD validates the readable range of a reused Windows image before copying it into the JIT pool. This prevents the copy from stalling on a page the image no longer owns.\n• Mass Effect 2. BCD keeps the session open after the EA launch stub hands off when its launcher helper is still running.\n• Bendy and the Dark Revival. Windows processes keep the iOS process name intact, avoiding a native crash caused by a stale process-name pointer during system calls.\n• Pentiment. An optional 64-bit Windows Speech library is available at the path the game uses for speech initialization.\n• BioShock Remastered. BCD can request an owned shared depot through the installing app after a manifest refusal under the depot's owner app. Valve issues the key and download permission to the signed-in account.\n• OpenCode. The Windows memory allocator rejects a soft reservation whose requested offset cannot be tracked.\n• Hello Neighbor. ARM64EC thread startup handles an exhausted lookup-cache allocation through normal cleanup.\n• BioShock. The 32-bit Shader Model 4 compiler supports half-precision addition and multiplication; a separate clip-distance shader issue is still diagnosed independently.\n• SnowRunner. DXMT applies texture limits to internal two-dimensional requests and swap-chain resizes. Failed Metal texture allocations are excluded from the live texture count.\n• Ori and the Blind Forest. WoW64 keeps enough repeated self-modifying-code messages for diagnosis and samples the rest.\n\nCompatibility options and diagnostics…"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.developer.kernel.extended-virtual-addressing",
-          "com.apple.developer.kernel.increased-memory-limit",
-          "get-task-allow"
-        ],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "BCD uses the local network to pair with this device for JIT, without a computer, and, if you turn it on in Settings, to download Steam games from a PC on this network or to send the live log to your own devices on this Wi-Fi.",
-          "NSPhotoLibraryAddUsageDescription": "BCD saves the screenshots you take in a game to your photo library. It never reads your photos."
-        }
-      },
-      "version": "0.1.1000",
-      "versionDate": "2026-12-04T04:32:18Z",
-      "size": 239041250,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1000.ipa"
     },
     {
       "name": "LSX4",
