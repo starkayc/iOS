@@ -8,6 +8,76 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "Musly",
+      "bundleIdentifier": "com.dddevid.musly",
+      "developerName": "dddevid",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.dddevid.musly.png",
+      "localizedDescription": "A beautiful Flutter music streaming client for Subsonic-compatible servers with a modern Apple Music-inspired UI.",
+      "subtitle": "A beautiful Flutter music streaming client for…",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Musly.rel-2.1.0.ipa",
+          "size": 14410784,
+          "version": "2.1.0",
+          "buildVersion": "9",
+          "date": "2026-12-08T16:59:41Z",
+          "minOSVersion": "15.0",
+          "localizedDescription": "🎉 Musly v2.1.0\n\n📦 Downloads\n\nAndroid:\n• app-release.apk (universal APK for all devices)\n\niOS:\n• musly-ios.ipa (sideload with AltStore, Sideloadly, or similar — not signed, iOS 15.0+)\n\nWindows:\n• musly-setup.exe (setup installer, run to install Musly)\n• musly-windows.zip (portable version, extract and run)\n\nmacOS:\n• musly-macos.dmg (drag Musly.app to Applications — not notarized)\n\nLinux:\n• *.deb (Debian, Ubuntu, Linux Mint)\n• *.rpm (Fedora, RHEL, openSUSE)\n• *.pkg.tar.zst (Arch Linux, Manjaro)\n• *.AppImage (Universal AppImage for any distro)\n• *.flatpak (Flatpak standalone bundle)\n• *.snap (Snap package)\n• *.tar.gz (portable standalone tarball)\n\nTizen Smart TV:\n• *.tpk (Native version for Tizen 4.0+ / 2018 or newer TVs)\n\n📝 Changelog\nSee CHANGELOG.md\n\n🌍 Translations\nContribute translations at Crowdin"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSAppleMusicUsageDescription": "Musly needs access to your music library to browse and play your songs.",
+          "NSBluetoothAlwaysUsageDescription": "Musly uses Bluetooth to send song information and album artwork to your connected audio devices (car stereo, headphones, speakers).",
+          "NSBluetoothPeripheralUsageDescription": "Musly uses Bluetooth to connect to audio devices and display current playing music information.",
+          "NSDocumentsFolderUsageDescription": "Musly needs access to your files to import local music tracks.",
+          "NSLocalNetworkUsageDescription": "Musly uses the local network to discover and connect to Google Cast devices.",
+          "NSMicrophoneUsageDescription": "Musly requires microphone access for certain audio features.",
+          "NSPhotoLibraryAddUsageDescription": "Musly needs permission to save album artwork to your photo library.",
+          "NSPhotoLibraryUsageDescription": "Musly needs access to your photo library to set custom album artwork."
+        }
+      },
+      "version": "2.1.0",
+      "versionDate": "2026-12-08T16:59:41Z",
+      "size": 14410784,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Musly.rel-2.1.0.ipa"
+    },
+    {
+      "name": "Palladium",
+      "bundleIdentifier": "com.tfourj.Palladium",
+      "developerName": "tfourj",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.tfourj.Palladium.png",
+      "localizedDescription": "iOS Media downloader app based on YT-DLP",
+      "subtitle": "",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Palladium.rel-1.5.2.ipa",
+          "size": 44121380,
+          "version": "1.5.2",
+          "buildVersion": "0",
+          "date": "2026-12-08T19:11:36Z",
+          "minOSVersion": "17.0",
+          "localizedDescription": "What's Changed\n• Add background download Shortcuts action (experimental) by @tfourj in https://github.com/tfourj/Palladium/pull/123\n• resume partial downloads with link based temp folders by @tfourj in https://github.com/tfourj/Palladium/pull/124\n\nLocalization\n• New Crowdin updates in https://github.com/tfourj/Palladium/pull/125\n\nFull Changelog: https://github.com/tfourj/Palladium/compare/v1.5.1...v1.5.2"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSCameraUsageDescription": "Palladium does not use the camera directly. This message is included because bundled system APIs may reference camera access.",
+          "NSPhotoLibraryAddUsageDescription": "Save downloaded videos to your photo library."
+        }
+      },
+      "version": "1.5.2",
+      "versionDate": "2026-12-08T19:11:36Z",
+      "size": 44121380,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Palladium.rel-1.5.2.ipa"
+    },
+    {
       "name": "BCD",
       "bundleIdentifier": "com.thebcd69.bcd",
       "developerName": "thebcd69",
@@ -893,38 +963,6 @@
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Ketamine.rel-1.2.1.ipa"
     },
     {
-      "name": "Palladium",
-      "bundleIdentifier": "com.tfourj.Palladium",
-      "developerName": "tfourj",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.tfourj.Palladium.png",
-      "localizedDescription": "iOS Media downloader app based on YT-DLP",
-      "subtitle": "",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Palladium.rel-1.5.1.ipa",
-          "size": 44070414,
-          "version": "1.5.1",
-          "buildVersion": "0",
-          "date": "2026-11-12T13:24:02Z",
-          "minOSVersion": "17.0",
-          "localizedDescription": "<p align=\"center\">\n<img src=\"Palladium/Resources/Assets.xcassets/palladium_dark.imageset/palladium_dark.png\" width=\"150\" alt=\"Palladium icon\"><br>\n<strong>Palladium</strong><br>\n<em>\niOS Media Downloader based on YT-DLP\n</em>\n</p>\n\nWhat's Changed\n• Add package index repository url setting by @tfourj in https://github.com/tfourj/Palladium/pull/108\n• Clear link field after successful download by @tfourj in https://github.com/tfourj/Palladium/pull/109\n• Add option to embed subtitles into video by @tfourj in https://github.com/tfourj/Palladium/pull/110\n• Add Mac Arm support (Enable Designed for iPad on Mac) by @tfourj in https://github.com/tfourj/Palladium/pull/112\n• Add setting to enable link preview before downloading by @tfourj in https://github.com/tfourj/Palladium/pull/113\n• Add setting to choose saved files folder location by @tfourj in https://github.com/tfourj/Palladium/pull/114\n• Remove tests that don't catch real breakage by @tfourj in https://github.com/tfourj/Palladium/pull/117\n• add download badge table to readme by @tfourj in https://github.com/tfourj/Palladium/pull/118\n• Add support for yt-dlp plugins (experimental) by @tfourj in https://github.com/tfourj/Palladium/pull/119\n\nLocalization\n• New Crowdin updates in https://github.com/tfourj/Palladium/pull/120 https://github.com/tfourj/Palladium/pull/121\n\nFull Changelog: https://github.com/tfourj/Palladium/compare/v1.5.0...v1.5.1"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {
-          "NSCameraUsageDescription": "Palladium does not use the camera directly. This message is included because bundled system APIs may reference camera access.",
-          "NSPhotoLibraryAddUsageDescription": "Save downloaded videos to your photo library."
-        }
-      },
-      "version": "1.5.1",
-      "versionDate": "2026-11-12T13:24:02Z",
-      "size": 44070414,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Palladium.rel-1.5.1.ipa"
-    },
-    {
       "name": "OpenParsec",
       "bundleIdentifier": "com.aigch.OpenParsec",
       "developerName": "hugeBlack",
@@ -1183,44 +1221,6 @@
       "versionDate": "2026-11-05T03:33:53Z",
       "size": 142303569,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Husk.rel-3.4.ipa"
-    },
-    {
-      "name": "Musly",
-      "bundleIdentifier": "com.dddevid.musly",
-      "developerName": "dddevid",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.dddevid.musly.png",
-      "localizedDescription": "A beautiful Flutter music streaming client for Subsonic-compatible servers with a modern Apple Music-inspired UI.",
-      "subtitle": "A beautiful Flutter music streaming client for…",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Musly.rel-2.0.3.ipa",
-          "size": 14317899,
-          "version": "2.0.3",
-          "buildVersion": "8",
-          "date": "2026-10-18T18:19:33Z",
-          "minOSVersion": "15.0",
-          "localizedDescription": "🎉 Musly v2.0.3\n\n📦 Downloads\n\nAndroid:\n• app-release.apk (universal APK for all devices)\n\niOS:\n• musly-ios.ipa (sideload with AltStore, Sideloadly, or similar — not signed, iOS 15.0+)\n\nWindows:\n• musly-setup.exe (setup installer, run to install Musly)\n• musly-windows.zip (portable version, extract and run)\n\nmacOS:\n• musly-macos.dmg (drag Musly.app to Applications — not notarized)\n\nLinux:\n• *.deb (Debian, Ubuntu, Linux Mint)\n• *.rpm (Fedora, RHEL, openSUSE)\n• *.pkg.tar.zst (Arch Linux, Manjaro)\n• *.AppImage (Universal AppImage for any distro)\n• *.flatpak (Flatpak standalone bundle)\n• *.snap (Snap package)\n• *.tar.gz (portable standalone tarball)\n\nTizen Smart TV:\n• *.tpk (Native version for Tizen 4.0+ / 2018 or newer TVs)\n\n📝 Changelog\nSee CHANGELOG.md\n\n🌍 Translations\nContribute translations at Crowdin"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {
-          "NSAppleMusicUsageDescription": "Musly needs access to your music library to browse and play your songs.",
-          "NSBluetoothAlwaysUsageDescription": "Musly uses Bluetooth to send song information and album artwork to your connected audio devices (car stereo, headphones, speakers).",
-          "NSBluetoothPeripheralUsageDescription": "Musly uses Bluetooth to connect to audio devices and display current playing music information.",
-          "NSDocumentsFolderUsageDescription": "Musly needs access to your files to import local music tracks.",
-          "NSLocalNetworkUsageDescription": "Musly uses the local network to discover and connect to Google Cast devices.",
-          "NSMicrophoneUsageDescription": "Musly requires microphone access for certain audio features.",
-          "NSPhotoLibraryAddUsageDescription": "Musly needs permission to save album artwork to your photo library.",
-          "NSPhotoLibraryUsageDescription": "Musly needs access to your photo library to set custom album artwork."
-        }
-      },
-      "version": "2.0.3",
-      "versionDate": "2026-10-18T18:19:33Z",
-      "size": 14317899,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Musly.rel-2.0.3.ipa"
     },
     {
       "name": "Opaline",
