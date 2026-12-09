@@ -46,7 +46,7 @@
   },
   "Feather": {
     "release_type": "stable",
-    "version": "2.9.0"
+    "version": "2.10.1"
   },
   "Ferrite": {
     "release_type": "stable",
@@ -161,7 +161,7 @@
   },
   "Tsumiru": {
     "release_type": "stable",
-    "version": "1.6.6"
+    "version": "1.7.0"
   },
   "Vesper": {
     "release_type": "stable",
