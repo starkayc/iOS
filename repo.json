@@ -8,6 +8,65 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "Feather",
+      "bundleIdentifier": "thewonderofyou.Feather",
+      "developerName": "claration",
+      "iconURL": "https://starkayc.github.io/iOS/icons/thewonderofyou.Feather.png",
+      "localizedDescription": "Free on-device iOS/iPadOS application manager/installer, using certificates part of the Apple Developer Program.",
+      "subtitle": "Free on-device iOS/iPadOS application manager/installer…",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Feather.rel-2.10.1.ipa",
+          "size": 14207944,
+          "version": "2.10.1",
+          "buildVersion": "2.10.0",
+          "date": "2026-12-09T05:49:34Z",
+          "minOSVersion": "16.0",
+          "localizedDescription": "Thank you for all your feedback and contributions!\n\nFor idevice configuration, you can use Impactor for easily retrieving a pairing file for installing!\n\nWhat's Changed\n• Added app update checker inside of library.\n• Added option to merge entitlements inside of signing options.\n• Added option to force disable Liquid Glass in signing options by @ssalggnikool  in #678\n• Added Korean localization by @seomin0610 in #674\n• Added an alert before initiating a download via URL scheme.\n• Added minimum iOS information within app details by @Am1nCmd in #721\n• Added MikeBuildsApps as a default source.\n• Fixed Mac Catalyst importing issues by @Nyasami in #763\n• Fixed crash when checking certificate revocation.\n• Removed unused settings bundle.\n\nNew Contributors\n• @seomin0610 made their first contribution in https://github.com/claration/Feather/pull/674\n\nFull Changelog: https://github.com/claration/Feather/compare/v2.9.0...v2.10.1"
+        }
+      ],
+      "appPermissions": {},
+      "version": "2.10.1",
+      "versionDate": "2026-12-09T05:49:34Z",
+      "size": 14207944,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Feather.rel-2.10.1.ipa"
+    },
+    {
+      "name": "Tsumiru",
+      "bundleIdentifier": "com.suwayomi.tachideskSorayomi",
+      "developerName": "Suwayomi",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.suwayomi.tachideskSorayomi.png",
+      "localizedDescription": "A manga and webtoon reader for your Suwayomi server",
+      "subtitle": "",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Tsumiru.rel-1.7.0.ipa",
+          "size": 17464944,
+          "version": "1.7.0",
+          "buildVersion": "5008",
+          "date": "2026-12-09T05:08:14Z",
+          "minOSVersion": "15.0",
+          "localizedDescription": "A manga and webtoon reader for your Suwayomi server.\n\n✨ New Features\n\n• Added in-app updates to Android APKs from GitHub releases (@aaronbamblett)\n• Added in-app updates to Windows builds from GitHub releases (@aaronbamblett)\n• Added in-app updates to Linux AppImages from GitHub releases (@aaronbamblett)\n• Added E-ink mode under Appearance with a flat black and white theme, no animations, periodic screen refreshes and automatic e-ink display detection (@aaronbamblett)\n• Added paged lists and a Go to page dialog for Library, Browse and Updates in E-ink mode (@aaronbamblett)\n• Added password manager autofill across sign-in, account, tracker and server forms (@aaronbamblett)\n• Added a Trackers not logged into warning before restoring a backup (@aaronbamblett)\n• Added Delete downloads of current entry after migration to clean up the old series' downloads automatically (@aaronbamblett)\n• Added Advanced search mode to migration for searching by title keywords (@aaronbamblett)\n• Added hosted web mode with a dedicated login page when Suwayomi-Server serves Tsumiru as its web interface (@aaronbamblett)\n• Added a cover size slider to the desktop library tab strip (@aaronbamblett)\n• Added a Show rating toggle under Appearance for the star rating on series pages (@aaronbamblett)\n• Added Show Updates in navigation bar and Show Downloads in navigation bar under Appearance on phones, moving hidden tabs into More (@aaronbamblett)\n• Added Always show navigation labels under Appearance on phones to hide labels on inactive tabs when turned off (@aaronbamblett)\n• Added Show History in navigation bar under Appearance on phones, keeping the bar capped at five tabs (@aaronbamblett)\n• Added a Start screen setting under General to pick which screen opens at launch (@aaronbamblett)\n• Added an All tab to Library combining every visible category when you have multiple categories, with Show All tab under Library Group settings to toggle it (@aaronbamblett)\n• Added Verbose logging under Advanced to include extra timings and traces in the debug log (@yohanim)\n• Added Load ahead only on Wi-Fi under Reader on Android and iOS to limit page preloading on mobile data (@aaronbamblett)\n• Added a per-source Default category option, synced to your account and applied to both single and bulk adds (@aaronbamblett)\n• Added fullscreen mode on Windows and Linux with F11, an Enter fullscreen button in the reader and Toggle fullscreen under Keyboard shortcuts (@aaronbamblett)\n• Added zoom down to 20% in the continuous reader on desktop and web via Ctrl/⌘ plus scroll or trackpad pinch, listed as Zoom in/out under Keyboard shortcuts (@DattatreyaReddy)\n• Added Hide status bar in portrait under General on tablets and unfolded phones (@saralilyb)\n• Added Navigation side under Appearance on Android and iOS to place the navigation rail or sidebar on the left or right (@saralilyb, @aaronbamblett)\n• Added a Categories filter to Updates (@aaronbamblett)\n• Added a synced new-chapters badge on the Updates tab that clears across devices when opened, with Show unread count on Updates icon under Library to toggle it (@aaronbamblett)\n\n⚙️ Changes\n\n• Updated the app icon across every platform (@aaronbamblett)\n• Updated to Flutter 3.50.2, which includes an upstream fix for random crashes on Windows PCs with NVIDIA graphics (@aaronbamblett)\n• Raised the default cover size on desktop and tablet layouts to 160 px for new installs while keeping 128 px on phones (@aaronbamblett)\n• Excluded chapters in Updates from groups hidden in a series' chapter list (@aaronbamblett)\n• Excluded chapters in Updates that a series already had when added to your library (@aaronbamblett)\n\n🚀 Improvements\n\n• Started queued downloads sooner after a batch finishes (@yohanim)\n• Focused the existing window when launching Tsumiru a second time on Windows (@aaronbamblett)\n• Enabled source settings on every source, including Local source (@aaronbamblett)…"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Find and connect to your Suwayomi server on your local network.",
+          "NSPhotoLibraryAddUsageDescription": "Save manga pages to your photo library.",
+          "NSPhotoLibraryUsageDescription": "Save manga pages to your photo library."
+        }
+      },
+      "version": "1.7.0",
+      "versionDate": "2026-12-09T05:08:14Z",
+      "size": 17464944,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Tsumiru.rel-1.7.0.ipa"
+    },
+    {
       "name": "Musly",
       "bundleIdentifier": "com.dddevid.musly",
       "developerName": "dddevid",
@@ -344,39 +403,6 @@
       "versionDate": "2026-12-02T00:39:48Z",
       "size": 32596138,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Stremio-Origin.rel-1.2.2.ipa"
-    },
-    {
-      "name": "Tsumiru",
-      "bundleIdentifier": "com.suwayomi.tachideskSorayomi",
-      "developerName": "Suwayomi",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.suwayomi.tachideskSorayomi.png",
-      "localizedDescription": "A manga and webtoon reader for your Suwayomi server",
-      "subtitle": "",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Tsumiru.rel-1.6.6.ipa",
-          "size": 17582268,
-          "version": "1.6.6",
-          "buildVersion": "5007",
-          "date": "2026-12-02T17:52:32Z",
-          "minOSVersion": "15.0",
-          "localizedDescription": "A manga and webtoon reader for your Suwayomi server.\n\n✨ New Features\n\n• Added a Page gap slider to Long strip with gaps, saved per series and shared with WebUI (@aaronbamblett)\n• Added support for both iPhone Duo displays (@saralilyb)\n\n⚙️ Changes\n\n• Made Open in browser on Browse covers open the source page (@aaronbamblett)\n• Made finishing a chapter also mark its copies from other groups as read (@aaronbamblett)\n\n🚀 Improvements\n\n• Made the library appear sooner after launch (@yohanim)\n• Made the app settle on a server address within 2 seconds at launch, even on mobile data (@yohanim, @aaronbamblett)\n• Made long strip remember your position inside tall pages across devices (@yohanim)\n• Made Split tall images use less memory (@yohanim)\n• Made covers stay on the device after switching between the local and external server addresses (@yohanim)\n• Made the series header backdrop clearer and faster to draw (@aaronbamblett)\n\n🧩 Fixes\n\n• Fixed the library stuttering right after it loads (@yohanim)\n• Fixed the app picking a local address where your Suwayomi server isn't running (@yohanim)\n• Fixed every screen reloading when the app switches between the local and external server addresses (@yohanim)\n• Fixed the app retrying endlessly when the network drops (@yohanim)\n• Fixed the app getting stuck on Tsumiru couldn't start when no account is signed in (@saralilyb)\n• Fixed the failed updates count next to Update not refreshing after a library update (@aaronbamblett)\n• Fixed empty lists showing a blank screen instead of their message (@aaronbamblett)\n• Fixed Server was updated showing on every launch (@yohanim)\n• Fixed new-chapter notifications missing chapters after restarting the app or switching server addresses (@yohanim)\n• Fixed new-chapter notifications ignoring a series' custom cover (@yohanim)\n• Fixed wide and square covers not filling their tiles in Browse on desktop and tablet (@Kythros)\n• Fixed blurry covers in Library and Browse grids (@Kythros)\n• Fixed tall long-strip pages making the reader jump as they load (@aaronbamblett)\n• Fixed WebView on the series page failing when the web UI is turned off (@aaronbamblett)\n• Fixed lists jumping to the top when you select items on tablets and narrow desktop windows (@aaronbamblett)\n• Fixed going back to an earlier page not updating your reading progress (@yohanim)\n• Fixed the reader ignoring Preferred groups (@aaronbamblett)\n• Fixed the reader opening two copies of the same chapter in a row (@aaronbamblett)\n• Fixed the mouse wheel needing Shift to scroll the legacy continuous horizontal modes (@aaronbamblett)\n• Fixed the app taking several seconds to close on Windows (@KatoSred, @aaronbamblett)\n• Fixed the window flashing at the wrong size at launch on Windows (@KatoSred, @aaronbamblett)\n\nThanks to our Weblate translators: Constantin Piber for German, Damien O'Neil for French, Kisnov for Catalan and js850604 for Traditional Chinese.\n\nInstall\n\nYou'll need a running Suwayomi server. See Getting started.\n\nMobile\n\nAndroid: download the universal APK below and open it to install. Smaller APKs for specific chip types are also attached.\n\niOS: the …-ios.ipa below is unsigned and has to be sideloaded. Add https://tsumiru.app/apps.json as a source in SideStore or AltStore to install it and get later releases as updates.\n\n<details>\n<summary>Which sideloading tool should I use?</summary>\n\n• SideStore signs and refreshes the app on the device itself, with no computer needed after setup. Best for most people.\n• AltStore expires every 7 days and only refreshes while a computer running AltServer is switched on and on the same Wi-Fi as your phone.\n• TrollStore installs permanently with no expiry, but only works on older iPhones and iOS versions with the required vulnerability.\n\nWith SideStore or AltStore the app is re-signed periodically, which those tools automate. There is no App Store build.\n</details>\n\nDesktop\n\nWindows: download …-windows-x64.zip, extract it anywhere, and run tsumiru.exe.…"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "Find and connect to your Suwayomi server on your local network.",
-          "NSPhotoLibraryAddUsageDescription": "Save manga pages to your photo library.",
-          "NSPhotoLibraryUsageDescription": "Save manga pages to your photo library."
-        }
-      },
-      "version": "1.6.6",
-      "versionDate": "2026-12-02T17:52:32Z",
-      "size": 17582268,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Tsumiru.rel-1.6.6.ipa"
     },
     {
       "name": "Wrath",
@@ -1601,32 +1627,6 @@
       "versionDate": "2026-08-20T12:21:10Z",
       "size": 3112338,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Sulfur.rel-1.3.0.ipa"
-    },
-    {
-      "name": "Feather",
-      "bundleIdentifier": "thewonderofyou.Feather",
-      "developerName": "claration",
-      "iconURL": "https://starkayc.github.io/iOS/icons/thewonderofyou.Feather.png",
-      "localizedDescription": "Free on-device iOS/iPadOS application manager/installer, using certificates part of the Apple Developer Program.",
-      "subtitle": "Free on-device iOS/iPadOS application manager/installer…",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Feather.rel-2.9.0.ipa",
-          "size": 14241853,
-          "version": "2.9.0",
-          "buildVersion": "1",
-          "date": "2026-07-05T02:11:53Z",
-          "localizedDescription": "Thank you for all your feedback and contributions!\n\nFor idevice configuration, you can use Impactor for easily retrieving a pairing file for installing!\n\nWhat's Changed\n• Added tweak options in default signing options.\n• Added ability to search for identifier's in Library @ismailcarlik in https://github.com/claration/Feather/pull/652\n• Fixed issue in the file enumeration logic, by using the path property instead of method.\n• Fixed credit links.\n• Fixed duplicate repository in recommended repositories.\n\nNew Contributors\n• @xiangfeidexiaohuo made their first contribution in https://github.com/claration/Feather/pull/634\n• @osageling made their first contribution in https://github.com/claration/Feather/pull/642\n\nFull Changelog: https://github.com/claration/Feather/compare/v2.8.2...v2.9.0",
-          "minOSVersion": "16.0"
-        }
-      ],
-      "appPermissions": {},
-      "version": "2.9.0",
-      "versionDate": "2026-07-05T02:11:53Z",
-      "size": 14241853,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Feather.rel-2.9.0.ipa"
     },
     {
       "name": "Ferrite",
