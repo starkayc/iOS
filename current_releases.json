@@ -78,7 +78,7 @@
   },
   "LSX4": {
     "release_type": "stable",
-    "version": "ios-jit-128.9954"
+    "version": "ios-jit-128.9955"
   },
   "Lume": {
     "release_type": "stable",
@@ -95,7 +95,7 @@
   },
   "NeoFreeBird": {
     "release_type": "stable",
-    "version": "7.4.0",
+    "version": "7.4.1",
     "asset_pattern": "sideloaded-Twitter"
   },
   "Nuvio": {
@@ -140,7 +140,7 @@
   },
   "RyukSign": {
     "release_type": "stable",
-    "version": "4.3.0"
+    "version": "4.4.0"
   },
   "SceneBox": {
     "release_type": "stable",
@@ -148,7 +148,7 @@
   },
   "StikDebug": {
     "release_type": "stable",
-    "version": "3.2.2"
+    "version": "3.3.0"
   },
   "Stremio Origin": {
     "release_type": "stable",
