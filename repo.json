@@ -8,23 +8,23 @@
   "tintColor": "3c94fc",
   "apps": [
     {
-      "name": "LSX4",
-      "bundleIdentifier": "com.llayerlinux.LSX4RuntimeProbe",
-      "developerName": "lpfoj",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.llayerlinux.LSX4RuntimeProbe.png",
-      "localizedDescription": "The first working open-source PlayStation 4/5 emulator for Android & iOS",
-      "subtitle": "The first working open-source PlayStation 4/5 emulator for…",
+      "name": "BCD",
+      "bundleIdentifier": "com.thebcd69.bcd",
+      "developerName": "thebcd69",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.thebcd69.bcd.png",
+      "localizedDescription": "BCD: Windows games on iPhone and iPad. Steam and GOG built in.",
+      "subtitle": "BCD: Windows games on iPhone and iPad. Steam and GOG built…",
       "tintColor": "3c94fc",
-      "category": "utilities",
+      "category": "games",
       "versions": [
         {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/LSX4.rel-ios-jit-128.9955.ipa",
-          "size": 77587720,
-          "version": "128.9955",
-          "buildVersion": "128.9955",
-          "date": "2026-12-10T00:24:34Z",
-          "minOSVersion": "12.0",
-          "localizedDescription": "Download IPA | IPA with English installation instructions\n\n• The original PS4 Hollow Knight now uses the same CPU and launch settings for CUSA13285, CUSA13632 and CUSA17681. Other games keep their existing profiles.\n• Added optional iOS crash reports under Settings > Send data to server. Reports are off by default. If you enable them, Firebase Crashlytics can receive native crash reports, import errors and memory warnings. A game launch can include its title ID. This is separate from public compatibility reports. Google Analytics is not included.\n\niOS 26+, JIT. Update with the same signing account and bundle ID. Keep app extensions enabled. Installation guide"
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1009.ipa",
+          "size": 239668237,
+          "version": "0.1.1009",
+          "buildVersion": "1009",
+          "date": "2026-12-10T19:28:06Z",
+          "minOSVersion": "18.0",
+          "localizedDescription": "BCD 0.1.1009 (Beta)\n\nBCD 0.1.1009 restores full Rockstar Games Launcher (2.4.0.319) support and smooth JIT code-buffer performance across Rockstar titles (Red Dead Redemption 2, GTA V Enhanced/Legacy, Max Payne 3, GTA IV, and Red Dead Redemption), ships a bundled, auto-refreshing Community Compatibility Catalog (rev 3), adds Dynamic Thumbstick, Mouse-Look Cursor modes, Movable Desktop Icons, lower-latency touch controls with haptics, and delivers broad D3D12, D3D9, Wine, runtime, Auto-Tune, and recommended-settings (v101) improvements based on beta reports and Discord #ideas.\n\nRockstar Games Launcher & Performance\n\n• Rockstar Social Club 2.4.0.319 support. Added the renderer bridge for Rockstar's December 2026 SocialClubHelper.exe update (2.4.0.319) so GTA V (Enhanced & Legacy), Red Dead Redemption 2, GTA IV, Max Payne 3, and Red Dead Redemption sign in and launch cleanly again.\n• Smoother Rockstar gameplay & loading (Recommended List v101). Enabled env.MADEIRA_POOL_CODE_FOREGROUND = 1 and env.MADEIRA_FEX_ARENA_REAP = 1 across all 10 Rockstar Launcher game profiles so background launcher helpers (Launcher.exe, SocialClubHelper.exe, RockstarService.exe) stay capped at 16 MB code buffers instead of starving the game's JIT cache, and exited updater/helper processes return their emulator memory cleanly.\n\nCommunity Compatibility Catalog\n\n• 30 newly reviewed community reports (Catalog rev 3). The signed catalog now includes 44 reviewed device reports alongside 90 documented games across Steam, Epic Games, and GOG.\n• Bundled offline fallback & automatic 24-hour refresh. compatibility.json and its Ed25519 signature are now bundled directly inside BCD so fresh installs display verified compatibility data offline immediately. Store and Compatibility views now silently check for updates once every 24 hours in the background (with non-downgrade protection and instant manual Refresh community list).\n\nTouch Controls, Mouse, Desktop & Interface\n\n• Dynamic Thumbstick. Added an optional floating/dynamic thumbstick mode in Touch Controls with a configurable activation zone, follow-finger tracking, hide-while-idle option, and WASD / Arrow key bindings without altering existing layouts.\n• Mouse-Look Cursor & extra mouse buttons. Added Off / Auto / Always Mouse-Look cursor modes (default Off), desktop cursor sync, touch buttons for Middle Click and Scroll Wheel Up/Down, an iPad cursorless focus fallback, and an opt-in scroll-lock toggle while looking.\n• Lower touch latency & controller haptics. Eliminated gesture-recognizer conflicts on touch overlays, reduced unnecessary 120 Hz digital-button move churn, added opt-in edge-gesture deferral (MADEIRA_DEFER_EDGES), and added haptic feedback for touch gamepad inputs.\n• Movable Windows Desktop icons (opt-in). Enable Settings › Developer › Windows › Movable desktop icons (env.MADEIRA_DESKTOP_MOVABLE_ICONS = 1, default off) to drag and snap Windows Desktop shortcuts on a grid with persisted positions.\n• Device names, iPhone Duo / iPad layout & Steam Cloud. Expanded official Apple device model names in Compatibility views, refined tab-bar and full-background styling for iPhone Duo and iPad layouts, and fixed a Steam Cloud deleted-marker restoration bug.\n\nEngine, Graphics & Runtime Fixes\n\n• Direct3D 12 stability & opt-in tunings.\n• Deferred MTLBuffer release until GPU completion in madeira_d3d12.dll, fixing early resource-release crashes (including SILENT HILL f).\n• Added D3D12 slow command buffer metadata tracking, reset-latency telemetry, and opt-in async-snap = 1 and typed-view-exact = 1 keys (default off).\n• Direct3D 9 & Shader fixes.\n• Added multi-thread batch safety in DXMT D3D9 (with opt-in env.MADEIRA_D3D9_FORCE_MT = 1, default off) and replaced unhandled DXBC airconv assertion crashes with clean error returns.\n• Added a Shader Model 1.1–1.3 texld → ps_2_0 fallback in Wine's HLSL compiler for S.T.A.L.K.E.R.: Clear Sky.\n• Memory, Audio & Runtime fixes.…"
         }
       ],
       "appPermissions": {
@@ -34,13 +34,14 @@
           "get-task-allow"
         ],
         "privacy": {
-          "NSLocalNetworkUsageDescription": "Локальное соединение на iPhone для подготовки JIT через LocalDevVPN."
+          "NSLocalNetworkUsageDescription": "BCD uses the local network to pair with this device for JIT, without a computer, and, if you turn it on in Settings, to download Steam games from a PC on this network or to send the live log to your own devices on this Wi-Fi.",
+          "NSPhotoLibraryAddUsageDescription": "BCD saves the screenshots you take in a game to your photo library. It never reads your photos."
         }
       },
-      "version": "128.9955",
-      "versionDate": "2026-12-10T00:24:34Z",
-      "size": 77587720,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/LSX4.rel-ios-jit-128.9955.ipa"
+      "version": "0.1.1009",
+      "versionDate": "2026-12-10T19:28:06Z",
+      "size": 239668237,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1009.ipa"
     },
     {
       "name": "Twitter",
@@ -53,13 +54,13 @@
       "category": "social",
       "versions": [
         {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/NeoFreeBird.rel-7.4.1.ipa",
-          "size": 295331780,
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/NeoFreeBird.rel-7.4.2.ipa",
+          "size": 295337284,
           "version": "12.51",
           "buildVersion": "29",
-          "date": "2026-12-10T04:09:31Z",
+          "date": "2026-12-10T22:04:15Z",
           "minOSVersion": "15.4",
-          "localizedDescription": "Version 7.4.1\n\nNew Features\n• Updated X to 12.51\n• Added a manual login button (click this once you’ve finished logging in through the web view but are stuck at the home timeline)\n• Turning on “Hide Blocked Retweets” now hides blocked users in lists\n• Adds custom refresh sounds (same restrictions as custom send sounds)\n• Enabled the Undo and Redo Refresh buttons\n• Enabled the native articles composer  (X is rolling out Articles to non-Premium users, this is out of my control)\n• Updated the media downloader to use the refreshed menus\n\nFixes\n• Fixed poll bars being missing on the Dim theme\n• Fixed the “Lock Twitter” option permanently locking users out of the app\n• Fixed the web reply option not working\n• Fixed the video timestamp option not working\n• Fixed the spaces bar leaving a blank spot when the option to hide it was on\n• Fixed sideloading through SideStore/AltStore\n• Fixed sensitive profiles and tweets being hidden\n• Fixed the default reply sorting always loading replies by relevancy by @asgeirtj in https://github.com/NeoFreeBird/app/pull/356\n• Fixed forced LTR breaking Arabic text\n• Fixed Liquid Glass breaking some accent colors in versions 12.50+\n• Fixed the reply sort order being broken when sorting by most liked\n• Fixed the custom tab bar not being locked in correctly\n• Fixed Fast Blocking not working\n\nLocalizations\n• QoL and new strings ES Localization update by @polygonMicrosystems in https://github.com/NeoFreeBird/app/pull/326\n• Update Brazilian Portuguese localization for vertical tab bar by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/324\n• Add vertical tab rail localization strings by @so-5699 in https://github.com/NeoFreeBird/app/pull/329\n• zh-Hant to 7.4.0 by @mumuisdog in https://github.com/NeoFreeBird/app/pull/332\n• Update Brazilian Portuguese translation for timeline refresh confirmation by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/340\n• Add European Portuguese (pt-PT) localization for NeoFreeBird v7 by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/342\n• Add confirmation for timeline refresh by @so-5699 in https://github.com/NeoFreeBird/app/pull/344\n• Add optional timeline margins for wide phone windows by @nelwang in https://github.com/NeoFreeBird/app/pull/343\n• Add new localization strings for Japanese by @so-5699 in https://github.com/NeoFreeBird/app/pull/346\n• Update French translations [2026-12-04] by @jleroy in https://github.com/NeoFreeBird/app/pull/348\n• Arabic Localization Update by @ipapplus in https://github.com/NeoFreeBird/app/pull/351\n• Update Brazilian Portuguese localization for iPhone Duo margins and web login by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/352\n• Update European Portuguese localization for iPhone Duo margins and web login by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/353\n• L10n/ja 189c9f7 by @so-5699 in https://github.com/NeoFreeBird/app/pull/361\n• Updated localization languages for Simplified Chinese by @shy1248 in https://github.com/NeoFreeBird/app/pull/362\n• Update Brazilian Portuguese localization for custom refresh sounds by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/364\n• Update European Portuguese localization for custom refresh sounds by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/365\n\nNew Contributors\n• @chloebubble made their first contribution in https://github.com/NeoFreeBird/app/pull/333\n• @nugraizy made their first contribution in https://github.com/NeoFreeBird/app/pull/345\n• @nelwang made their first contribution in https://github.com/NeoFreeBird/app/pull/343\n• @asgeirtj made their first contribution in https://github.com/NeoFreeBird/app/pull/356\n\nFull Changelog: https://github.com/NeoFreeBird/app/compare/v7.4.0...v7.4.1"
+          "localizedDescription": "Version 7.4.2\n\nFixes\n• Fixed tweets and replies being unable to be sent\n• Fixed extremely slow loading times by @tristanpinto in https://github.com/NeoFreeBird/app/pull/369\n\nNew Contributors\n• @tristanpinto made their first contribution in https://github.com/NeoFreeBird/app/pull/369\n\nFull Changelog: https://github.com/NeoFreeBird/app/compare/v7.4.1...v7.4.2"
         }
       ],
       "appPermissions": {
@@ -101,9 +102,77 @@
         }
       },
       "version": "12.51",
-      "versionDate": "2026-12-10T04:09:31Z",
-      "size": 295331780,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/NeoFreeBird.rel-7.4.1.ipa"
+      "versionDate": "2026-12-10T22:04:15Z",
+      "size": 295337284,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/NeoFreeBird.rel-7.4.2.ipa"
+    },
+    {
+      "name": "WQ Files",
+      "bundleIdentifier": "cz.kolbi.wqfiles",
+      "developerName": "kolbicz",
+      "iconURL": "https://starkayc.github.io/iOS/icons/cz.kolbi.wqfiles.png",
+      "localizedDescription": "File browser, app data manager and cache cleaner for iOS 26 and 27 (worse_query, no jailbreak)",
+      "subtitle": "File browser, app data manager and cache cleaner for iOS 26…",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.51.ipa",
+          "size": 3678660,
+          "version": "0.9.51",
+          "buildVersion": "125",
+          "date": "2026-12-10T17:56:22Z",
+          "minOSVersion": "26.0",
+          "localizedDescription": "Requires: iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. Not supported: iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see Tested devices.\nNeeds: a sideloading tool that keeps the App Group entitlement; see Signing in the README.\n\nWorse Query Files 0.9.51\n\nPick the right icon for sideloaded apps, replace files from Wi-Fi Sharing, App Store icons from your language's store, and a round of fixes for SQLite databases, Wi-Fi Sharing and unsaved edits.\n\nNew\n\n• Choose Icon: long-press an app in Apps → Choose Icon…, search the App Store and pick the app whose icon it should show. Made for sideloaded apps re-signed under another bundle ID. Reset Icon goes back. Works with App Store Icons off too; nothing is sent until you tap Search, and then only the search text.\n• Wi-Fi Sharing: Replace Existing Files. With Allow Uploads on, a second switch lets an upload replace the file with the same name instead of saving it as \"name 2\". The old file is kept in File Backups. It's off by default and remembered once you turn it on; it only acts while Allow Uploads is on, which still starts off each time. Folders are never replaced. (#90)\n\nFixed\n\n• App Store Icons: apps sold only in another country's store (for example China-only apps on a US device) kept the placeholder; WQ Files now also asks the store of your device language. A Wi-Fi login page or other bad answer no longer marks apps as \"not in the App Store\" for a week.\n• SQLite databases:\n• Restoring a database with its -wal over one with an empty -wal left out the changes in the -wal.\n• Moving or renaming a database away from a -wal that still holds changes is refused now. Select the database and its -wal together to move them.\n• After an edit or delete in a table with triggers, the list showed old values for other rows.\n• Unsaved edits and New Design: switching New Design threw away unsaved changes in another tab. It asks first now.\n• Large text files opened as hex when the 4 MB preview cut fell inside a character (common in Chinese, Japanese or emoji text).\n• ZIP extraction kept no permissions: scripts lost their executable bit and private files became readable to all.\n• Import could overwrite a file that changed after you confirmed replacing it.\n• Hex viewer: a search started before saving could jump to a match in the old bytes.\n• Wi-Fi Sharing: Stop now ends downloads already running; a folder ZIP that had to skip unreadable files says so in its name; and what it sends is checked to still be inside the shared folder.\n• Cache Cleaner empties only the folder it scanned, never one put in its place since.\n• Custom inspectors: a value that throws could crash WQ Files; a name starting with \" .\" installed hidden; names differing only by / or : replaced each other.\n• Simplified Chinese: the messages after an interrupted restore said it had completed; they now say the data was put back.\n\nChanged\n\n• Faster and lighter: the folder count before a delete, the SQLite table list, Wi-Fi uploads, opening files and App Store downloads all use less memory, disk or main-thread time.\n• App Store Icons footer in Settings says what goes to Apple and points to Choose Icon.\n• Translations: new messages in all 44 languages; clearer German wording. The README lists all 44 languages.\n\nCredit\n\nNew design: GpGp700. Sandbox technique: worse_query by Taj C (forcequit). Container enumeration: KAMUI by murk-sus. Resumable scans: hhh2210. Custom inspectors idea: deltaII. Shortcuts read switch: Earth10514TW. Replace Existing Files idea: nftcworks. Translations: Mr3242-Scripter (30 languages), iosrxwy and FrogTool (Simplified Chinese), kinboy56 (Japanese), hfip (Arabic), hooray804 (Korean), Reinascape (Russian), romlayvn-93 (Vietnamese), buraakkcayir (Turkish review). Thanks to the user who reported the missing App Store icons. GPL-3.0-or-later.\n\nSHA-256 of WQFiles.ipa: 59de5f197f64d1722a728ae3a9de118f4d3f5822a3d872f33889e28f5e2b9d59"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Wi-Fi Sharing lets browsers on your network open the folder you share."
+        }
+      },
+      "version": "0.9.51",
+      "versionDate": "2026-12-10T17:56:22Z",
+      "size": 3678660,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.51.ipa"
+    },
+    {
+      "name": "LSX4",
+      "bundleIdentifier": "com.llayerlinux.LSX4RuntimeProbe",
+      "developerName": "lpfoj",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.llayerlinux.LSX4RuntimeProbe.png",
+      "localizedDescription": "The first working open-source PlayStation 4/5 emulator for Android & iOS",
+      "subtitle": "The first working open-source PlayStation 4/5 emulator for…",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/LSX4.rel-ios-jit-128.9955.ipa",
+          "size": 77587720,
+          "version": "128.9955",
+          "buildVersion": "128.9955",
+          "date": "2026-12-10T00:24:34Z",
+          "minOSVersion": "12.0",
+          "localizedDescription": "Download IPA | IPA with English installation instructions\n\n• The original PS4 Hollow Knight now uses the same CPU and launch settings for CUSA13285, CUSA13632 and CUSA17681. Other games keep their existing profiles.\n• Added optional iOS crash reports under Settings > Send data to server. Reports are off by default. If you enable them, Firebase Crashlytics can receive native crash reports, import errors and memory warnings. A game launch can include its title ID. This is separate from public compatibility reports. Google Analytics is not included.\n\niOS 26+, JIT. Update with the same signing account and bundle ID. Keep app extensions enabled. Installation guide"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Локальное соединение на iPhone для подготовки JIT через LocalDevVPN."
+        }
+      },
+      "version": "128.9955",
+      "versionDate": "2026-12-10T00:24:34Z",
+      "size": 77587720,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/LSX4.rel-ios-jit-128.9955.ipa"
     },
     {
       "name": "RyukSign",
@@ -300,42 +369,6 @@
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Palladium.rel-1.5.2.ipa"
     },
     {
-      "name": "BCD",
-      "bundleIdentifier": "com.thebcd69.bcd",
-      "developerName": "thebcd69",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.thebcd69.bcd.png",
-      "localizedDescription": "BCD: Windows games on iPhone and iPad. Steam and GOG built in.",
-      "subtitle": "BCD: Windows games on iPhone and iPad. Steam and GOG built…",
-      "tintColor": "3c94fc",
-      "category": "games",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1005.ipa",
-          "size": 239422382,
-          "version": "0.1.1005",
-          "buildVersion": "1005",
-          "date": "2026-12-08T05:15:35Z",
-          "minOSVersion": "18.0",
-          "localizedDescription": "BCD 0.1.1005 (Beta)\n\nBCD 0.1.1005 brings opt-in single-pass Native Metal Post-FX + .cube 3D LUT color grading across Direct3D, OpenGL/Zink and Vulkan, real Steam achievement icons, 1 GiB / 4 GiB streaming local mod imports for texture mods, a clearer Performance HUD battery percentage (Batt XX%), fast permanent folder deletion inside drive_c, customizable Windows Desktop entries, smoother Steam downloads, iOS 27 external display support, and engine, Auto-Tune and recommended-settings fixes based on 0.1.1000 beta reports.\n\nVisual effects, Achievements, Mods & HUD\n\n• Native Metal Post-FX + .cube 3D LUT (opt-in, zero GPU cost when Off).\n• Single-pass Metal shader (Settings › Graphics › Visual effects (Post-FX), game page Display, and live in-game menu › Display): FXAA, CAS sharpening (5-tap), soft Bloom, Brightness / Contrast / Gamma, Vibrance, hardware trilinear Adobe .cube 3D LUT (2³–65³), CRT scanlines/curvature, and Vignette, with built-in Off / Crisp / Vivid / Cinema / CRT Retro / Noir / Custom presets.\n• Works across Direct3D 9/10/11/12 (DXMT), OpenGL (Zink / GLES), and all Vulkan backends (MoltenVK, MoltenVK-patched, and KosmicKrisp on Metal 4). Runs after upscalers (MetalFX Spatial, Lossless Scaling) and frame generators (MetalFX FrameGen, VideoToolbox Frame Interpolation, Lossless Scaling FrameGen) and stays completely off with zero extra Metal passes whenever presets/effects are disabled.\n• Steam achievement icons. Achievement lists now load each achievement's actual Steam icon (upgraded to HTTPS with CDN fallback and bounded disk thumbnail caching) instead of falling back to the generic medal placeholder.\n• Streaming local mod imports (up to 1 GiB/file & 4 GiB/mod). Removed the 32 MiB in-memory cap on local mod imports via streaming disk staging and ZIP64 support (1 GiB per file, 4 GiB per mod / ZIP, 16,384 entries) so large texture and asset mods import cleanly without spiking memory.\n• Performance HUD battery percentage (Batt XX%). Layout 4 (Report) and Custom HUD › Heat and battery › Battery (%) now label remaining device battery as Batt XX% (amber under 20%, red at or below 10%) and guard UIDevice battery monitoring so the reading stays visible alongside other telemetry.\n\nNew features & interface fixes\n\n• Fast permanent folder deletion inside drive_c. Games copied directly into wine/drive_c from a computer can now be permanently deleted from the game's page or Settings › Storage, without going through the iOS Files app. System folders, saves, external drives and store roots remain protected.\n• Windows Desktop customization. Rename the Windows Desktop entry, pick a custom cover image, and add .exe or .bat shortcuts from Desktop options (Add to Windows Desktop).\n• Arcade theme sync. On first launch, Arcade automatically follows iOS Dark/Light appearance until you pick a different theme.\n• External display / TV mode on iOS 27. Registers UISceneAccessory.externalNonInteractive so external displays work properly on iOS 27.\n• Touch controls. Fixed an issue where \"tap to hold\" could cancel early, and synced touch preset changes cleanly with Settings.\n• External storage. Fixed relative path traversal in GameMover when moving games across symlinked storage roots.\n• Smoother Steam downloads. Moved DepotDownloader's chunk loop off the main actor, switched progress ticks to incremental updates, and cached Auto-Tune and compatibility lookups so the interface stays responsive while downloading large games.\n• Live logs & privacy scrubbing. Strict /api/log path matching with optional Keychain key persistence and reset in Settings, plus expanded log scrubbing for GitHub tokens, Bearer headers and credential key-value pairs.\n• Library scan & Dock crash reporting. Add-a-game and library folder scans now ignore crash-handler executables (crashhandler, crashreport, crashpad). BCD Dock now surfaces a crashed child game process even when its wrapper exits with code 0.\n\nEngine & game fixes…"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.developer.kernel.extended-virtual-addressing",
-          "com.apple.developer.kernel.increased-memory-limit",
-          "get-task-allow"
-        ],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "BCD uses the local network to pair with this device for JIT, without a computer, and, if you turn it on in Settings, to download Steam games from a PC on this network or to send the live log to your own devices on this Wi-Fi.",
-          "NSPhotoLibraryAddUsageDescription": "BCD saves the screenshots you take in a game to your photo library. It never reads your photos."
-        }
-      },
-      "version": "0.1.1005",
-      "versionDate": "2026-12-08T05:15:35Z",
-      "size": 239422382,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1005.ipa"
-    },
-    {
       "name": "Stremio",
       "bundleIdentifier": "com.stremio.pal",
       "developerName": "gorlev",
@@ -360,39 +393,6 @@
       "versionDate": "2026-12-07T18:56:31Z",
       "size": 88270094,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Stremio.rel-2.1.4b29.ipa"
-    },
-    {
-      "name": "WQ Files",
-      "bundleIdentifier": "cz.kolbi.wqfiles",
-      "developerName": "kolbicz",
-      "iconURL": "https://starkayc.github.io/iOS/icons/cz.kolbi.wqfiles.png",
-      "localizedDescription": "File browser, app data manager and cache cleaner for iOS 26 and 27 (worse_query, no jailbreak)",
-      "subtitle": "File browser, app data manager and cache cleaner for iOS 26…",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.50.ipa",
-          "size": 3618141,
-          "version": "0.9.50",
-          "buildVersion": "124",
-          "date": "2026-12-07T19:05:23Z",
-          "minOSVersion": "26.0",
-          "localizedDescription": "Requires: iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. Not supported: iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see Tested devices.\nNeeds: a sideloading tool that keeps the App Group entitlement; see Signing in the README.\n\nWorse Query Files 0.9.50\n\nFolder sizes are back where 0.9.40 showed \"size unavailable\", 30 new languages, a separate switch for Shortcuts that read files, and restores that go through when you chose Restore Anyway.\n\nShortcuts that read files stop working until you turn on a new switch. List Folder, Get File and List App Backups now need Allow Shortcuts to Read Files in Settings, which is off. Copy and Move need it too, together with Allow Shortcuts to Change Files. Shortcuts that only clean caches, back up or restore are not affected.\n\nNew\n\n• 30 new languages: Bengali, Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, Estonian, Filipino, Finnish, French, Greek, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Latvian, Lithuanian, Malay, Norwegian, Persian, Romanian, Serbian, Slovak, Slovenian, Swedish, Tamil, Ukrainian and Urdu, by Mr3242-Scripter (#84). WQ Files now comes in 44 languages; pick one in Settings → Language.\n• Shortcuts actions in your language: the names, descriptions and summaries of WQ Files' actions in the Shortcuts app are translated now. Before, they were always in English.\n• Allow Shortcuts to Read Files: a new switch in Settings, off by default (#85). Up to 0.9.40, any shortcut could list folders and get files from any app's data without asking. A shortcut that can read files can also send them anywhere, so turn it on only if you run shortcuts you trust.\n• Guide: clean caches with Shortcuts: a step-by-step guide to a shortcut that cleans the caches of the apps you choose, with one tap or every night.\n\nFixed\n\n• \"Size unavailable\" for some apps: since 0.9.40, some apps (reported for Alipay) and folders showed no size. The faster way of measuring from 0.9.40 fails on some folders; WQ Files now measures those the old way instead of giving up.\n• Folder sizes after a change: after deleting, moving or saving in a folder, a measurement that was still running could put the old size back.\n• Restore Anyway could still fail: if the app kept writing to a folder during the restore, the restore stopped even after you chose Restore Anyway. It now goes through, and so does putting your data back if the restore fails. The folder list is read again for each attempt, so a folder the app creates in the meantime no longer fails them all.\n• Compare with Current Data missed folders that the backup doesn't have and the restore empties. They are listed as new now.\n• Shortcuts could change WQ Files' own files: changing actions now work only in WQ Files' Documents, not in its other folders. A file moved into its tmp was removed at the next start, even with Allow Deleting off.\n• Unsaved changes: tapping the selected tab while an editor had unsaved changes left without asking. It asks now.\n• Media playback could close an unrelated file after a video or audio file failed to open.\n• Wi-Fi Sharing pages use the language picked in WQ Files and are laid out right to left in Arabic, Hebrew, Persian and Urdu.\n• Delete backups: the message when deleting several backups reads correctly for any number, in every language.\n\nChanged\n\n• README: the Tools section has an overview table and a part for each tool.\n\nCredit\n\nNew design: GpGp700. Sandbox technique: worse_query by Taj C (forcequit). Container enumeration: KAMUI by murk-sus. Resumable scans: hhh2210. Custom inspectors idea: deltaII. Shortcuts read switch: Earth10514TW. Translations: Mr3242-Scripter (30 languages), iosrxwy and FrogTool (Simplified Chinese), kinboy56 (Japanese), hfip (Arabic), hooray804 (Korean), Reinascape (Russian), romlayvn-93 (Vietnamese), buraakkcayir (Turkish review). Thanks to everyone who reported the missing sizes. GPL-3.0-or-later.…"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.security.application-groups"
-        ],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "Wi-Fi Sharing lets browsers on your network open the folder you share."
-        }
-      },
-      "version": "0.9.50",
-      "versionDate": "2026-12-07T19:05:23Z",
-      "size": 3618141,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.50.ipa"
     },
     {
       "name": "MiniWatts",
