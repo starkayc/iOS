@@ -22,7 +22,7 @@
   },
   "BCD": {
     "release_type": "any",
-    "version": "0.1.1005"
+    "version": "0.1.1009"
   },
   "Debrify": {
     "release_type": "prerelease",
@@ -95,7 +95,7 @@
   },
   "NeoFreeBird": {
     "release_type": "stable",
-    "version": "7.4.1",
+    "version": "7.4.2",
     "asset_pattern": "sideloaded-Twitter"
   },
   "Nuvio": {
@@ -169,7 +169,7 @@
   },
   "WQFiles": {
     "release_type": "stable",
-    "version": "0.9.50"
+    "version": "0.9.51"
   },
   "Wrath": {
     "release_type": "stable",
