@@ -83,9 +83,14 @@
       "release_type": "stable"
     },
     {
-      "name": "Ksign",
-      "repo": "Nyasami/Ksign",
-      "release_type": "prerelease"
+      "name": "iTorrent",
+      "repo": "XITRIX/iTorrent",
+      "release_type": "stable"
+    },
+    {
+      "name": "Kernarium",
+      "repo": "imxieyi/Kernarium",
+      "release_type": "stable"
     },
     {
       "name": "Ketamine",
@@ -93,9 +98,9 @@
       "release_type": "stable"
     },
     {
-      "name": "Kernarium",
-      "repo": "imxieyi/Kernarium",
-      "release_type": "stable"
+      "name": "Ksign",
+      "repo": "Nyasami/Ksign",
+      "release_type": "prerelease"
     },
     {
       "name": "LSX4",
@@ -153,14 +158,14 @@
       "release_type": "any"
     },
     {
-      "name": "PSX3IOS",
-      "repo": "xmiguel911x/PSX3IOS",
-      "release_type": "any"
-    },
-    {
       "name": "Palladium",
       "repo": "tfourj/Palladium",
       "release_type": "stable"
+    },
+    {
+      "name": "PSX3IOS",
+      "repo": "xmiguel911x/PSX3IOS",
+      "release_type": "any"
     },
     {
       "name": "qBitControl",
@@ -193,19 +198,24 @@
       "release_type": "stable"
     },
     {
-      "name": "Stremio Origin",
-      "repo": "stremio-origin/ios",
-      "release_type": "stable"
-    },
-    {
       "name": "Stremio",
       "repo": "gorlev/stremio-altstore",
       "release_type": "stable",
       "asset_pattern": "iOS"
     },
     {
+      "name": "Stremio Origin",
+      "repo": "stremio-origin/ios",
+      "release_type": "stable"
+    },
+    {
       "name": "Tsumiru",
       "repo": "Suwayomi/Suwayomi-Tsumiru",
+      "release_type": "stable"
+    },
+    {
+      "name": "UTM",
+      "repo": "utmapp/UTM",
       "release_type": "stable"
     },
     {
