@@ -8,6 +8,155 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "osu!",
+      "bundleIdentifier": "sh.ppy.osulazer",
+      "developerName": "ppy",
+      "iconURL": "https://starkayc.github.io/iOS/icons/sh.ppy.osulazer.png",
+      "localizedDescription": "rhythm is just a *click* away!",
+      "subtitle": "",
+      "tintColor": "3c94fc",
+      "category": "games",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1211.1-tachyon.ipa",
+          "size": 269430038,
+          "version": "2026.1211.1-tachyon",
+          "buildVersion": "2026.1211.1",
+          "date": "2026-12-12T13:04:18Z",
+          "minOSVersion": "15.0",
+          "localizedDescription": "What's Changed\n• Fix previous/next bindings not working on playlist screen to change current selection by @peppy in https://github.com/ppy/osu/pull/39284\n• Replace \"View beatmap\" with \"Details...\" by @diquoks in https://github.com/ppy/osu/pull/39293\n• Add API model for matchmaking rating history by @LiquidPL in https://github.com/ppy/osu/pull/39235\n• fix results screen not showing if user state changes to Pass before all replay frames are consumed by @ILW8 in https://github.com/ppy/osu/pull/38715\n• Add transitions from/to extended screens on new results by @bdach in https://github.com/ppy/osu/pull/39273\n• Add beatmap rate & favourite controls for results catalogue view by @bdach in https://github.com/ppy/osu/pull/39286\n• Update playlist leaderboard design to match song select by @LiquidPL in https://github.com/ppy/osu/pull/39306\n• Use new footer for all PlayerLoader usages by @peppy in https://github.com/ppy/osu/pull/39309\n• Allow activating rightmost screen footer button using the select binding by @peppy in https://github.com/ppy/osu/pull/39310\n• Autosize the playlists close button to fit translations by @LiquidPL in https://github.com/ppy/osu/pull/39307\n• Clean up initialization of TierProgressBar by @LiquidPL in https://github.com/ppy/osu/pull/39316\n• Initial pass for integration of new results screen into solo play flows by @bdach in https://github.com/ppy/osu/pull/39311\n• Improve safety and efficiency of fetching local metadata cache by @bdach in https://github.com/ppy/osu/pull/39319\n• Migrate daily challenge screen to use the new footer by @LiquidPL in https://github.com/ppy/osu/pull/39288\n• Add ability to interact with legacy song progress to scrub replay by @Joehuu in https://github.com/ppy/osu/pull/39272\n• Add daily challenge profile card by @LiquidPL in https://github.com/ppy/osu/pull/39281\n• Fix song progress tooltip not updating while dragging outside by @Joehuu in https://github.com/ppy/osu/pull/39321\n• Integration of new results screen into solo play flows, second pass by @bdach in https://github.com/ppy/osu/pull/39326\n• Grab bag visual improvements for new results screen by @peppy in https://github.com/ppy/osu/pull/39328\n\nFull Changelog: https://github.com/ppy/osu/compare/2026.1204.0-tachyon...2026.1211.1-tachyon"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "beta-reports-active",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "We don't use Bluetooth.",
+          "NSCameraUsageDescription": "We don't use the camera.",
+          "NSMicrophoneUsageDescription": "We don't use the microphone."
+        }
+      },
+      "version": "2026.1211.1-tachyon",
+      "versionDate": "2026-12-12T13:04:18Z",
+      "size": 269430038,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1211.1-tachyon.ipa"
+    },
+    {
+      "name": "UTM",
+      "bundleIdentifier": "com.utmapp.UTM",
+      "developerName": "utmapp",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.utmapp.UTM.png",
+      "localizedDescription": "Virtual machines for iOS and macOS",
+      "subtitle": "",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/UTM.rel-5.0.9-2.ipa",
+          "size": 150730029,
+          "version": "5.0.9",
+          "buildVersion": "132",
+          "date": "2026-11-18T09:03:04Z",
+          "minOSVersion": "15.0",
+          "localizedDescription": "Highlights\n• (macOS) DirectX graphics support for Windows: Modern accelerated graphics for Windows 11 is now available on UTM for the first time. The driver is still experimental and games compatibility is currently limited.\n• Vulkan 1.3 graphics support for Linux: Vulkan 1.3 is now supported on Linux guests with VirtIO Venus drivers in Mesa. Additionally, OpenGL 4.1 is supported with the new Apple Core OpenGL backend (macOS only).\n• Snapshots: Save your VM at any point and go back to it later from the new Snapshots tab. Works with QEMU VMs on macOS and iOS 26, and with Apple Virtualization VMs on macOS 27.\n• (macOS) Apple Virtualization on macOS 27: Pass USB devices through to your VM, turn on Secure Boot for Linux, run a VM without saving changes, and let VMs talk to each other with new networking modes.\n• (macOS) Smoother displays: VMs now follow your display's refresh rate, so motion is fluid at up to 120 Hz on ProMotion displays.\n• More reliable USB: Fast external SSDs can now be shared with a VM, and disconnecting a drive no longer freezes UTM. On macOS, drives are safely unmounted before they are handed to a VM.\n• (iOS) Better touch controls: Gestures respond immediately, with new middle-click and right-drag actions and a new drag-to-scroll touch mode.\n• (iOS) iPhone Duo: Fold your iPhone Duo like a laptop, and the bottom half becomes a keyboard or touchpad for your VM.\n\nNotes\n• Suspended VMs may not resume correctly after updating. We recommend shutting down all VMs before you update UTM.\n• The minimum supported versions are now macOS 12 and iOS 15.\n• (macOS) Check out UTM Games Database to see and report game compatibility for the experimental 3D driver. Re-install the Windows guest tools to get the latest driver.\n• We now have a development blog! Follow us for in-depth technical deep dives such as how we brought DirectX to QEMU.\n• (macOS) To use the new graphics driver for Windows 11, we recommend a fresh install because the driver is still experimental and its use could lead to instability in the system. During the install of the guest tools, you will be prompted to select the experimental graphics driver. If you wish to install the new driver on a system that already is running the older display only driver, you need to run the uninstall script provided on the guest tools install ISO first.\n• (macOS) Apple CoreGL backend does not support Vulkan or DirectX.\n• Linux desktop rendering in Vulkan does not work due to lack of support for indirect draws for geometry shaders. Please configure your guest to use the older VirGL Gallium driver.\n• SCSI drives on ARM64 virtual machines now use a VirtIO SCSI controller. A VM with a SCSI drive that was suspended, or has a snapshot with saved state, from an earlier version cannot resume it: delete the saved state and start the VM again.\n\nChanges (v5.0.9)\n• (macOS 14) Display: Reverted the fix for VM windows being limited to 60 fps on ProMotion displays, because it could crash a VM at startup (#8204) and blurred Retina mode (#8191). VM windows still run at 120 Hz on a ProMotion display, unless a slower external display is the main display (added 2026-11-18)\n• Fixed Windows games hanging at startup while compiling shaders, in-game videos stalling after the first frame, and a failed 3D command resetting the guest's display (#7984)\n• Fixed X11 apps under Xwayland not displaying with Vulkan on Linux\n• Updated the virglrenderer, MoltenVK and DXMT graphics backends\n• Security: Fixed memory corruption issues that could allow a malicious guest to gain sandboxed code execution in the isolated rendering process (thanks Xusheng Li at Vector 35 Inc)\n• Home: VM notes now render Markdown (#3547) (thanks @pingu-the-penguin)\n• Home: Fixed the confirmation for Clone, Stop or Move not appearing the second time it was requested for the same VM (thanks @ianplusplus)\n• Home: Fixed the screenshot in the VM details being covered by a flat color on iOS 26, macOS 26 and visionOS 26…"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "com.apple.private.hypervisor",
+          "com.apple.private.iokit.IOServiceSetAuthorizationID",
+          "com.apple.private.memorystatus",
+          "com.apple.security.exception.iokit-user-client-class",
+          "com.apple.system.diagnostics.iokit-properties",
+          "com.apple.vm.device-access",
+          "dynamic-codesigning",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "The virtual machine may access the local network. UTM may also use the network to communicate with local servers.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "UTM requests location data periodically to ensure the system keeps the background process active. Location data will never leave the device.",
+          "NSLocationAlwaysUsageDescription": "UTM requests location data periodically to ensure the system keeps the background process active. Location data will never leave the device.",
+          "NSLocationWhenInUseUsageDescription": "UTM requests location data periodically to ensure the system keeps the background process active. Location data will never leave the device.",
+          "NSMicrophoneUsageDescription": "Permission is required for any virtual machine to record from the microphone."
+        }
+      },
+      "version": "5.0.9",
+      "versionDate": "2026-11-18T09:03:04Z",
+      "size": 150730029,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/UTM.rel-5.0.9-2.ipa"
+    },
+    {
+      "name": "WQ Files",
+      "bundleIdentifier": "cz.kolbi.wqfiles",
+      "developerName": "kolbicz",
+      "iconURL": "https://starkayc.github.io/iOS/icons/cz.kolbi.wqfiles.png",
+      "localizedDescription": "File browser, app data manager and cache cleaner for iOS 26 and 27 (worse_query, no jailbreak)",
+      "subtitle": "File browser, app data manager and cache cleaner for iOS 26…",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.62.ipa",
+          "size": 3755035,
+          "version": "0.9.62",
+          "buildVersion": "133",
+          "date": "2026-12-12T16:02:27Z",
+          "minOSVersion": "15.0",
+          "localizedDescription": "Requires: iOS 15.0 or later. iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\nhotd0g needs: no special entitlement (tested with a free Apple ID certificate on iOS 15.8.8, 16, 17, 18 and iPadOS 27.0.1). On iOS 18 and iOS 27 it needs a FileProvider carrier; iOS 15/16/17 reach the folders without one. See Signing: hotd0g.\n\nWorse Query Files 0.9.62\n\nWQ Files now runs on iOS 15. The Cache Cleaner deletes crash logs from both folders iOS keeps them in, and lists and scans no longer sit on an empty or full bar while they wait.\n\nNew\n\n• iOS 15 support: tested on an iPad (iPad5,3) with iOS 15.8.8 through hotd0g, signed with a free certificate. Apps, App Data, App Groups, Extension Data and the Cache Cleaner work as on iOS 16. App names come from LaunchServices itself, because the app database is out of hotd0g's reach there. Not available on iOS 15: the Shortcuts actions (they need iOS 16). The text, plist, hex and SQLite editors show their own Back button there so they can still ask about unsaved changes; swiping back doesn't ask.\n\nChanged\n\n• Crash Logs from both folders: iOS keeps crash logs in Library/Logs/CrashReporter and in the osanalytics system group. The Cache Cleaner used only the first folder that opened, so Delete Crash Logs could leave logs behind (#89). It now measures and deletes every one of the two that opens. Through worse_query on iOS 27.0.1 and 27.2.1 the first folder still refuses access; with Prefer hotd0g it opened on iPadOS 27.0.1.\n• Restart hint for hotd0g: after many folders, the Siri Shortcuts service hotd0g goes through can stop answering until it restarts (seen on iOS 15.8.8). The startup check and the container lists now say to restart the device, instead of a generic failure.\n\nFixed\n\n• \"Finding apps… 100%\" that stayed: on a first launch, Apps and the Cache Cleaner waited for the app database with a full bar on screen (6 s on an iPhone with iOS 18.5). They now say Reading app names… while they wait.\n• Empty screen in container lists: on iOS 15 to 18, App Data, App Groups and Extension Data showed nothing until every row had its label. They now show Reading containers… n of m with a bar.\n\nCredit\n\nhotd0g: Simon Münch (lostfnm), GPL-3.0-or-later. worse_query: Taj C (forcequit), GPL-3.0-or-later."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Wi-Fi Sharing lets browsers on your network open the folder you share."
+        }
+      },
+      "version": "0.9.62",
+      "versionDate": "2026-12-12T16:02:27Z",
+      "size": 3755035,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.62.ipa"
+    },
+    {
+      "name": "iTorrent",
+      "bundleIdentifier": "com.xitrix.iTorrent2",
+      "developerName": "XITRIX",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.xitrix.iTorrent2.png",
+      "localizedDescription": "Torrent client for iOS 16+",
+      "subtitle": "",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/iTorrent.rel-2.3.0-1.ipa",
+          "size": 25073464,
+          "version": "2.3.0",
+          "buildVersion": "1",
+          "date": "2026-12-01T13:25:01Z",
+          "minOSVersion": "16.0",
+          "localizedDescription": "What’s new:\n• iPhone Duo support.\n• iPhone Duo oriented VLC mode, in tabletop mode, watch on the top half and keep VLC’s playback controls within reach on the bottom half.\n• Pinch to fill. Pinch out in VLC to fill the screen, then pinch in to fit the whole picture again.\n• Tamil and Turkish are now available in iTorrent.\n\nImprovements:\n• Polished navigation and toolbars for iOS 27.\n• Refreshed download Live Activities on the Lock Screen.\n• Updated libtorrent to 2.1.2\n• Improved Picture in Picture and AirPlay playback in VLC.\n• Refreshed the Patreon supporters list.\n\nFixes:\n• Fixed false download-complete notifications when reopening the app.\n• Fixed crashes when browsing torrent files or managing trackers.\n• Improved stability when switching background download modes.\n\nFull Changelog v2.2.0-1…v2.3.0-1"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "iTorrent uses the local network to discover playback devices and cast video on your network."
+        }
+      },
+      "version": "2.3.0",
+      "versionDate": "2026-12-01T13:25:01Z",
+      "size": 25073464,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/iTorrent.rel-2.3.0-1.ipa"
+    },
+    {
       "name": "BCD",
       "bundleIdentifier": "com.thebcd69.bcd",
       "developerName": "thebcd69",
@@ -105,39 +254,6 @@
       "versionDate": "2026-12-10T22:04:15Z",
       "size": 295337284,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/NeoFreeBird.rel-7.4.2.ipa"
-    },
-    {
-      "name": "WQ Files",
-      "bundleIdentifier": "cz.kolbi.wqfiles",
-      "developerName": "kolbicz",
-      "iconURL": "https://starkayc.github.io/iOS/icons/cz.kolbi.wqfiles.png",
-      "localizedDescription": "File browser, app data manager and cache cleaner for iOS 26 and 27 (worse_query, no jailbreak)",
-      "subtitle": "File browser, app data manager and cache cleaner for iOS 26…",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.51.ipa",
-          "size": 3678660,
-          "version": "0.9.51",
-          "buildVersion": "125",
-          "date": "2026-12-10T17:56:22Z",
-          "minOSVersion": "26.0",
-          "localizedDescription": "Requires: iOS 26.0 – 26.7.2, or iOS 27.0 up to 27.3 beta 1. Not supported: iOS 27.3 beta 2 and later, where Apple patched worse_query. Tested on iOS 27.0.1, 27.2.1, 27.3 beta 1 (confirmed by a user) and 26.7.1; see Tested devices.\nNeeds: a sideloading tool that keeps the App Group entitlement; see Signing in the README.\n\nWorse Query Files 0.9.51\n\nPick the right icon for sideloaded apps, replace files from Wi-Fi Sharing, App Store icons from your language's store, and a round of fixes for SQLite databases, Wi-Fi Sharing and unsaved edits.\n\nNew\n\n• Choose Icon: long-press an app in Apps → Choose Icon…, search the App Store and pick the app whose icon it should show. Made for sideloaded apps re-signed under another bundle ID. Reset Icon goes back. Works with App Store Icons off too; nothing is sent until you tap Search, and then only the search text.\n• Wi-Fi Sharing: Replace Existing Files. With Allow Uploads on, a second switch lets an upload replace the file with the same name instead of saving it as \"name 2\". The old file is kept in File Backups. It's off by default and remembered once you turn it on; it only acts while Allow Uploads is on, which still starts off each time. Folders are never replaced. (#90)\n\nFixed\n\n• App Store Icons: apps sold only in another country's store (for example China-only apps on a US device) kept the placeholder; WQ Files now also asks the store of your device language. A Wi-Fi login page or other bad answer no longer marks apps as \"not in the App Store\" for a week.\n• SQLite databases:\n• Restoring a database with its -wal over one with an empty -wal left out the changes in the -wal.\n• Moving or renaming a database away from a -wal that still holds changes is refused now. Select the database and its -wal together to move them.\n• After an edit or delete in a table with triggers, the list showed old values for other rows.\n• Unsaved edits and New Design: switching New Design threw away unsaved changes in another tab. It asks first now.\n• Large text files opened as hex when the 4 MB preview cut fell inside a character (common in Chinese, Japanese or emoji text).\n• ZIP extraction kept no permissions: scripts lost their executable bit and private files became readable to all.\n• Import could overwrite a file that changed after you confirmed replacing it.\n• Hex viewer: a search started before saving could jump to a match in the old bytes.\n• Wi-Fi Sharing: Stop now ends downloads already running; a folder ZIP that had to skip unreadable files says so in its name; and what it sends is checked to still be inside the shared folder.\n• Cache Cleaner empties only the folder it scanned, never one put in its place since.\n• Custom inspectors: a value that throws could crash WQ Files; a name starting with \" .\" installed hidden; names differing only by / or : replaced each other.\n• Simplified Chinese: the messages after an interrupted restore said it had completed; they now say the data was put back.\n\nChanged\n\n• Faster and lighter: the folder count before a delete, the SQLite table list, Wi-Fi uploads, opening files and App Store downloads all use less memory, disk or main-thread time.\n• App Store Icons footer in Settings says what goes to Apple and points to Choose Icon.\n• Translations: new messages in all 44 languages; clearer German wording. The README lists all 44 languages.\n\nCredit\n\nNew design: GpGp700. Sandbox technique: worse_query by Taj C (forcequit). Container enumeration: KAMUI by murk-sus. Resumable scans: hhh2210. Custom inspectors idea: deltaII. Shortcuts read switch: Earth10514TW. Replace Existing Files idea: nftcworks. Translations: Mr3242-Scripter (30 languages), iosrxwy and FrogTool (Simplified Chinese), kinboy56 (Japanese), hfip (Arabic), hooray804 (Korean), Reinascape (Russian), romlayvn-93 (Vietnamese), buraakkcayir (Turkish review). Thanks to the user who reported the missing App Store icons. GPL-3.0-or-later.\n\nSHA-256 of WQFiles.ipa: 59de5f197f64d1722a728ae3a9de118f4d3f5822a3d872f33889e28f5e2b9d59"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.security.application-groups"
-        ],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "Wi-Fi Sharing lets browsers on your network open the folder you share."
-        }
-      },
-      "version": "0.9.51",
-      "versionDate": "2026-12-10T17:56:22Z",
-      "size": 3678660,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.51.ipa"
     },
     {
       "name": "LSX4",
@@ -464,42 +580,6 @@
       "versionDate": "2026-12-04T21:05:49Z",
       "size": 135015868,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Apollo-Reborn.rel-1.15.11_4.2.0.ipa"
-    },
-    {
-      "name": "osu!",
-      "bundleIdentifier": "sh.ppy.osulazer",
-      "developerName": "ppy",
-      "iconURL": "https://starkayc.github.io/iOS/icons/sh.ppy.osulazer.png",
-      "localizedDescription": "rhythm is just a *click* away!",
-      "subtitle": "",
-      "tintColor": "3c94fc",
-      "category": "games",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1204.0-tachyon.ipa",
-          "size": 269319263,
-          "version": "2026.1204.0-tachyon",
-          "buildVersion": "2026.1204.0",
-          "date": "2026-12-04T11:30:45Z",
-          "minOSVersion": "15.0",
-          "localizedDescription": "What's Changed\n• Fix menu beatmap background being incorrect when switching back to previous beatmap quickly by @Joehuu in https://github.com/ppy/osu/pull/39270\n• Add local edit checks before all beatmap downloads by @peppy in https://github.com/ppy/osu/pull/39257\n• Add Rotten Fruits mod into the osu!catch ruleset by @Tenexxt in https://github.com/ppy/osu/pull/37065\n• Add \"circle size\" and \"cs\" keywords to auto cursor size setting by @Joehuu in https://github.com/ppy/osu/pull/39192\n• Add flow key counter display by @cdwcgt in https://github.com/ppy/osu/pull/38760\n• Add support for displaying tournament timers by @bdach in https://github.com/ppy/osu/pull/39274\n• Add localisation support to skin editor and skin components by @diquoks in https://github.com/ppy/osu/pull/38194\n• Add profile overlay season/spotlight display by @LiquidPL in https://github.com/ppy/osu/pull/39242\n• Add \"Perfect Timing\" mod setting to Relax (RX) mod by @crkit-chan in https://github.com/ppy/osu/pull/34350\n• Fix hitsound audio level not being affected by quick retry/exit hotkeys by @peppy in https://github.com/ppy/osu/pull/39279\n• Allow placing notes while in hold placement mode if duration is zero by @peppy in https://github.com/ppy/osu/pull/39276\n• Accept IScoreInfo interface in performance calculator instead of ScoreInfo by @bdach in https://github.com/ppy/osu/pull/39249\n• Don't use \"Unknown\" as author when skin has no author set by @peppy in https://github.com/ppy/osu/pull/39278\n• Add pinned badge profile card by @LiquidPL in https://github.com/ppy/osu/pull/39283\n• Add performance breakdown to extended score statistics view by @bdach in https://github.com/ppy/osu/pull/39280\n• Migrate playlist room screen to the new footer by @LiquidPL in https://github.com/ppy/osu/pull/39111\n\nNew Contributors\n• @crkit-chan made their first contribution in https://github.com/ppy/osu/pull/34350\n\nFull Changelog: https://github.com/ppy/osu/compare/2026.1201.0-tachyon...2026.1204.0-tachyon"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "beta-reports-active",
-          "get-task-allow"
-        ],
-        "privacy": {
-          "NSBluetoothAlwaysUsageDescription": "We don't use Bluetooth.",
-          "NSCameraUsageDescription": "We don't use the camera.",
-          "NSMicrophoneUsageDescription": "We don't use the microphone."
-        }
-      },
-      "version": "2026.1204.0-tachyon",
-      "versionDate": "2026-12-04T11:30:45Z",
-      "size": 269319263,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1204.0-tachyon.ipa"
     },
     {
       "name": "Stremio Origin",
