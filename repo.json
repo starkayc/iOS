@@ -8,6 +8,51 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "Apollo",
+      "bundleIdentifier": "com.christianselig.Apollo",
+      "developerName": "Apollo-Reborn",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.christianselig.Apollo.png",
+      "localizedDescription": "iOS tweak for Apollo Reddit app - use your own API keys, unlocked Ultra features, and other enhancements",
+      "subtitle": "iOS tweak for Apollo Reddit app - use your own API keys…",
+      "tintColor": "3c94fc",
+      "category": "social",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Apollo-Reborn.rel-1.15.11_4.2.1.ipa",
+          "size": 136008597,
+          "version": "4.2.1",
+          "buildVersion": "306",
+          "date": "2026-12-14T01:12:11Z",
+          "minOSVersion": "15.0",
+          "localizedDescription": "Features\n\n• Ship two IPAs, Apollo Reborn and Apollo Reborn No Extensions, in place of six: they're the former GLASS builds under new names and install on the same iOS versions as before (#1878: @IllIIllIllIllII)\n• Every source you already use, including Standard, No Extensions and GLASS Icons, now installs the matching build and updates it in place\n• Updating from the Standard build on iOS 26 or 27 turns Liquid Glass on; switch back to the classic look under Settings → Apollo Reborn → Interface → Appearance. Below iOS 26 nothing changes, and the iPhone Duo always uses Liquid Glass\n• Add Holiday extras under Settings → Apollo Reborn → Interface → Special, all off by default: Snowfall across the app, Snow on Tab Bar, and Holiday Tab Icons (a gift for Posts, a stocking for Inbox, a snowman for the profile, a candy-cane magnifier for Search and a wreath for Settings) (#1896: @IllIIllIllIllII)\n• Feed Shortcuts gets a Holiday Icon Style: a gingerbread house for Home, a shooting star for Popular, stacked presents for All and a checked list for Moderator\n• Taps go straight through the snow, and it pauses for fullscreen media, Low Power Mode and Reduce Motion\n• Add eight Christmas app icons: 8-Bit Noel, Frostbite and Silent Night in Helios, and Fossil Noel, Sleigh Ride, Polar Lights, North Pole and Special Delivery in Apollo Classics, with new covers for both packs (#1893: @IllIIllIllIllII)\n• All eight join the Christmas Daily Spotlight, which now has 15 icons\n• Add a What's New row to Settings, above Wallpapers, that reopens this version's highlights any time, and a Release Notes link on the sheet that shows the version's full changelog (#1875: @IllIIllIllIllII)\n• Mark new settings with a blue dot, along with every row on the way to them, until you tap the row once (#1888: @IllIIllIllIllII)\n• This release marks What's New, the holiday settings, the eight Christmas icons and the iPhone Duo's Landscape Layout and Link Posts. A new install starts without dots\n• Offer to turn on Polls the first time you tap an open poll with Polls off, so you vote right in Apollo instead of in the in-app browser, which isn't signed in to Reddit and showed \"Page not found\" for polls in private subreddits (#1863: @IllIIllIllIllII)\n• Open in Browser keeps the old flow and stops asking. You aren't asked if you've already set Polls yourself, when signed out, or on a poll that's ended or that you've voted in\n• Bring Profile Picture Tab Icon and Icon-Only Tab Bar to the iPad on Liquid Glass, with the tabs at the top or the bottom, and hide the top tabs along with the header when Hide Header on Scroll is on (#1870: @IllIIllIllIllII)\n• The bottom tabs are now the same bar as on iPhone, so Hide Style (Fade, Down and Minimize on iPad), badges and Swipe Tab Bar to Navigate work as they do there; a Left or Right Hide Style from an iPhone backup becomes Minimize\n• The selected top tab takes your theme's accent instead of system blue\n• Add a Post & Comments landscape layout for the open iPhone Duo under Settings → Apollo Reborn → Features → iPhone Duo → Posts: a post opens full width, and with Split View on, its picture, gallery, video, link page, text or poll shows in a column beside its comments that you can drag to resize (#1877: @IllIIllIllIllII)\n• Feed & Comments stays the default and works as before\n• Link Posts picks Load Automatically or Tap to Load, and Apollo's Always Use Reader Mode opens link pages in Reader there too\n\nFixes\n\n• Fix a crash when you tap a comment just as the list changes, and one on the next keystroke after picking a u/ or r/ suggestion in the composer (#1849: @icpryde)\n• Show each subreddit's own posts with Use GraphQL (Beta) on, instead of a second subreddit showing the first one's posts under its name, and draw GIFs in comments instead of \"[Unknown Image]\" (#1842: @icpryde)\n• Pictures in a comment no longer get an extra \"Image\" link under them…"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "aps-environment",
+          "com.apple.developer.associated-domains",
+          "com.apple.developer.group-session",
+          "com.apple.developer.icloud-container-identifiers",
+          "com.apple.developer.ubiquity-kvstore-identifier",
+          "com.apple.developer.weatherkit",
+          "com.apple.security.application-groups",
+          "keychain-access-groups"
+        ],
+        "privacy": {
+          "NSCameraUsageDescription": "Used to take photos to upload for sharing.",
+          "NSFaceIDUsageDescription": "Unlock Apollo when re-opening in order to prevent unauthorized access.",
+          "NSLocationWhenInUseUsageDescription": "Checked once to calculate sunset/sunrise times for the location.",
+          "NSMotionUsageDescription": "Detect rotations in Media Viewer and offer corresponding options.",
+          "NSPhotoLibraryAddUsageDescription": "Save media to photo library.",
+          "NSPhotoLibraryUsageDescription": "Used to save media or to select images to upload for sharing."
+        }
+      },
+      "version": "4.2.1",
+      "versionDate": "2026-12-14T01:12:11Z",
+      "size": 136008597,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Apollo-Reborn.rel-1.15.11_4.2.1.ipa"
+    },
+    {
       "name": "WQ Files",
       "bundleIdentifier": "cz.kolbi.wqfiles",
       "developerName": "kolbicz",
@@ -535,51 +580,6 @@
       "versionDate": "2026-12-06T05:02:49Z",
       "size": 3381818,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/MiniWatts.rel-1.7.1.ipa"
-    },
-    {
-      "name": "Apollo",
-      "bundleIdentifier": "com.christianselig.Apollo",
-      "developerName": "Apollo-Reborn",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.christianselig.Apollo.png",
-      "localizedDescription": "iOS tweak for Apollo Reddit app - use your own API keys, unlocked Ultra features, and other enhancements",
-      "subtitle": "iOS tweak for Apollo Reddit app - use your own API keys…",
-      "tintColor": "3c94fc",
-      "category": "social",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Apollo-Reborn.rel-1.15.11_4.2.0.ipa",
-          "size": 135015868,
-          "version": "4.2.0",
-          "buildVersion": "305",
-          "date": "2026-12-04T21:05:49Z",
-          "minOSVersion": "15.0",
-          "localizedDescription": "Features\n\n• Add Reddit's For You feed to Home: pick For You in Home's Sort by… menu to see the posts Reddit picks for you, drawn with Apollo's own post cards (#1641: @jordanearle)\n• It needs a signed-in account: API-Key-Free accounts load it right away, and API-key accounts sign in to reddit.com once, the same sign-in Polls use. It stays on across launches until you pick another sort\n• Add GraphQL (Beta) for API-Key-Free accounts: with Use GraphQL on, Apollo loads a subreddit's posts, a post's comments and their \"more replies\" through Reddit's GraphQL API, the one Reddit's own apps use, which Reddit counts separately from the usual rate limit (#1811, #1818: @DeltAndy123, @icpryde)\n• Off by default under Accounts & API Keys → Routes → GraphQL (Beta). It covers a subreddit's Best, Hot, New and Top, its details, threads and lookups by ID such as your subreddits' icons; Home, r/all, profiles, search and everything you post take the usual route, as does anything it can't answer\n• While the usual route waits out a rate limit, a subreddit's next page and a thread's \"more replies\" keep loading through GraphQL\n• Turn the composer's formatting bar into a floating Liquid Glass capsule with every option in one strip you swipe sideways, including Spoiler, Strikethrough, Header, lists, Code, Text Faces and SpongeText that used to sit behind ••• (#1718, #1799: @IllIIllIllIllII, @icpryde)\n• r/ and u/ suggestions and Add Title To Link now show inside the capsule, and the strip scrolls even with Disable Left Swipes and Disable Right Swipes on; the classic look keeps Apollo's bar\n• Give the comment and post composers a modern look on iOS 26: on Liquid Glass, Distinguish and Sticky become capsules, the \"replying to\" text sits in a rounded card and Post fills with your accent, and new posts' Media, Link and Text tabs use rounded cards like Poll (#1723: @IllIIllIllIllII)\n• The rounded post tabs show on the classic look on iOS 26 too, and on the closed iPhone Duo the post-type picker no longer runs under the status column\n• Play GIF galleries in the feed: Reddit galleries with GIFs now use the swipe-through gallery instead of a still three-image collage, and the page you're on plays muted and looping while it's on screen (#1776: @IllIIllIllIllII)\n• It follows Apollo's Autoplay GIFs/Videos setting, and galleries that mix images and GIFs work too\n• Open follow-up choices as submenus in Liquid Glass menus, such as Top's time ranges under Sort and the Delete confirmation under a post's or comment's •••, instead of closing the menu and opening a new one (#1766: @DeltAndy123)\n• This also covers Add to Multireddit, Default Posts Sort, Default Reddit to Load → Multireddit and moderator menus such as Comment Nuke, the Mod Log filters, Unapprove and Unmute Modmail\n• Add Reddit Tracking under Privacy so your accounts aren't tied together: Apollo stops sending this phone's ID when it asks Reddit for a signed-out token, keeps Reddit's visitor cookies off requests made as your accounts, and clears Reddit's leftover site data before another web sign-in (#1816: @icpryde)\n• Send Device ID and Keep Reddit Cookies bring the old behavior back and are off by default; a User Agent picker offers Default or this device's Safari, which stays current after iOS updates\n• Show a red suspension banner when Reddit has suspended your account, with the time left and a tap to read Reddit's notice, instead of comments failing with \"Authentication Error\" and API-Key-Free accounts hitting the rate limit with no reason given (#1772: @icpryde)\n• It reminds you at most once a day (once a week for a permanent suspension), its ••• has Remind Me in a Week and Don't Remind Me Again, and Suspension Banner under Accounts & API Keys turns it off\n• On API-Key-Free accounts, \"Reddit Rate Limit Reached\" now shows once per limit and once more when you come back after a minute away, instead of every time you open Control Center or the notification shade…"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "aps-environment",
-          "com.apple.developer.associated-domains",
-          "com.apple.developer.group-session",
-          "com.apple.developer.icloud-container-identifiers",
-          "com.apple.developer.ubiquity-kvstore-identifier",
-          "com.apple.developer.weatherkit",
-          "com.apple.security.application-groups",
-          "keychain-access-groups"
-        ],
-        "privacy": {
-          "NSCameraUsageDescription": "Used to take photos to upload for sharing.",
-          "NSFaceIDUsageDescription": "Unlock Apollo when re-opening in order to prevent unauthorized access.",
-          "NSLocationWhenInUseUsageDescription": "Checked once to calculate sunset/sunrise times for the location.",
-          "NSMotionUsageDescription": "Detect rotations in Media Viewer and offer corresponding options.",
-          "NSPhotoLibraryAddUsageDescription": "Save media to photo library.",
-          "NSPhotoLibraryUsageDescription": "Used to save media or to select images to upload for sharing."
-        }
-      },
-      "version": "4.2.0",
-      "versionDate": "2026-12-04T21:05:49Z",
-      "size": 135015868,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Apollo-Reborn.rel-1.15.11_4.2.0.ipa"
     },
     {
       "name": "Stremio Origin",
