@@ -8,6 +8,114 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "BCD",
+      "bundleIdentifier": "com.thebcd69.bcd",
+      "developerName": "thebcd69",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.thebcd69.bcd.png",
+      "localizedDescription": "BCD: Windows games on iPhone and iPad. Steam and GOG built in.",
+      "subtitle": "BCD: Windows games on iPhone and iPad. Steam and GOG built…",
+      "tintColor": "3c94fc",
+      "category": "games",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1012.ipa",
+          "size": 240217760,
+          "version": "0.1.1012",
+          "buildVersion": "1012",
+          "date": "2026-12-14T12:09:20Z",
+          "minOSVersion": "18.0",
+          "localizedDescription": "BCD 0.1.1012 (Beta)\n\n⚠️ IMPORTANT: Read Before Downloading — LocalDevVPN Users Do NOT Need This Update\n\nThis release is ONLY for users who do not have access to LocalDevVPN (following its removal from the App Store) and need the new opt-in WireGuard loopback alternative.\n\n• There are NO game fixes, engine changes, or performance improvements in 0.1.1012 compared to 0.1.1009.\n• If you already have LocalDevVPN installed and working, you do NOT need to download or install this update — stay on 0.1.1009.\n• LocalDevVPN remains the #1 recommended method and continues to work exactly as before.\n\nBCD 0.1.1012 adds an opt-in built-in WireGuard loopback JIT option for both Built-in StikJIT and StikDebug (iOS 26+ and LiveContainer with Helper Process Support) as a free App Store alternative following LocalDevVPN's removal from the App Store, and updates JIT setup and connection diagnostics so existing LocalDevVPN installations continue working unchanged.\n\nWireGuard Loopback for JIT (Experimental, Opt-in)\n\n• Built-in WireGuard loopback responder (env.MADEIRA_WG_LOOPBACK = 1, off by default). Turn on Settings › JIT › Local connection › WireGuard loopback (Experimental) to use the official free App Store WireGuard app instead of LocalDevVPN. Existing LocalDevVPN and StikDebug users are unaffected unless they opt in.\n• One-tap setup & minimal loopback config. Settings › JIT › Local connection includes Get WireGuard (App Store) and Share Loopback config (BCD-Loopback.conf), which routes only 10.7.0.1/32 to 127.0.0.1:51820 without altering internet routing or system DNS.\n• Works with both Built-in StikJIT and StikDebug (iOS 26+).\n• Strictly loopback-only (127.0.0.1:51820, powered by boringtun 0.7.1, BSD-3-Clause) with fast stale-session re-handshake recovery.\n• Automatically hands off 127.0.0.1:51820 to BCD's bundled MadeiraJITHelper extension during Built-in JIT attach and relays the tunnel in the helper process for StikDebug over a loopback-only control socket, keeping the tunnel alive while debugger attachment and JIT pool allocation suspend BCD and reclaiming the port immediately after detach.\n• Because MadeiraJITHelper requires iOS 26+ (or LiveContainer with Helper Process Support ready), iOS 18 StikDebug users continue using an independent local VPN app.\n• First-tap settle polish. Extended the WireGuard loopback probe settle window in Test and Enable JIT (up to 8 s on newly connected tunnels while iOS binds lockdownd, still returning in ~1 ms once ready) and included the tunnel source address in probe diagnostics.\n\nQuick setup (WireGuard loopback)\n\n1. Set up the WireGuard loopback tunnel (once)\n\n1. In BCD, open Settings › JIT › Local connection and turn on WireGuard loopback (Experimental).\n2. Tap Get WireGuard to install the official free WireGuard app from the App Store.\n3. Tap Share Loopback config and import BCD-Loopback.conf into WireGuard.\n4. Connect the BCD-Loopback tunnel in WireGuard, return to BCD, and tap Test to confirm the local connection answers.\n\n2. Enable JIT with Built-in StikJIT (iOS 26+ / LiveContainer with Helper Process Support)\n\n1. In Settings › JIT, select Built-in (or Automatic).\n2. Pair this device on-device (Pair this iPhone/iPad, iOS 27+) or import your remote pairing file (Import a pairing file).\n3. Tap Check setup to verify the device and prepare the Developer Disk Image.\n4. Tap Enable JIT (or press Play on any game). BCD's bundled helper attaches automatically—no other app opens.\n\n3. Enable JIT with StikDebug (iOS 26+ / LiveContainer with Helper Process Support)\n\n1. Install StikDebug and import your device's pairing file into StikDebug.\n2. On devices where StikDebug does not automatically run custom scripts (such as older iOS 26 non-TXM devices), open StikDebug Settings and enable Always Run Scripts.\n3. In BCD Settings › JIT, select StikDebug, make sure WireGuard loopback (Experimental) is on and the BCD-Loopback tunnel is connected in WireGuard.…"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "BCD uses the local network to pair with this device for JIT, without a computer, and, if you turn it on in Settings, to download Steam games from a PC on this network or to send the live log to your own devices on this Wi-Fi.",
+          "NSPhotoLibraryAddUsageDescription": "BCD saves the screenshots you take in a game to your photo library. It never reads your photos."
+        }
+      },
+      "version": "0.1.1012",
+      "versionDate": "2026-12-14T12:09:20Z",
+      "size": 240217760,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1012.ipa"
+    },
+    {
+      "name": "Andarium",
+      "bundleIdentifier": "com.imxieyi.andarium",
+      "developerName": "imxieyi",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.imxieyi.andarium.png",
+      "localizedDescription": "Run real Linux kernel natively on iOS",
+      "subtitle": "Run Android with real Linux kernel natively on iOS",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Kernarium.rel-andarium-1.3.ipa",
+          "size": 1274099672,
+          "version": "1.3",
+          "buildVersion": "20",
+          "date": "2026-12-15T00:13:32Z",
+          "minOSVersion": "26.0",
+          "localizedDescription": "What's new\n• Profiles: keep several Androids on one device, each with its own apps, accounts, files and snapshots. Home's Snapshots row is now Profiles. A choice applies at the next start, so Andarium asks to be closed and reopened. Home Screen icons, Shortcuts and Search open apps only in the profile they belong to.\n• Display: Resolution, Screen area and 120 Hz now sit together under Display on Home (120 Hz moves out of Performance and shows on a ProMotion iPhone or iPad only for resolutions that support it).\n• Performance: apps open up to 20% faster than in 1.2. With JIT, apps open up to 51% faster than in 1.2, and 32-bit apps run up to 91% faster.\n• Security patch: Android's security patch level is now November 1, 2026 (1.2: October 1, 2026).\n• Clipboard: send text you copy on this device to Android's clipboard with one tap.\n• Port forwarding: reach a server running in Android from this device, or from other devices if you allow it, under Settings > Developer > Port forwarding. Up to 16 TCP or UDP forwards per profile; no Local Network permission is needed.\n• Text to speech: Android can now speak with this device's voices. Choose \"iOS voices\" in Android's text-to-speech settings (it is not chosen automatically); languages this device has no voice for fall back to Android's built-in engine (eSpeak NG).\n• Apple Pencil: on iPad, Apple Pencil works in Android as a stylus, with touch, hover, pressure, tilt, squeeze as the barrel button and double tap as the eraser. Not yet tested with a physical Apple Pencil.\n• Spanish (Spain): Andarium is now also in Spanish.\n• Screen readers: Andarium follows the screen reader Android used last, not only TalkBack, and Settings switches it on and off.\n• Text messages: \"Send text message…\" accepts sender names that use the GSM 7-bit alphabet, up to 11 characters (some symbols, such as €, count as two).\n• JIT (builds with JIT only): Stats shows whether Android runs on JIT. If you turned JIT on and it is not ready, Andarium asks before it starts without JIT.\n• Fixes and improvements:\n• Fixed apps and files added just before iOS closed Andarium sometimes being lost; Android now saves changes within about two seconds, and installs and imports wait for the save to finish\n• Sound no longer restarts after a short stall\n• With JIT: if StikDebug disconnects while JIT is being prepared, Andarium no longer gets stuck, and you can turn JIT on again from Home without relaunching\n• A start that fails for lack of the Increased Memory Limit capability now says so, and \"How to fix\" is its main button\n• Setting up a virtual machine no longer overwrites a folder that already holds virtual machine data; Andarium offers Repair or Erase Virtual Machine instead\n\nThanks to @jodansi90 for the Spanish translation and to @sahib453 for the first work on switching between Android profiles.\n\nSideloading\nYou can sideload the app with AltStore or SideStore. Add this source there to get updates:\n\nhttps://raw.githubusercontent.com/imxieyi/Kernarium/main/sideload/source.json\n\nSee the Sideloading page for the steps, the requirements and the memory capabilities.\n\nPrebuilt artifacts\n• android-6.18-arm64-4k-20261213-k61867r2-android-arm64.tar.gz: the accepted Android kernel bundle. Extract it into .build/kernel/artifacts/.\n• lineage24-mainline6.18-4k-20261214-los24-r39.tar.gz: the accepted Android system release.\n• lineage24-mainline6.18-4k-20261214-los24-r39-aot.tar.gz: the AOT artifact of that release. Extract both anywhere, then run android/lineage-24/tools/install-release.py --source <dir>/lineage24-mainline6.18-4k-20261214-los24-r39 --aot-artifact <dir>/lineage24-mainline6.18-4k-20261214-los24-r39-aot."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "Andarium uses Bluetooth only when you turn on Bluetooth LE, so that apps in the virtual machine can use it.",
+          "NSCameraUsageDescription": "Andarium uses the camera only when you turn on Camera, so that apps in the virtual machine can use it.",
+          "NSLocalNetworkUsageDescription": "Apps running in Andarium use this to connect to devices on your local network. Internet access doesn't need it.",
+          "NSLocationWhenInUseUsageDescription": "Andarium shares this device's location only when you turn on Location, so that apps in the virtual machine can use it.",
+          "NSMicrophoneUsageDescription": "Andarium records from the microphone only when you turn on Microphone, so that apps in the virtual machine can use it."
+        }
+      },
+      "version": "1.3",
+      "versionDate": "2026-12-15T00:13:32Z",
+      "size": 1274099672,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Kernarium.rel-andarium-1.3.ipa"
+    },
+    {
+      "name": "WQ Files",
+      "bundleIdentifier": "cz.kolbi.wqfiles",
+      "developerName": "kolbicz",
+      "iconURL": "https://starkayc.github.io/iOS/icons/cz.kolbi.wqfiles.png",
+      "localizedDescription": "File browser, app data manager and cache cleaner for iOS 26 and 27 (worse_query, no jailbreak)",
+      "subtitle": "File browser, app data manager and cache cleaner for iOS 26…",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.72.ipa",
+          "size": 3983302,
+          "version": "0.9.72",
+          "buildVersion": "138",
+          "date": "2026-12-14T12:59:46Z",
+          "minOSVersion": "15.0",
+          "localizedDescription": "Requires: iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\nhotd0g needs: no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install WQFiles-trollstore.tipa, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See Signing: hotd0g.\n\nThe Cache Cleaner works on iOS 15 again, a Home button on every folder screen, Go to Path remembers your paths, Exclude takes effect on the first tap, and many dialogs that stayed in English are now translated. New installations start with Flow.\n\nNew\n\n• Home on every folder: the house button is on every folder screen and goes to the Home start screen in one tap, also from the Apps, Clean and Backups tabs. On iPhone the tab bar is hidden while browsing, so this is the quick way out. On the Home tab's first folder, where Back led to the start screen too, Home replaces Back; swiping back still works.\n• Go to Path history: Go to Path is now a sheet. Under the path field it lists the last 20 paths you opened there, newest first: tap one to open it again; remove one with its ×, a swipe or a long press.\n• Go to Path locations: the same sheet lists the roots the sandbox escapes reach, to jump straight there: /private/var/mobile/Containers, Media and Library (Library on iOS 26 and later).\n\nChanged\n\n• New installations start with Flow: the Flow Home layout, Favorites at the top and Reopen Last Folder off. Updates keep the settings you have.\n• Favorites in Flow: they are cards that match Flow's Tools buttons, with a star and the folder name. VoiceOver reads their names.\n\nFixed\n\n• iOS 15: Cache Cleaner and other changes failed (#102). iOS 15 refuses the step-by-step folder walk WQ Files uses to rule out symbolic links, so cleaning, deleting and saving ended in \"Operation not permitted\". WQ Files now opens the folder in one call and checks that its real path is exactly the one requested. Tested on iPadOS 15.8.8: the Cache Cleaner freed 3.98 GB. iPadOS 27.0.1 is unchanged.\n• Exclude: excluding an app sometimes seemed to do nothing until you tapped it a second time; Apps and the Cache Cleaner redrew with the old list. Now it takes effect at once.\n• Cache Cleaner:\n• Including an excluded app again no longer re-selects caches you had unchecked by hand, so the next Clean can't delete what you kept.\n• Long-pressing a row restored from a damaged or older scan could crash the app; that row's menu is now refused, as cleaning already was.\n• A folder or file you added no longer shows as \"(null)\" when its app can't be identified.\n• Apps: a pending Restore Now could be skipped when a backup refresh finished after a new scan had started.\n• Favorites: a damaged saved favorite could crash the start screen; it's now skipped.\n• Themes: exporting a theme with a long name containing emoji could produce a name that can't be saved.\n• Crash reports: recording a crash could itself hang the app. The report now takes the registers straight from the crash instead of building a backtrace.\n\nTranslations\n\n• Now translated in every language:\n• the hotd0g Access Route and Local Setup dialogs\n• the Troubleshooting footer in Settings\n• restore failures\n• the playback failure reasons under \"Cannot play\"\n• the \"iOS not supported\" screen\n• the Home layout names Flow and Minimal\n• the new Go to Path Locations section\n• File names and paths in dialogs are no longer translated by mistake. For example, a file called \"Data\" showed as \"Dati\" in Italian.\n\nDocs\n\n• How to sideload WQ Files properly.\n\nCredit\n\nSandbox escapes: worse_query by forcequit (@forcequitOS) and hotd0g by lost (@lost_fnm), both GPL-3.0-or-later."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Wi-Fi Sharing lets browsers on your network open the folder you share."
+        }
+      },
+      "version": "0.9.72",
+      "versionDate": "2026-12-14T12:59:46Z",
+      "size": 3983302,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.72.ipa"
+    },
+    {
       "name": "Apollo",
       "bundleIdentifier": "com.christianselig.Apollo",
       "developerName": "Apollo-Reborn",
@@ -51,39 +159,6 @@
       "versionDate": "2026-12-14T01:12:11Z",
       "size": 136008597,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Apollo-Reborn.rel-1.15.11_4.2.1.ipa"
-    },
-    {
-      "name": "WQ Files",
-      "bundleIdentifier": "cz.kolbi.wqfiles",
-      "developerName": "kolbicz",
-      "iconURL": "https://starkayc.github.io/iOS/icons/cz.kolbi.wqfiles.png",
-      "localizedDescription": "File browser, app data manager and cache cleaner for iOS 26 and 27 (worse_query, no jailbreak)",
-      "subtitle": "File browser, app data manager and cache cleaner for iOS 26…",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.71.ipa",
-          "size": 3893984,
-          "version": "0.9.71",
-          "buildVersion": "137",
-          "date": "2026-12-13T16:35:50Z",
-          "minOSVersion": "15.0",
-          "localizedDescription": "Requires: iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\nhotd0g needs: no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install WQFiles-trollstore.tipa, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See Signing: hotd0g.\n\nFixes hotd0g on iOS 15, which 0.9.70 broke.\n\nFixed\n\n• iOS 15: every folder was refused (\"Other apps' folders\" failed in the startup check), sideloaded and with TrollStore alike. iOS 15 answers hotd0g's requests without two fields that later versions send, and WQ Files discarded the answer when they were missing. Tested on iPadOS 15.8.8, sideloaded and with TrollStore.\n• Access note: it no longer says hotd0g reaches Library on iOS 18 and earlier; folders there are refused (#98).\n\nEverything else is as in 0.9.70: no more worn-out Siri Shortcuts service, a TrollStore build (WQFiles-trollstore.tipa), app names on iOS 16.4 to 18, the Spectrum theme, Favorites and Exclude by long press.\n\nCredit\n\nSandbox escapes: worse_query by forcequit (@forcequitOS) and hotd0g by lost (@lost_fnm), both GPL-3.0-or-later."
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.security.application-groups"
-        ],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "Wi-Fi Sharing lets browsers on your network open the folder you share."
-        }
-      },
-      "version": "0.9.71",
-      "versionDate": "2026-12-13T16:35:50Z",
-      "size": 3893984,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.71.ipa"
     },
     {
       "name": "osu!",
@@ -200,42 +275,6 @@
       "versionDate": "2026-12-01T13:25:01Z",
       "size": 25073464,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/iTorrent.rel-2.3.0-1.ipa"
-    },
-    {
-      "name": "BCD",
-      "bundleIdentifier": "com.thebcd69.bcd",
-      "developerName": "thebcd69",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.thebcd69.bcd.png",
-      "localizedDescription": "BCD: Windows games on iPhone and iPad. Steam and GOG built in.",
-      "subtitle": "BCD: Windows games on iPhone and iPad. Steam and GOG built…",
-      "tintColor": "3c94fc",
-      "category": "games",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1009.ipa",
-          "size": 239668237,
-          "version": "0.1.1009",
-          "buildVersion": "1009",
-          "date": "2026-12-10T19:28:06Z",
-          "minOSVersion": "18.0",
-          "localizedDescription": "BCD 0.1.1009 (Beta)\n\nBCD 0.1.1009 restores full Rockstar Games Launcher (2.4.0.319) support and smooth JIT code-buffer performance across Rockstar titles (Red Dead Redemption 2, GTA V Enhanced/Legacy, Max Payne 3, GTA IV, and Red Dead Redemption), ships a bundled, auto-refreshing Community Compatibility Catalog (rev 3), adds Dynamic Thumbstick, Mouse-Look Cursor modes, Movable Desktop Icons, lower-latency touch controls with haptics, and delivers broad D3D12, D3D9, Wine, runtime, Auto-Tune, and recommended-settings (v101) improvements based on beta reports and Discord #ideas.\n\nRockstar Games Launcher & Performance\n\n• Rockstar Social Club 2.4.0.319 support. Added the renderer bridge for Rockstar's December 2026 SocialClubHelper.exe update (2.4.0.319) so GTA V (Enhanced & Legacy), Red Dead Redemption 2, GTA IV, Max Payne 3, and Red Dead Redemption sign in and launch cleanly again.\n• Smoother Rockstar gameplay & loading (Recommended List v101). Enabled env.MADEIRA_POOL_CODE_FOREGROUND = 1 and env.MADEIRA_FEX_ARENA_REAP = 1 across all 10 Rockstar Launcher game profiles so background launcher helpers (Launcher.exe, SocialClubHelper.exe, RockstarService.exe) stay capped at 16 MB code buffers instead of starving the game's JIT cache, and exited updater/helper processes return their emulator memory cleanly.\n\nCommunity Compatibility Catalog\n\n• 30 newly reviewed community reports (Catalog rev 3). The signed catalog now includes 44 reviewed device reports alongside 90 documented games across Steam, Epic Games, and GOG.\n• Bundled offline fallback & automatic 24-hour refresh. compatibility.json and its Ed25519 signature are now bundled directly inside BCD so fresh installs display verified compatibility data offline immediately. Store and Compatibility views now silently check for updates once every 24 hours in the background (with non-downgrade protection and instant manual Refresh community list).\n\nTouch Controls, Mouse, Desktop & Interface\n\n• Dynamic Thumbstick. Added an optional floating/dynamic thumbstick mode in Touch Controls with a configurable activation zone, follow-finger tracking, hide-while-idle option, and WASD / Arrow key bindings without altering existing layouts.\n• Mouse-Look Cursor & extra mouse buttons. Added Off / Auto / Always Mouse-Look cursor modes (default Off), desktop cursor sync, touch buttons for Middle Click and Scroll Wheel Up/Down, an iPad cursorless focus fallback, and an opt-in scroll-lock toggle while looking.\n• Lower touch latency & controller haptics. Eliminated gesture-recognizer conflicts on touch overlays, reduced unnecessary 120 Hz digital-button move churn, added opt-in edge-gesture deferral (MADEIRA_DEFER_EDGES), and added haptic feedback for touch gamepad inputs.\n• Movable Windows Desktop icons (opt-in). Enable Settings › Developer › Windows › Movable desktop icons (env.MADEIRA_DESKTOP_MOVABLE_ICONS = 1, default off) to drag and snap Windows Desktop shortcuts on a grid with persisted positions.\n• Device names, iPhone Duo / iPad layout & Steam Cloud. Expanded official Apple device model names in Compatibility views, refined tab-bar and full-background styling for iPhone Duo and iPad layouts, and fixed a Steam Cloud deleted-marker restoration bug.\n\nEngine, Graphics & Runtime Fixes\n\n• Direct3D 12 stability & opt-in tunings.\n• Deferred MTLBuffer release until GPU completion in madeira_d3d12.dll, fixing early resource-release crashes (including SILENT HILL f).\n• Added D3D12 slow command buffer metadata tracking, reset-latency telemetry, and opt-in async-snap = 1 and typed-view-exact = 1 keys (default off).\n• Direct3D 9 & Shader fixes.\n• Added multi-thread batch safety in DXMT D3D9 (with opt-in env.MADEIRA_D3D9_FORCE_MT = 1, default off) and replaced unhandled DXBC airconv assertion crashes with clean error returns.\n• Added a Shader Model 1.1–1.3 texld → ps_2_0 fallback in Wine's HLSL compiler for S.T.A.L.K.E.R.: Clear Sky.\n• Memory, Audio & Runtime fixes.…"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.developer.kernel.extended-virtual-addressing",
-          "com.apple.developer.kernel.increased-memory-limit",
-          "get-task-allow"
-        ],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "BCD uses the local network to pair with this device for JIT, without a computer, and, if you turn it on in Settings, to download Steam games from a PC on this network or to send the live log to your own devices on this Wi-Fi.",
-          "NSPhotoLibraryAddUsageDescription": "BCD saves the screenshots you take in a game to your photo library. It never reads your photos."
-        }
-      },
-      "version": "0.1.1009",
-      "versionDate": "2026-12-10T19:28:06Z",
-      "size": 239668237,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1009.ipa"
     },
     {
       "name": "Twitter",
@@ -707,45 +746,6 @@
       "versionDate": "2026-12-01T16:17:38Z",
       "size": 155255349,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/EeveeSpotifyReincarnated.rel-7.5.1_9.2.4.ipa"
-    },
-    {
-      "name": "Andarium",
-      "bundleIdentifier": "com.imxieyi.andarium",
-      "developerName": "imxieyi",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.imxieyi.andarium.png",
-      "localizedDescription": "Run real Linux kernel natively on iOS",
-      "subtitle": "",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Kernarium.rel-andarium-1.2.ipa",
-          "size": 1269242800,
-          "version": "1.2",
-          "buildVersion": "19",
-          "date": "2026-12-01T15:01:20Z",
-          "minOSVersion": "26.0",
-          "localizedDescription": "What's new\n• Screen area: Android now fills the whole screen by default. Choose Safe area, Extend to bottom or Whole screen under Screen area on Home.\n• JIT: JIT now turns on by itself when StikDebug attaches: on iPhone and iPad, tap Turn on JIT in Performance on Home. JIT improves CPU performance by more than 100% while reducing host load by about 5%. 32-bit apps run much slower with JIT, so leave JIT off if you use them. JIT is optional and experimental.\n• Keep media playing: music and podcasts now keep playing after you leave Andarium, with controls on the Lock Screen and in the Dynamic Island. It is the default choice under Background on Home. Other apps and games still pause.\n• Picture in Picture: on iPhone and iPad, Android can now keep running in a small window while you use other apps. Choose Picture in Picture under Background on Home.\n• Send feedback: email the developer from the Info menu on Home, or from Settings while the virtual machine runs, with screenshots and a bug report if you like.\n• Fixes and improvements:\n• Android starts and reopens apps about 10% faster than in 1.1 (without JIT)\n• The side keys now fade when idle, and Settings sets how much\n• When Android asks for the location while Location is off, a notice offers to turn it on\n• Home now warns when Andarium was installed without the Increased Memory Limit capability\n• With root on, Home can start Android in safe mode and reinstall the Magisk app\n• A terminal app on the device can now connect to ADB over network\n• Fixed Android failing to start on some devices with iOS 26\n• Fixed some 32-bit apps closing as soon as they open\n• Fixed Android losing the location while the device stays still\n\nThanks to the contributors of #30 (whole screen on a folding iPhone), #31 (side keys that fade) and #72 (starting on iOS 26).\n\nSideloading\nYou can sideload the app with AltStore or SideStore. Add this source there to get updates:\n\nhttps://raw.githubusercontent.com/imxieyi/Kernarium/main/sideload/source.json\n\nSee the Sideloading page for the steps, the requirements and the memory capabilities.\n\nPrebuilt artifacts\n• android-6.18-…-order3-fix-d1.tar.gz: the accepted Android kernel bundle. Extract it into .build/kernel/artifacts/.\n• lineage24-…-r33.tar.gz: the accepted Android system release.\n• lineage24-…-r33-aot.tar.gz: the AOT artifact of that release. Extract both anywhere, then run android/lineage-24/tools/install-release.py --source <dir>/lineage24-mainline6.18-4k-20261201-los24-r33 --aot-artifact <dir>/lineage24-mainline6.18-4k-20261201-los24-r33-aot."
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.developer.kernel.extended-virtual-addressing",
-          "com.apple.developer.kernel.increased-memory-limit",
-          "get-task-allow"
-        ],
-        "privacy": {
-          "NSBluetoothAlwaysUsageDescription": "Andarium uses Bluetooth only when you turn on Bluetooth LE, so that apps in the virtual machine can use it.",
-          "NSCameraUsageDescription": "Andarium uses the camera only when you turn on Camera, so that apps in the virtual machine can use it.",
-          "NSLocalNetworkUsageDescription": "Apps running in Andarium use this to connect to devices on your local network, such as printers, media servers and computers, and ADB over network uses it to let a computer on your network connect to Andarium. Internet access doesn't need it.",
-          "NSLocationWhenInUseUsageDescription": "Andarium shares this device's location only when you turn on Location, so that apps in the virtual machine can use it.",
-          "NSMicrophoneUsageDescription": "Andarium records from the microphone only when you turn on Microphone, so that apps in the virtual machine can use it."
-        }
-      },
-      "version": "1.2",
-      "versionDate": "2026-12-01T15:01:20Z",
-      "size": 1269242800,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Kernarium.rel-andarium-1.2.ipa"
     },
     {
       "name": "Aidoku",
