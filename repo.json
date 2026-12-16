@@ -8,6 +8,134 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "BCD",
+      "bundleIdentifier": "com.thebcd69.bcd",
+      "developerName": "thebcd69",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.thebcd69.bcd.png",
+      "localizedDescription": "BCD: Windows games on iPhone and iPad. Steam and GOG built in.",
+      "subtitle": "BCD: Windows games on iPhone and iPad. Steam and GOG built…",
+      "tintColor": "3c94fc",
+      "category": "games",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1014.ipa",
+          "size": 240701010,
+          "version": "0.1.1014",
+          "buildVersion": "1014",
+          "date": "2026-12-16T07:59:10Z",
+          "minOSVersion": "18.0",
+          "localizedDescription": "BCD 0.1.1014 (Beta)\n\nThis update covers the changes since 0.1.1012. It adds an in-app aspect ratio mod installer, improves Steam Cloud save handling, and updates the game profiles and runtime paths used by Football Manager 27, Hades, NINJA GAIDEN Σ2, WARRIORS OROCHI 3 Ultimate, and other games.\n\nAspect ratio mods\n\n• Open Mods › Aspect Ratio Mod on a supported Steam game installed on the device. For entries that support automatic installation, BCD downloads the selected files on demand and verifies their SHA-256 checksums. The catalog contains 208 hosted entries and one external author download.\n• Use Sync on supported mods to apply changes to the game's configured resolution. Remove restores the files BCD backed up and removes the DLL overrides it added for that mod. Manual entries link to the relevant mod page.\n• BCD checks for conflicting files and DLL settings before applying a mod. Close the game and Steam for Windows and let downloads or file operations finish before installing, syncing, or removing one.\n\nArcade, controllers, and settings\n\n• On the iPhone Duo outer screen in portrait, the Arcade side rail docks in the vertical system strip below the clock and status controls. The rail scrolls when space is tight, and the current page stays in place when the rail moves.\n• Added a per-game SDL2 controller fix (disable raw input) under Controls. This lets affected SDL2 games such as Hades use XInput when their raw-input path ignores the controller.\n• The optional early XInput connection now reserves player 1 even when the touch controller is assigned to another player. Touch input still goes to its selected player.\n• The Smaller JIT pool setting explains that a pool size explicitly set in All Settings takes priority. Fixed-address launch logs now distinguish the image size BCD measured from the address range the launch actually reserved.\n• Clarified the Direct3D capability warning on GPUs that lack Metal Tier 2 argument buffers. The Windows Desktop remains available for compatible 2D programs, launchers, and installers.\n\nSteam Dock and Steam Cloud\n\n• Launching an installed game from Steam settings now applies its saved Dock profile through the same launch path as the Library. This covers settings that could be skipped when starting games such as Grand Theft Auto V and Grand Theft Auto IV from Steam settings.\n• Added an optional clean-exit setting for games such as Wandering Sword and WITCH ON THE HOLY NIGHT. BCD returns to the library after the game rendered, the Dock host confirms a normal exit, and the complete process list shows the game has ended.\n• Steam Cloud now rechecks the active account, game session, save location, and local file before writing a download or uploading a save. A transfer stops if its comparison goes stale. Upload on quit waits for consecutive matching save comparisons.\n• When multiple Windows profiles exist, Balatro follows Wine's verified roaming folder. Sync history and backups are scoped to that folder, so a new profile gets its own comparison. If BCD cannot verify the folder, it leaves the saves in place.\n• Steam library refresh failures now report the request stage, item count, and elapsed time. Steam Cloud reports when a comparison or transfer was interrupted by an account, game, or save change.\n\nGame fixes and recommended settings\n\n| Game | Change |\n| --- | --- |\n| Football Manager 27 | Fixed two ARM64EC startup failure paths. One could deadlock during an instruction-cache flush, and the other could crash while calling a memory-copy routine. |\n| S.T.A.L.K.E.R.: Clear Sky | Retries the affected Shader Model 1.4 texture instruction compile through Shader Model 2.0. |\n| Tom Clancy's Ghost Recon Future Soldier | Corrected HLSL register selection when a shader declares bindings for more than one stage, including the tone-mapping compile failure. |…"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "BCD uses the local network to pair with this device for JIT, without a computer, and, if you turn it on in Settings, to download Steam games from a PC on this network or to send the live log to your own devices on this Wi-Fi.",
+          "NSPhotoLibraryAddUsageDescription": "BCD saves the screenshots you take in a game to your photo library. It never reads your photos."
+        }
+      },
+      "version": "0.1.1014",
+      "versionDate": "2026-12-16T07:59:10Z",
+      "size": 240701010,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1014.ipa"
+    },
+    {
+      "name": "StikDebug",
+      "bundleIdentifier": "com.stik.stikdebug",
+      "developerName": "StikDebug",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.stik.stikdebug.png",
+      "localizedDescription": "An on-device debugger/JIT enabler for iOS versions 17.4+, powered by idevice.",
+      "subtitle": "An on-device debugger/JIT enabler for iOS versions 17.4+…",
+      "tintColor": "3c94fc",
+      "category": "developer",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/StikDebug.rel-3.4.0.ipa",
+          "size": 17399661,
+          "version": "3.4.0",
+          "buildVersion": "1",
+          "date": "2026-12-16T06:07:23Z",
+          "minOSVersion": "17.4",
+          "localizedDescription": "• Yet another loopback VPN migration\n• Proper Apple TV support\n• Misc fixes, including #507\n\nWhat's Changed\n• feat: add Swipterm to supported apps by @nekohasekai in https://github.com/StikDebug/StikDebug/pull/505\n\nNew Contributors\n• @nekohasekai made their first contribution in https://github.com/StikDebug/StikDebug/pull/505\n\nFull Changelog: https://github.com/StikDebug/StikDebug/compare/3.3.0...3.4.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "StikDebug needs access to devices on your local network so it can connect to the targets you add to the Device Library.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "StikDebug uses location to stay running in the background and maintain your JIT connection.",
+          "NSLocationWhenInUseUsageDescription": "StikDebug uses location to stay running in the background and maintain your JIT connection."
+        }
+      },
+      "version": "3.4.0",
+      "versionDate": "2026-12-16T06:07:23Z",
+      "size": 17399661,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/StikDebug.rel-3.4.0.ipa"
+    },
+    {
+      "name": "WQ Files",
+      "bundleIdentifier": "cz.kolbi.wqfiles",
+      "developerName": "kolbicz",
+      "iconURL": "https://starkayc.github.io/iOS/icons/cz.kolbi.wqfiles.png",
+      "localizedDescription": "File browser, app data manager and cache cleaner for iOS 26 and 27 (worse_query, no jailbreak)",
+      "subtitle": "File browser, app data manager and cache cleaner for iOS 26…",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.73.ipa",
+          "size": 4009125,
+          "version": "0.9.73",
+          "buildVersion": "139",
+          "date": "2026-12-16T11:50:24Z",
+          "minOSVersion": "15.0",
+          "localizedDescription": "Requires: iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\nhotd0g needs: no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install WQFiles-trollstore.tipa, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See Signing: hotd0g.\n\nWorse Query Files 0.9.73\n\nFolders can be shown as icons, pictures and videos get thumbnails, and search results can be selected to move or delete several at once. Files that iOS won't let you save now open read-only instead of failing at Save.\n\nNew\n\n• Icons view: in any folder, ••• › List or Icons. Icons is a grid of tiles with the same tap, long-press menu and Select as the list.\n• Thumbnails: pictures and videos show a preview in the list, the grid and search results. On by default. Pictures over 40 MB keep their icon.\n• File kinds: the list shows each file's kind, such as \"JPEG image\", between its size and date.\n• Select search results: in Search Inside Folders and Largest Files, tap Select, then move or delete several results at once. Deleting works the same way as on a folder screen.\n\nChanged\n\n• Files iOS won't let you save open read-only (#101). Before a viewer opens, WQ Files checks whether the file can be saved, without changing it. If it can't, the text, plist, hex and SQLite viewers open read-only, so an edit no longer fails only when you tap Save. The text and hex viewers say \"read only\" at the top.\n• Apps during a scan (#109): tapping an app while a scan runs opens its sheet with Open Data Folder and Copy Bundle ID, instead of doing nothing. Back up, restore and clear become available when the scan is done. During a backup, restore or clear, taps still wait.\n• hotd0g setup comes to you (#107): when hotd0g is the only route, other apps' folders fail and there is no carrier, the startup check opens Set Up hotd0g Without iCloud by itself, once per launch. Before, you had to find hotd0g Local Setup in Troubleshooting.\n• System Data and System Groups (#103) are hidden when the signature has no App Group. Without one only hotd0g runs, and it can't reach those areas, so on iOS 27 they were offered but failed to open. A note about hotd0g is shown instead.\n\nFixed\n\n• Apps, Cache Cleaner: while a scan runs, the \"Last scanned\" line no longer shows the previous scan's date, which read like the running one's. It comes back with the old results if you pause.\n• Cache Cleaner: with folders or files you added yourself in the list, the heading now says how many items there are, instead of counting them as apps and extensions.\n• Flow Home: fixed a memory error in drawing the wave lines on the Flow cards.\n\nTranslations\n\n• The new List, Icons and Thumbnails options and the Apps scan note are translated in every language.\n\nDocs\n\n• README: on iOS 27.2.1, Library opens in part (#101). hotd0g grants Library and Logs/CrashReporter, but Caches and Preferences are refused by both routes.\n\nCredit\n\nSandbox escapes: worse_query by forcequit (@forcequitOS) and hotd0g by lost (@lost_fnm), both GPL-3.0-or-later."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Wi-Fi Sharing lets browsers on your network open the folder you share."
+        }
+      },
+      "version": "0.9.73",
+      "versionDate": "2026-12-16T11:50:24Z",
+      "size": 4009125,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.73.ipa"
+    },
+    {
+      "name": "iRAM+",
+      "bundleIdentifier": "novadev.iram-plus",
+      "developerName": "NexSideloading",
+      "iconURL": "https://starkayc.github.io/iOS/icons/novadev.iram-plus.png",
+      "localizedDescription": "An app that allows you to enable 'Increased Memory Limit' to your sideloaded apps directly on device",
+      "subtitle": "An app that allows you to enable 'Increased Memory Limit'…",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/iRAM-Plus.rel-1.3.2.ipa",
+          "size": 4678509,
+          "version": "1.3.2",
+          "buildVersion": "8",
+          "date": "2026-12-16T03:06:50Z",
+          "minOSVersion": "16.0",
+          "localizedDescription": "• Bug fixes & improvements"
+        }
+      ],
+      "appPermissions": {},
+      "version": "1.3.2",
+      "versionDate": "2026-12-16T03:06:50Z",
+      "size": 4678509,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/iRAM-Plus.rel-1.3.2.ipa"
+    },
+    {
       "name": "RyukSign",
       "bundleIdentifier": "ryuk2.anoxclan.com",
       "developerName": "faroukbmiled",
@@ -38,42 +166,6 @@
       "versionDate": "2026-12-15T21:48:57Z",
       "size": 22798634,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/RyukSign.rel-4.5.0.ipa"
-    },
-    {
-      "name": "BCD",
-      "bundleIdentifier": "com.thebcd69.bcd",
-      "developerName": "thebcd69",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.thebcd69.bcd.png",
-      "localizedDescription": "BCD: Windows games on iPhone and iPad. Steam and GOG built in.",
-      "subtitle": "BCD: Windows games on iPhone and iPad. Steam and GOG built…",
-      "tintColor": "3c94fc",
-      "category": "games",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1012.ipa",
-          "size": 240217760,
-          "version": "0.1.1012",
-          "buildVersion": "1012",
-          "date": "2026-12-14T12:09:20Z",
-          "minOSVersion": "18.0",
-          "localizedDescription": "BCD 0.1.1012 (Beta)\n\n⚠️ IMPORTANT: Read Before Downloading — LocalDevVPN Users Do NOT Need This Update\n\nThis release is ONLY for users who do not have access to LocalDevVPN (following its removal from the App Store) and need the new opt-in WireGuard loopback alternative.\n\n• There are NO game fixes, engine changes, or performance improvements in 0.1.1012 compared to 0.1.1009.\n• If you already have LocalDevVPN installed and working, you do NOT need to download or install this update — stay on 0.1.1009.\n• LocalDevVPN remains the #1 recommended method and continues to work exactly as before.\n\nBCD 0.1.1012 adds an opt-in built-in WireGuard loopback JIT option for both Built-in StikJIT and StikDebug (iOS 26+ and LiveContainer with Helper Process Support) as a free App Store alternative following LocalDevVPN's removal from the App Store, and updates JIT setup and connection diagnostics so existing LocalDevVPN installations continue working unchanged.\n\nWireGuard Loopback for JIT (Experimental, Opt-in)\n\n• Built-in WireGuard loopback responder (env.MADEIRA_WG_LOOPBACK = 1, off by default). Turn on Settings › JIT › Local connection › WireGuard loopback (Experimental) to use the official free App Store WireGuard app instead of LocalDevVPN. Existing LocalDevVPN and StikDebug users are unaffected unless they opt in.\n• One-tap setup & minimal loopback config. Settings › JIT › Local connection includes Get WireGuard (App Store) and Share Loopback config (BCD-Loopback.conf), which routes only 10.7.0.1/32 to 127.0.0.1:51820 without altering internet routing or system DNS.\n• Works with both Built-in StikJIT and StikDebug (iOS 26+).\n• Strictly loopback-only (127.0.0.1:51820, powered by boringtun 0.7.1, BSD-3-Clause) with fast stale-session re-handshake recovery.\n• Automatically hands off 127.0.0.1:51820 to BCD's bundled MadeiraJITHelper extension during Built-in JIT attach and relays the tunnel in the helper process for StikDebug over a loopback-only control socket, keeping the tunnel alive while debugger attachment and JIT pool allocation suspend BCD and reclaiming the port immediately after detach.\n• Because MadeiraJITHelper requires iOS 26+ (or LiveContainer with Helper Process Support ready), iOS 18 StikDebug users continue using an independent local VPN app.\n• First-tap settle polish. Extended the WireGuard loopback probe settle window in Test and Enable JIT (up to 8 s on newly connected tunnels while iOS binds lockdownd, still returning in ~1 ms once ready) and included the tunnel source address in probe diagnostics.\n\nQuick setup (WireGuard loopback)\n\n1. Set up the WireGuard loopback tunnel (once)\n\n1. In BCD, open Settings › JIT › Local connection and turn on WireGuard loopback (Experimental).\n2. Tap Get WireGuard to install the official free WireGuard app from the App Store.\n3. Tap Share Loopback config and import BCD-Loopback.conf into WireGuard.\n4. Connect the BCD-Loopback tunnel in WireGuard, return to BCD, and tap Test to confirm the local connection answers.\n\n2. Enable JIT with Built-in StikJIT (iOS 26+ / LiveContainer with Helper Process Support)\n\n1. In Settings › JIT, select Built-in (or Automatic).\n2. Pair this device on-device (Pair this iPhone/iPad, iOS 27+) or import your remote pairing file (Import a pairing file).\n3. Tap Check setup to verify the device and prepare the Developer Disk Image.\n4. Tap Enable JIT (or press Play on any game). BCD's bundled helper attaches automatically—no other app opens.\n\n3. Enable JIT with StikDebug (iOS 26+ / LiveContainer with Helper Process Support)\n\n1. Install StikDebug and import your device's pairing file into StikDebug.\n2. On devices where StikDebug does not automatically run custom scripts (such as older iOS 26 non-TXM devices), open StikDebug Settings and enable Always Run Scripts.\n3. In BCD Settings › JIT, select StikDebug, make sure WireGuard loopback (Experimental) is on and the BCD-Loopback tunnel is connected in WireGuard.…"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.developer.kernel.extended-virtual-addressing",
-          "com.apple.developer.kernel.increased-memory-limit",
-          "get-task-allow"
-        ],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "BCD uses the local network to pair with this device for JIT, without a computer, and, if you turn it on in Settings, to download Steam games from a PC on this network or to send the live log to your own devices on this Wi-Fi.",
-          "NSPhotoLibraryAddUsageDescription": "BCD saves the screenshots you take in a game to your photo library. It never reads your photos."
-        }
-      },
-      "version": "0.1.1012",
-      "versionDate": "2026-12-14T12:09:20Z",
-      "size": 240217760,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1012.ipa"
     },
     {
       "name": "Andarium",
@@ -113,39 +205,6 @@
       "versionDate": "2026-12-15T00:13:32Z",
       "size": 1274099672,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Kernarium.rel-andarium-1.3.ipa"
-    },
-    {
-      "name": "WQ Files",
-      "bundleIdentifier": "cz.kolbi.wqfiles",
-      "developerName": "kolbicz",
-      "iconURL": "https://starkayc.github.io/iOS/icons/cz.kolbi.wqfiles.png",
-      "localizedDescription": "File browser, app data manager and cache cleaner for iOS 26 and 27 (worse_query, no jailbreak)",
-      "subtitle": "File browser, app data manager and cache cleaner for iOS 26…",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.72.ipa",
-          "size": 3983302,
-          "version": "0.9.72",
-          "buildVersion": "138",
-          "date": "2026-12-14T12:59:46Z",
-          "minOSVersion": "15.0",
-          "localizedDescription": "Requires: iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\nhotd0g needs: no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install WQFiles-trollstore.tipa, not WQFiles.ipa. On iOS 18 and iOS 27 it needs a FileProvider carrier. See Signing: hotd0g.\n\nThe Cache Cleaner works on iOS 15 again, a Home button on every folder screen, Go to Path remembers your paths, Exclude takes effect on the first tap, and many dialogs that stayed in English are now translated. New installations start with Flow.\n\nNew\n\n• Home on every folder: the house button is on every folder screen and goes to the Home start screen in one tap, also from the Apps, Clean and Backups tabs. On iPhone the tab bar is hidden while browsing, so this is the quick way out. On the Home tab's first folder, where Back led to the start screen too, Home replaces Back; swiping back still works.\n• Go to Path history: Go to Path is now a sheet. Under the path field it lists the last 20 paths you opened there, newest first: tap one to open it again; remove one with its ×, a swipe or a long press.\n• Go to Path locations: the same sheet lists the roots the sandbox escapes reach, to jump straight there: /private/var/mobile/Containers, Media and Library (Library on iOS 26 and later).\n\nChanged\n\n• New installations start with Flow: the Flow Home layout, Favorites at the top and Reopen Last Folder off. Updates keep the settings you have.\n• Favorites in Flow: they are cards that match Flow's Tools buttons, with a star and the folder name. VoiceOver reads their names.\n\nFixed\n\n• iOS 15: Cache Cleaner and other changes failed (#102). iOS 15 refuses the step-by-step folder walk WQ Files uses to rule out symbolic links, so cleaning, deleting and saving ended in \"Operation not permitted\". WQ Files now opens the folder in one call and checks that its real path is exactly the one requested. Tested on iPadOS 15.8.8: the Cache Cleaner freed 3.98 GB. iPadOS 27.0.1 is unchanged.\n• Exclude: excluding an app sometimes seemed to do nothing until you tapped it a second time; Apps and the Cache Cleaner redrew with the old list. Now it takes effect at once.\n• Cache Cleaner:\n• Including an excluded app again no longer re-selects caches you had unchecked by hand, so the next Clean can't delete what you kept.\n• Long-pressing a row restored from a damaged or older scan could crash the app; that row's menu is now refused, as cleaning already was.\n• A folder or file you added no longer shows as \"(null)\" when its app can't be identified.\n• Apps: a pending Restore Now could be skipped when a backup refresh finished after a new scan had started.\n• Favorites: a damaged saved favorite could crash the start screen; it's now skipped.\n• Themes: exporting a theme with a long name containing emoji could produce a name that can't be saved.\n• Crash reports: recording a crash could itself hang the app. The report now takes the registers straight from the crash instead of building a backtrace.\n\nTranslations\n\n• Now translated in every language:\n• the hotd0g Access Route and Local Setup dialogs\n• the Troubleshooting footer in Settings\n• restore failures\n• the playback failure reasons under \"Cannot play\"\n• the \"iOS not supported\" screen\n• the Home layout names Flow and Minimal\n• the new Go to Path Locations section\n• File names and paths in dialogs are no longer translated by mistake. For example, a file called \"Data\" showed as \"Dati\" in Italian.\n\nDocs\n\n• How to sideload WQ Files properly.\n\nCredit\n\nSandbox escapes: worse_query by forcequit (@forcequitOS) and hotd0g by lost (@lost_fnm), both GPL-3.0-or-later."
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.security.application-groups"
-        ],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "Wi-Fi Sharing lets browsers on your network open the folder you share."
-        }
-      },
-      "version": "0.9.72",
-      "versionDate": "2026-12-14T12:59:46Z",
-      "size": 3983302,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.72.ipa"
     },
     {
       "name": "Apollo",
@@ -405,39 +464,6 @@
       "versionDate": "2026-12-10T00:24:34Z",
       "size": 77587720,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/LSX4.rel-ios-jit-128.9955.ipa"
-    },
-    {
-      "name": "StikDebug",
-      "bundleIdentifier": "com.stik.stikdebug",
-      "developerName": "StikDebug",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.stik.stikdebug.png",
-      "localizedDescription": "An on-device debugger/JIT enabler for iOS versions 17.4+, powered by idevice.",
-      "subtitle": "An on-device debugger/JIT enabler for iOS versions 17.4+…",
-      "tintColor": "3c94fc",
-      "category": "developer",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/StikDebug.rel-3.3.0.ipa",
-          "size": 17353262,
-          "version": "3.3.0",
-          "buildVersion": "1",
-          "date": "2026-12-10T01:26:49Z",
-          "minOSVersion": "17.4",
-          "localizedDescription": "• Migrate off LocalDevVPN\n• Location simulation and route screen overhaul.\n• LiVe AcTiViTiEs! Try a new route simulation then leave the app! (Doesn't work in LC) This was really fun to make lol.\n\nFull Changelog: https://github.com/StikDebug/StikDebug/compare/3.2.2...3.3.0"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "StikDebug needs access to devices on your local network so it can connect to the targets you add to the Device Library.",
-          "NSLocationAlwaysAndWhenInUseUsageDescription": "StikDebug uses location to stay running in the background and maintain your JIT connection.",
-          "NSLocationWhenInUseUsageDescription": "StikDebug uses location to stay running in the background and maintain your JIT connection."
-        }
-      },
-      "version": "3.3.0",
-      "versionDate": "2026-12-10T01:26:49Z",
-      "size": 17353262,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/StikDebug.rel-3.3.0.ipa"
     },
     {
       "name": "Feather",
@@ -910,32 +936,6 @@
       "versionDate": "2026-11-22T14:38:06Z",
       "size": 15884030,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Vesper.rel-0.5.4.ipa"
-    },
-    {
-      "name": "iRAM+",
-      "bundleIdentifier": "novadev.iram-plus",
-      "developerName": "NexSideloading",
-      "iconURL": "https://starkayc.github.io/iOS/icons/novadev.iram-plus.png",
-      "localizedDescription": "An app that allows you to enable 'Increased Memory Limit' to your sideloaded apps directly on device",
-      "subtitle": "An app that allows you to enable 'Increased Memory Limit'…",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/iRAM-Plus.rel-1.3.1.ipa",
-          "size": 4562979,
-          "version": "1.3.1",
-          "buildVersion": "7",
-          "date": "2026-09-18T23:43:28Z",
-          "minOSVersion": "16.0",
-          "localizedDescription": "Hey everyone,\nSorry for not working on or updating this app in a while, but this release fixes the -80045 sign in issue and other bugs!"
-        }
-      ],
-      "appPermissions": {},
-      "version": "1.3.1",
-      "versionDate": "2026-09-18T23:43:28Z",
-      "size": 4562979,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/iRAM-Plus.rel-1.3.1.ipa"
     },
     {
       "name": "Nuvio",
