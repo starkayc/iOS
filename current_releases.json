@@ -22,7 +22,7 @@
   },
   "BCD": {
     "release_type": "any",
-    "version": "0.1.1012"
+    "version": "0.1.1014"
   },
   "Debrify": {
     "release_type": "prerelease",
@@ -62,7 +62,7 @@
   },
   "iRAM Plus": {
     "release_type": "stable",
-    "version": "1.3.1"
+    "version": "1.3.2"
   },
   "iTorrent": {
     "release_type": "stable",
@@ -152,7 +152,7 @@
   },
   "StikDebug": {
     "release_type": "stable",
-    "version": "3.3.0"
+    "version": "3.4.0"
   },
   "Stremio": {
     "release_type": "stable",
@@ -177,7 +177,7 @@
   },
   "WQFiles": {
     "release_type": "stable",
-    "version": "0.9.72"
+    "version": "0.9.73"
   },
   "Wrath": {
     "release_type": "stable",
