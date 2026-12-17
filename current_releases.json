@@ -112,7 +112,7 @@
   },
   "Opaline": {
     "release_type": "stable",
-    "version": "1.12.0"
+    "version": "1.13.0"
   },
   "OpenParsec": {
     "release_type": "stable",
@@ -177,7 +177,7 @@
   },
   "WQFiles": {
     "release_type": "stable",
-    "version": "0.9.73"
+    "version": "0.9.74"
   },
   "Wrath": {
     "release_type": "stable",
