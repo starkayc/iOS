@@ -8,6 +8,69 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "Twitter",
+      "bundleIdentifier": "com.atebits.Tweetie2",
+      "developerName": "NeoFreeBird",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.atebits.Tweetie2.png",
+      "localizedDescription": "A modified Twitter app, with branding reverts, BHTwitter and other QoL modifications.",
+      "subtitle": "A modified Twitter app, with branding reverts, BHTwitter…",
+      "tintColor": "3c94fc",
+      "category": "social",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/NeoFreeBird.rel-7.5.0.ipa",
+          "size": 307207635,
+          "version": "12.53",
+          "buildVersion": "29",
+          "date": "2026-12-17T18:53:24Z",
+          "minOSVersion": "15.4",
+          "localizedDescription": "Version 7.5.0\n\nNew Features\n• Updated X to 12.53\n• Updated the “Copy Profile Details” menu to use the newer menu design\n• Added an option to download only audio from a video\n• Added an option to change the format of the date and time a user joined by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/409\n• Added an option to open the app to the “Following” tab by default\n\nFixes\n• Fixed basically all the login and tweeting issues. Do a fresh install if you have been experiencing issues (fixed by #383 and #387)\n• Fixed an Apple Account sign-in prompt showing up during some launches by @imkrin in https://github.com/NeoFreeBird/app/pull/384\n• Fixed share sheets showing up in the wrong places on iPads\n• Fixed the Tenor module not replacing GIPHY results\n• Fixed tracking params not being stripped from share sheet shares to other apps\n• Fixed the Twitter logo changing size when the startup zoom animation plays\n• Fixed Liquid Glass tab labels not hiding when the bar minimizes by @ph1leas-f0gg in https://github.com/NeoFreeBird/app/pull/403\n• docs: add BeamIPA (macOS & Windows) to sideloaded table by @nonenoobgamer-lab in https://github.com/NeoFreeBird/app/pull/386\n\nLocalizations\n• Update French translations [2026-12-12] by @jleroy in https://github.com/NeoFreeBird/app/pull/381\n• i18n(ar): translate custom refresh sound strings by @ipapplus in https://github.com/NeoFreeBird/app/pull/382\n• Update login title and add retry message in Japanese by @so-5699 in https://github.com/NeoFreeBird/app/pull/391\n• l10n(de): add missing German translations by @ph1leas-f0gg in https://github.com/NeoFreeBird/app/pull/407\n• Update Brazilian and European Portuguese localizations by @Lucas25Pedrosa in https://github.com/NeoFreeBird/app/pull/410\n• L10n/ja cda435b v2 by @so-5699 in https://github.com/NeoFreeBird/app/pull/413\n• zh-Hant by @mumuisdog in https://github.com/NeoFreeBird/app/pull/415\n\nNew Contributors\n• @imkrin made their first contribution in https://github.com/NeoFreeBird/app/pull/384\n• @nonenoobgamer-lab made their first contribution in https://github.com/NeoFreeBird/app/pull/386\n• @ph1leas-f0gg made their first contribution in https://github.com/NeoFreeBird/app/pull/387\n\nFull Changelog: https://github.com/NeoFreeBird/app/compare/v7.4.2...v7.5.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "aps-environment",
+          "com.apple.developer.applesignin",
+          "com.apple.developer.associated-appclip-app-identifiers",
+          "com.apple.developer.associated-domains",
+          "com.apple.developer.devicecheck.appattest-environment",
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "com.apple.developer.networking.carrier-constrained.app-optimized",
+          "com.apple.developer.networking.carrier-constrained.appcategory",
+          "com.apple.developer.pass-type-identifiers",
+          "com.apple.developer.payment-pass-provisioning",
+          "com.apple.developer.siri",
+          "com.apple.developer.usernotifications.communication",
+          "com.apple.developer.usernotifications.filtering",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.security.application-groups",
+          "get-task-allow",
+          "keychain-access-groups"
+        ],
+        "privacy": {
+          "NSAlarmKitUsageDescription": "Grok Bot can set alarms and timers when you ask it to.",
+          "NSCalendarsFullAccessUsageDescription": "Grok Bot can read your calendar when you ask about your schedule, and add, change, or delete events when you ask it to.",
+          "NSCalendarsUsageDescription": "Add events to your calendar from X.",
+          "NSCameraUsageDescription": "Capture and post photos and videos from X.",
+          "NSContactsUsageDescription": "We will securely upload your contacts to our servers to help you connect with friends and suggest users to follow on X.",
+          "NSFaceIDUsageDescription": "Use FaceID to authenticate on X.",
+          "NSLocationUsageDescription": "Enjoy the X experience tailored to your location.",
+          "NSLocationWhenInUseUsageDescription": "Enables X to customize your experience based on your current location.",
+          "NSMicrophoneUsageDescription": "Capture and post videos with sound from X.",
+          "NSPhotoLibraryAddUsageDescription": "This lets you download photos and videos to your Photos.",
+          "NSPhotoLibraryUsageDescription": "Allow access to share photos from your camera roll.",
+          "NSRemindersFullAccessUsageDescription": "Grok Bot can read your reminders when you ask about them, and add, change, or delete reminders when you ask it to.",
+          "NSSpeechRecognitionUsageDescription": "Going forward, whenever you choose to share captions on this device, Apple will provide the service. Doing so helps make sure people of all hearing abilities can access your content.",
+          "NSUserTrackingUsageDescription": "This helps X show you more relevant ads."
+        }
+      },
+      "version": "12.53",
+      "versionDate": "2026-12-17T18:53:24Z",
+      "size": 307207635,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/NeoFreeBird.rel-7.5.0.ipa"
+    },
+    {
       "name": "Opaline",
       "bundleIdentifier": "com.verback.YTLite",
       "developerName": "verback2308",
@@ -432,69 +495,6 @@
       "versionDate": "2026-12-01T13:25:01Z",
       "size": 25073464,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/iTorrent.rel-2.3.0-1.ipa"
-    },
-    {
-      "name": "Twitter",
-      "bundleIdentifier": "com.atebits.Tweetie2",
-      "developerName": "NeoFreeBird",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.atebits.Tweetie2.png",
-      "localizedDescription": "A modified Twitter app, with branding reverts, BHTwitter and other QoL modifications.",
-      "subtitle": "A modified Twitter app, with branding reverts, BHTwitter…",
-      "tintColor": "3c94fc",
-      "category": "social",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/NeoFreeBird.rel-7.4.2.ipa",
-          "size": 295337284,
-          "version": "12.51",
-          "buildVersion": "29",
-          "date": "2026-12-10T22:04:15Z",
-          "minOSVersion": "15.4",
-          "localizedDescription": "Version 7.4.2\n\nFixes\n• Fixed tweets and replies being unable to be sent\n• Fixed extremely slow loading times by @tristanpinto in https://github.com/NeoFreeBird/app/pull/369\n\nNew Contributors\n• @tristanpinto made their first contribution in https://github.com/NeoFreeBird/app/pull/369\n\nFull Changelog: https://github.com/NeoFreeBird/app/compare/v7.4.1...v7.4.2"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "aps-environment",
-          "com.apple.developer.applesignin",
-          "com.apple.developer.associated-appclip-app-identifiers",
-          "com.apple.developer.associated-domains",
-          "com.apple.developer.devicecheck.appattest-environment",
-          "com.apple.developer.kernel.extended-virtual-addressing",
-          "com.apple.developer.kernel.increased-memory-limit",
-          "com.apple.developer.networking.carrier-constrained.app-optimized",
-          "com.apple.developer.networking.carrier-constrained.appcategory",
-          "com.apple.developer.pass-type-identifiers",
-          "com.apple.developer.payment-pass-provisioning",
-          "com.apple.developer.siri",
-          "com.apple.developer.usernotifications.communication",
-          "com.apple.developer.usernotifications.filtering",
-          "com.apple.developer.usernotifications.time-sensitive",
-          "com.apple.security.application-groups",
-          "get-task-allow",
-          "keychain-access-groups"
-        ],
-        "privacy": {
-          "NSAlarmKitUsageDescription": "Grok Bot can set alarms and timers when you ask it to.",
-          "NSCalendarsFullAccessUsageDescription": "Grok Bot can read your calendar when you ask about your schedule, and add, change, or delete events when you ask it to.",
-          "NSCalendarsUsageDescription": "Add events to your calendar from X.",
-          "NSCameraUsageDescription": "Capture and post photos and videos from X.",
-          "NSContactsUsageDescription": "We will securely upload your contacts to our servers to help you connect with friends and suggest users to follow on X.",
-          "NSFaceIDUsageDescription": "Use FaceID to authenticate on X.",
-          "NSLocationUsageDescription": "Enjoy the X experience tailored to your location.",
-          "NSLocationWhenInUseUsageDescription": "Enables X to customize your experience based on your current location.",
-          "NSMicrophoneUsageDescription": "Capture and post videos with sound from X.",
-          "NSPhotoLibraryAddUsageDescription": "This lets you download photos and videos to your Photos.",
-          "NSPhotoLibraryUsageDescription": "Allow access to share photos from your camera roll.",
-          "NSRemindersFullAccessUsageDescription": "Grok Bot can read your reminders when you ask about them, and add, change, or delete reminders when you ask it to.",
-          "NSSpeechRecognitionUsageDescription": "Going forward, whenever you choose to share captions on this device, Apple will provide the service. Doing so helps make sure people of all hearing abilities can access your content.",
-          "NSUserTrackingUsageDescription": "This helps X show you more relevant ads."
-        }
-      },
-      "version": "12.51",
-      "versionDate": "2026-12-10T22:04:15Z",
-      "size": 295337284,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/NeoFreeBird.rel-7.4.2.ipa"
     },
     {
       "name": "LSX4",
