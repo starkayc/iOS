@@ -8,6 +8,39 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "Wrath",
+      "bundleIdentifier": "app.wrath.downloader",
+      "developerName": "DjangoCustard225",
+      "iconURL": "https://starkayc.github.io/iOS/icons/app.wrath.downloader.png",
+      "localizedDescription": "Native iOS media downloader",
+      "subtitle": "",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Wrath.rel-0.1.5.ipa",
+          "size": 25296276,
+          "version": "0.1.5",
+          "buildVersion": "87",
+          "date": "2026-12-17T07:53:55Z",
+          "minOSVersion": "17.0",
+          "localizedDescription": "Updated components\n• yt-dlp 2026.10.26 → 2026.12.12\n• yt-dlp-ejs 0.8.0 → 0.9.0\n• gallery-dl 1.32.21 → 1.32.22\n• FFmpeg 8.1 → 9.1\n• Python 3.13 runtime b18 → b19\n• urllib3 2.8.0 → 2.8.1\n• idna 3.20 → 3.22\n• charset-normalizer 3.5.2 → 3.5.3\n\nChoose ios17+ for compatibility or ios26+ for Liquid Glass. Both IPAs are unsigned and require sideloading."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSFaceIDUsageDescription": "Use Face ID to unlock Wrath and verify your identity when resetting your app PIN.",
+          "NSLocalNetworkUsageDescription": "Download media from links on your local network.",
+          "NSPhotoLibraryAddUsageDescription": "Save photos or videos to your photo library when you choose Save from the share sheet."
+        }
+      },
+      "version": "0.1.5",
+      "versionDate": "2026-12-17T07:53:55Z",
+      "size": 25296276,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Wrath.rel-0.1.5.ipa"
+    },
+    {
       "name": "BCD",
       "bundleIdentifier": "com.thebcd69.bcd",
       "developerName": "thebcd69",
@@ -676,39 +709,6 @@
       "versionDate": "2026-12-02T00:39:48Z",
       "size": 32596138,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Stremio-Origin.rel-1.2.2.ipa"
-    },
-    {
-      "name": "Wrath",
-      "bundleIdentifier": "app.wrath.downloader",
-      "developerName": "DjangoCustard225",
-      "iconURL": "https://starkayc.github.io/iOS/icons/app.wrath.downloader.png",
-      "localizedDescription": "Native iOS media downloader",
-      "subtitle": "",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Wrath.rel-0.1.4.ipa",
-          "size": 25099716,
-          "version": "0.1.4",
-          "buildVersion": "85",
-          "date": "2026-12-03T15:36:59Z",
-          "minOSVersion": "17.0",
-          "localizedDescription": "What's new\n\n• Share sheet: send links to Wrath from any app; download now or open with more options\n• \"Download with Wrath\" shortcut\n• Up Next: links added during a download wait their turn\n• Audio track picker showing each track's codec and bitrate\n• Notifications and a Live Activity for download progress\n• Save to Photos from the Library\n• Long-press the Library to select or delete several items\n• Faster launch and faster first link check\n• Fixed a crash shortly after launch\n\nChoose ios17+ for compatibility or ios26+ for Liquid Glass. Both IPAs are unsigned and require sideloading."
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {
-          "NSFaceIDUsageDescription": "Use Face ID to unlock Wrath and verify your identity when resetting your app PIN.",
-          "NSLocalNetworkUsageDescription": "Download media from links on your local network.",
-          "NSPhotoLibraryAddUsageDescription": "Save photos or videos to your photo library when you choose Save from the share sheet."
-        }
-      },
-      "version": "0.1.4",
-      "versionDate": "2026-12-03T15:36:59Z",
-      "size": 25099716,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Wrath.rel-0.1.4.ipa"
     },
     {
       "name": "EeveeSpotifyReincarnated",
