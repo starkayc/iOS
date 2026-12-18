@@ -8,6 +8,75 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "osu!",
+      "bundleIdentifier": "sh.ppy.osulazer",
+      "developerName": "ppy",
+      "iconURL": "https://starkayc.github.io/iOS/icons/sh.ppy.osulazer.png",
+      "localizedDescription": "rhythm is just a *click* away!",
+      "subtitle": "",
+      "tintColor": "3c94fc",
+      "category": "games",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1215.1-tachyon.ipa",
+          "size": 269425498,
+          "version": "2026.1215.1-tachyon",
+          "buildVersion": "2026.1215.1",
+          "date": "2026-12-15T16:31:23Z",
+          "minOSVersion": "15.0",
+          "localizedDescription": "What's Changed\n• Hide toolbar when entering new results screen by @peppy in https://github.com/ppy/osu/pull/39344\n• Disallow placing gameplay-related skin components on new results screen by @bdach in https://github.com/ppy/osu/pull/39345\n• Enable christmas mode automatically during festive period by @peppy in https://github.com/ppy/osu/pull/39348\n• Fix song select footer mods button updating mods when viewing a score by @peppy in https://github.com/ppy/osu/pull/39325\n• Integration of new results screen into solo play flows, third pass by @bdach in https://github.com/ppy/osu/pull/39349\n\nFull Changelog: https://github.com/ppy/osu/compare/2026.1211.1-tachyon...2026.1215.1-tachyon"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "beta-reports-active",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "We don't use Bluetooth.",
+          "NSCameraUsageDescription": "We don't use the camera.",
+          "NSMicrophoneUsageDescription": "We don't use the microphone."
+        }
+      },
+      "version": "2026.1215.1-tachyon",
+      "versionDate": "2026-12-15T16:31:23Z",
+      "size": 269425498,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1215.1-tachyon.ipa"
+    },
+    {
+      "name": "Vesper",
+      "bundleIdentifier": "app.vesper",
+      "developerName": "DjangoCustard225",
+      "iconURL": "https://starkayc.github.io/iOS/icons/app.vesper.png",
+      "localizedDescription": "Native iOS content hub.",
+      "subtitle": "Native iOS content hub",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Vesper.rel-0.6.ipa",
+          "size": 17891615,
+          "version": "0.6",
+          "buildVersion": "60",
+          "date": "2026-12-18T10:36:14Z",
+          "minOSVersion": "27.0",
+          "localizedDescription": "• iPad support, including landscape.\n• AirPlay and external display support.\n• fanart.tv is now the primary source for posters.\n• New setup flow.\n• Export and import your library, add-ons and API keys from Settings → Data.\n• Trakt and Simkl now show \"Sign in again\" when your login is no longer valid, and sign-in is more reliable.\n• Try again in the player now resumes where playback stopped.\n• Folder sync has been removed. Use Export Backup and Import Backup instead.\n• Updated playback engine and decoders.\n• Various UI refinements and reliability improvements."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Vesper connects to add-ons and video sources on your local network."
+        }
+      },
+      "version": "0.6",
+      "versionDate": "2026-12-18T10:36:14Z",
+      "size": 17891615,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Vesper.rel-0.6.ipa"
+    },
+    {
       "name": "Twitter",
       "bundleIdentifier": "com.atebits.Tweetie2",
       "developerName": "NeoFreeBird",
@@ -379,42 +448,6 @@
       "versionDate": "2026-12-14T01:12:11Z",
       "size": 136008597,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Apollo-Reborn.rel-1.15.11_4.2.1.ipa"
-    },
-    {
-      "name": "osu!",
-      "bundleIdentifier": "sh.ppy.osulazer",
-      "developerName": "ppy",
-      "iconURL": "https://starkayc.github.io/iOS/icons/sh.ppy.osulazer.png",
-      "localizedDescription": "rhythm is just a *click* away!",
-      "subtitle": "",
-      "tintColor": "3c94fc",
-      "category": "games",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1211.1-tachyon.ipa",
-          "size": 269430038,
-          "version": "2026.1211.1-tachyon",
-          "buildVersion": "2026.1211.1",
-          "date": "2026-12-12T13:04:18Z",
-          "minOSVersion": "15.0",
-          "localizedDescription": "What's Changed\n• Fix previous/next bindings not working on playlist screen to change current selection by @peppy in https://github.com/ppy/osu/pull/39284\n• Replace \"View beatmap\" with \"Details...\" by @diquoks in https://github.com/ppy/osu/pull/39293\n• Add API model for matchmaking rating history by @LiquidPL in https://github.com/ppy/osu/pull/39235\n• fix results screen not showing if user state changes to Pass before all replay frames are consumed by @ILW8 in https://github.com/ppy/osu/pull/38715\n• Add transitions from/to extended screens on new results by @bdach in https://github.com/ppy/osu/pull/39273\n• Add beatmap rate & favourite controls for results catalogue view by @bdach in https://github.com/ppy/osu/pull/39286\n• Update playlist leaderboard design to match song select by @LiquidPL in https://github.com/ppy/osu/pull/39306\n• Use new footer for all PlayerLoader usages by @peppy in https://github.com/ppy/osu/pull/39309\n• Allow activating rightmost screen footer button using the select binding by @peppy in https://github.com/ppy/osu/pull/39310\n• Autosize the playlists close button to fit translations by @LiquidPL in https://github.com/ppy/osu/pull/39307\n• Clean up initialization of TierProgressBar by @LiquidPL in https://github.com/ppy/osu/pull/39316\n• Initial pass for integration of new results screen into solo play flows by @bdach in https://github.com/ppy/osu/pull/39311\n• Improve safety and efficiency of fetching local metadata cache by @bdach in https://github.com/ppy/osu/pull/39319\n• Migrate daily challenge screen to use the new footer by @LiquidPL in https://github.com/ppy/osu/pull/39288\n• Add ability to interact with legacy song progress to scrub replay by @Joehuu in https://github.com/ppy/osu/pull/39272\n• Add daily challenge profile card by @LiquidPL in https://github.com/ppy/osu/pull/39281\n• Fix song progress tooltip not updating while dragging outside by @Joehuu in https://github.com/ppy/osu/pull/39321\n• Integration of new results screen into solo play flows, second pass by @bdach in https://github.com/ppy/osu/pull/39326\n• Grab bag visual improvements for new results screen by @peppy in https://github.com/ppy/osu/pull/39328\n\nFull Changelog: https://github.com/ppy/osu/compare/2026.1204.0-tachyon...2026.1211.1-tachyon"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "beta-reports-active",
-          "get-task-allow"
-        ],
-        "privacy": {
-          "NSBluetoothAlwaysUsageDescription": "We don't use Bluetooth.",
-          "NSCameraUsageDescription": "We don't use the camera.",
-          "NSMicrophoneUsageDescription": "We don't use the microphone."
-        }
-      },
-      "version": "2026.1211.1-tachyon",
-      "versionDate": "2026-12-12T13:04:18Z",
-      "size": 269430038,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1211.1-tachyon.ipa"
     },
     {
       "name": "UTM",
@@ -936,39 +969,6 @@
       "versionDate": "2026-11-24T14:07:46Z",
       "size": 39981676,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Debrify.pre-a8dfae2.ipa"
-    },
-    {
-      "name": "Vesper",
-      "bundleIdentifier": "app.vesper",
-      "developerName": "DjangoCustard225",
-      "iconURL": "https://starkayc.github.io/iOS/icons/app.vesper.png",
-      "localizedDescription": "Native iOS content hub.",
-      "subtitle": "Native iOS content hub",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Vesper.rel-0.5.4.ipa",
-          "size": 15884030,
-          "version": "0.5.4",
-          "buildVersion": "54",
-          "date": "2026-11-22T14:38:06Z",
-          "minOSVersion": "27.0",
-          "localizedDescription": "• Introduced widgets for Continue Watching, Up Next and your Library. Tapping a poster or title opens the stream, and posters keep their colours in Clear mode.\n• New app icon.\n• Cleaned up the API entry pages. Each sheet has a checkmark that saves and verifies your key.\n• iCloud sync for your library and add-ons. Add-ons that arrive through sync ask for your approval first.\n• Plain HTTP add-ons show a warning before install.\n• Faster launch, with your library and watch progress loading in the background.\n• Sheets close with the native Liquid Glass cross, and scroll bars are hidden throughout the app.\n• Various UI refinements, plus security and reliability improvements."
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.security.application-groups"
-        ],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "Vesper connects to add-ons and video sources on your local network."
-        }
-      },
-      "version": "0.5.4",
-      "versionDate": "2026-11-22T14:38:06Z",
-      "size": 15884030,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Vesper.rel-0.5.4.ipa"
     },
     {
       "name": "Nuvio",
