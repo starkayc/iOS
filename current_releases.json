@@ -120,7 +120,7 @@
   },
   "Osu": {
     "release_type": "any",
-    "version": "2026.1211.1-tachyon"
+    "version": "2026.1215.1-tachyon"
   },
   "Palladium": {
     "release_type": "stable",
@@ -173,7 +173,7 @@
   },
   "Vesper": {
     "release_type": "stable",
-    "version": "0.5.4"
+    "version": "0.6"
   },
   "WQFiles": {
     "release_type": "stable",
