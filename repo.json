@@ -8,6 +8,42 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "BCD",
+      "bundleIdentifier": "com.thebcd69.bcd",
+      "developerName": "thebcd69",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.thebcd69.bcd.png",
+      "localizedDescription": "BCD: Windows games on iPhone and iPad. Steam and GOG built in.",
+      "subtitle": "BCD: Windows games on iPhone and iPad. Steam and GOG built…",
+      "tintColor": "3c94fc",
+      "category": "games",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1023.ipa",
+          "size": 266956739,
+          "version": "0.1.1023",
+          "buildVersion": "1023",
+          "date": "2026-12-19T12:40:38Z",
+          "minOSVersion": "18.0",
+          "localizedDescription": "BCD 0.1.1023 (Beta)\n\nUpdating from an earlier build: Your installed games (local, Steam, Epic, GOG, itch.io, EA), Documents, saves, and per-game settings carry over automatically—no reinstall or prefix reset is required. If you previously added manual tweaks for a game that failed on an older build, try Reset to Recommended with Auto-tune enabled. LocalDevVPN remains the primary JIT method; WireGuard stays available if you do not have LocalDevVPN.\n\nThis update covers the changes since 0.1.1014. It upgrades BCD's runtime to Wine 12.0-rc2, FEX 2612.1, and Metal Shader Converter 4.0 beta 4 as a single unified engine, adds Direct3D 12 and ARM64EC stability fixes, and improves Steam local network transfers.\n\nRuntime upgrade (Wine 12.0-rc2, FEX 2612.1, Metal Shader Converter 4.0 beta 4)\n\n• Wine 12.0-rc2 replaces Wine 11.4 as BCD's sole runtime, bringing updated Windows system libraries, networking/TLS (winhttp / schannel / crypt32), and broader API coverage. Online services that previously failed TLS handshakes, such as Fallout 4 Creation Club, can now connect normally.\n• FEX 2612.1 replaces FEX 2607 across ARM64EC and WoW64 (xtajit64 / xtajit), adding JIT generation race guards, accurate iOS host core count reporting, and translation/locking improvements that improve frame rates in CPU-heavy titles.\n• Metal Shader Converter 4.0 beta 4 replaces 4.0 beta 2 for Direct3D 12 shader translation on iOS ARM64.\n• Automatic prefix upgrade. On first launch after updating from Wine 11.4, BCD refreshes the Windows system files and registry automatically while keeping your existing games, saves, Documents, and per-game settings intact.\n\nDirect3D 12, Metal, and graphics\n\n• Cross-queue Direct3D 12 fence ordering. Fixed a race where a queue waiting on another queue and signaling a fence without its own command buffer could advance the fence early. This resolved a Metal argument-validation crash (0x80000101) observed during gameplay in Ghost of Tsushima DIRECTOR'S CUT.\n• Thread-safe Metal residency sets. Serialized concurrent MTLResidencySet updates in winemetal to prevent AGXMetal crashes under multi-threaded resource streaming.\n• Shader and Vulkan updates. Updated Wine 12 Shader Model 1.4 (ps_1_4), Shader Model 3 loop bytecode, and Shader Model 4 translation compatibility. Patched MoltenVK no longer requires a Metal 4 gate in the per-game Vulkan selector; only KosmicKrisp requires Metal 4 (iOS 26 or newer).\n\nARM64EC, Wine 12 core, and compatibility fixes\n\n• ARM64EC exception stack layout. Moved ec_state() past Wine 12's full struct xcontext so C++ / SEH exception unwinding no longer overwrites stack bounds. This resolved a startup crash in Ghost of Tsushima DIRECTOR'S CUT (DStorageCore.dll).\n• RtlPcToFileHeader trampoline protection. Preserved BCD's trampoline on the final 16 KB .text page of Wine 12 ntdll.dll when VirtualProtect is called on nearby functions. This resolved an illegal-instruction startup crash (0xc000001d) seen in Marvel's Spider-Man 2 and other games or modules that hook ntdll.dll.\n• Launch handoff and system fixes. Fixed Wine 12 Dock systemDrive paths so the launch progress screen transitions into the game automatically, shipped the missing 64-bit OLE Automation type library (stdole2.tlb), added a WoW64 NULL-SID guard in security.c, and batched Wine 12 registry writes with write-error checking before replacing saved hives.\n• Optional Wine 12 features. Added an opt-in GameInput v0 bridge backed by XInput (add gameinput to env.MADEIRA_OPTIN_DLLS), improved 32-bit WMV/ASF and WoW64 winedmo media dispatch, and added optional 64-bit embedded HTML (Gecko) setup.\n\nSteam local network transfers, Arcade, and diagnostics\n\n• Steam local network transfers. Deduplicated fixed-IP, Steam-relayed, and client-ID peer probes so the same PC is not queried twice, and clarified session logs when a PC on the network only holds a different-OS or different-branch depot (for example, a native Linux build instead of the Windows depot).…"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "BCD uses the local network to pair with this device for JIT, without a computer, and, if you turn it on in Settings, to download Steam games from a PC on this network or to send the live log to your own devices on this Wi-Fi.",
+          "NSPhotoLibraryAddUsageDescription": "BCD saves the screenshots you take in a game to your photo library. It never reads your photos."
+        }
+      },
+      "version": "0.1.1023",
+      "versionDate": "2026-12-19T12:40:38Z",
+      "size": 266956739,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1023.ipa"
+    },
+    {
       "name": "osu!",
       "bundleIdentifier": "sh.ppy.osulazer",
       "developerName": "ppy",
@@ -301,42 +337,6 @@
       "versionDate": "2026-12-17T07:53:55Z",
       "size": 25296276,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Wrath.rel-0.1.5.ipa"
-    },
-    {
-      "name": "BCD",
-      "bundleIdentifier": "com.thebcd69.bcd",
-      "developerName": "thebcd69",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.thebcd69.bcd.png",
-      "localizedDescription": "BCD: Windows games on iPhone and iPad. Steam and GOG built in.",
-      "subtitle": "BCD: Windows games on iPhone and iPad. Steam and GOG built…",
-      "tintColor": "3c94fc",
-      "category": "games",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1014.ipa",
-          "size": 240701010,
-          "version": "0.1.1014",
-          "buildVersion": "1014",
-          "date": "2026-12-16T07:59:10Z",
-          "minOSVersion": "18.0",
-          "localizedDescription": "BCD 0.1.1014 (Beta)\n\nThis update covers the changes since 0.1.1012. It adds an in-app aspect ratio mod installer, improves Steam Cloud save handling, and updates the game profiles and runtime paths used by Football Manager 27, Hades, NINJA GAIDEN Σ2, WARRIORS OROCHI 3 Ultimate, and other games.\n\nAspect ratio mods\n\n• Open Mods › Aspect Ratio Mod on a supported Steam game installed on the device. For entries that support automatic installation, BCD downloads the selected files on demand and verifies their SHA-256 checksums. The catalog contains 208 hosted entries and one external author download.\n• Use Sync on supported mods to apply changes to the game's configured resolution. Remove restores the files BCD backed up and removes the DLL overrides it added for that mod. Manual entries link to the relevant mod page.\n• BCD checks for conflicting files and DLL settings before applying a mod. Close the game and Steam for Windows and let downloads or file operations finish before installing, syncing, or removing one.\n\nArcade, controllers, and settings\n\n• On the iPhone Duo outer screen in portrait, the Arcade side rail docks in the vertical system strip below the clock and status controls. The rail scrolls when space is tight, and the current page stays in place when the rail moves.\n• Added a per-game SDL2 controller fix (disable raw input) under Controls. This lets affected SDL2 games such as Hades use XInput when their raw-input path ignores the controller.\n• The optional early XInput connection now reserves player 1 even when the touch controller is assigned to another player. Touch input still goes to its selected player.\n• The Smaller JIT pool setting explains that a pool size explicitly set in All Settings takes priority. Fixed-address launch logs now distinguish the image size BCD measured from the address range the launch actually reserved.\n• Clarified the Direct3D capability warning on GPUs that lack Metal Tier 2 argument buffers. The Windows Desktop remains available for compatible 2D programs, launchers, and installers.\n\nSteam Dock and Steam Cloud\n\n• Launching an installed game from Steam settings now applies its saved Dock profile through the same launch path as the Library. This covers settings that could be skipped when starting games such as Grand Theft Auto V and Grand Theft Auto IV from Steam settings.\n• Added an optional clean-exit setting for games such as Wandering Sword and WITCH ON THE HOLY NIGHT. BCD returns to the library after the game rendered, the Dock host confirms a normal exit, and the complete process list shows the game has ended.\n• Steam Cloud now rechecks the active account, game session, save location, and local file before writing a download or uploading a save. A transfer stops if its comparison goes stale. Upload on quit waits for consecutive matching save comparisons.\n• When multiple Windows profiles exist, Balatro follows Wine's verified roaming folder. Sync history and backups are scoped to that folder, so a new profile gets its own comparison. If BCD cannot verify the folder, it leaves the saves in place.\n• Steam library refresh failures now report the request stage, item count, and elapsed time. Steam Cloud reports when a comparison or transfer was interrupted by an account, game, or save change.\n\nGame fixes and recommended settings\n\n| Game | Change |\n| --- | --- |\n| Football Manager 27 | Fixed two ARM64EC startup failure paths. One could deadlock during an instruction-cache flush, and the other could crash while calling a memory-copy routine. |\n| S.T.A.L.K.E.R.: Clear Sky | Retries the affected Shader Model 1.4 texture instruction compile through Shader Model 2.0. |\n| Tom Clancy's Ghost Recon Future Soldier | Corrected HLSL register selection when a shader declares bindings for more than one stage, including the tone-mapping compile failure. |…"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.developer.kernel.extended-virtual-addressing",
-          "com.apple.developer.kernel.increased-memory-limit",
-          "get-task-allow"
-        ],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "BCD uses the local network to pair with this device for JIT, without a computer, and, if you turn it on in Settings, to download Steam games from a PC on this network or to send the live log to your own devices on this Wi-Fi.",
-          "NSPhotoLibraryAddUsageDescription": "BCD saves the screenshots you take in a game to your photo library. It never reads your photos."
-        }
-      },
-      "version": "0.1.1014",
-      "versionDate": "2026-12-16T07:59:10Z",
-      "size": 240701010,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/BCD.rel-0.1.1014.ipa"
     },
     {
       "name": "StikDebug",
