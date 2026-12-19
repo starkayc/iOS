@@ -11,6 +11,7 @@ import re
 import sys
 from pathlib import Path
 from typing import Optional
+from urllib.parse import quote, unquote
 
 import altstore_lib as lib
 import cli_common as cli
@@ -77,6 +78,28 @@ def _changelog(release: dict) -> str:
         return body
     cut = body.rfind("\n", 0, CHANGELOG_LIMIT)
     return body[:cut if cut > 0 else CHANGELOG_LIMIT].rstrip() + "…"
+
+
+_RELEASE_URL = re.compile(
+    r"^https?://github\.com/([^/]+)/([^/]+)/releases/tag/([^/?#]+)/?$",
+    re.IGNORECASE,
+)
+
+
+def release_changelog(url: str, token: Optional[str] = None) -> str:
+    m = _RELEASE_URL.match((url or "").strip())
+    if not m:
+        raise ValueError(
+            "expected a GitHub release link like "
+            "https://github.com/owner/repo/releases/tag/1.0"
+        )
+    owner, repo, tag = m.group(1), m.group(2), unquote(m.group(3))
+    release = lib.github_api(
+        f"{lib.API_BASE}/repos/{owner}/{repo}/releases/tags/"
+        f"{quote(tag, safe='')}",
+        token,
+    ) or {}
+    return _changelog(release)
 
 
 def _repo_facts(repo: str, token: Optional[str]) -> tuple[str, str]:

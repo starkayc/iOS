@@ -503,6 +503,8 @@ def test_add_custom_ipa(fake: FakeGitHub):
           f"developer from the sidecar (got {balatro['developerName']!r})")
     check(balatro and balatro["downloadURL"].endswith("Balatro.rel-1.0.ipa"),
           "custom URL versioned")
+    check(balatro and balatro["versions"][0].get("localizedDescription")
+          == "", "no release link leaves What's New blank")
     check("Balatro.rel-1.0.ipa" in fake.assets,
           "the asset was uploaded to the release")
     check("Nuvio Enhanced.ipa" in fake.assets
@@ -526,6 +528,70 @@ def test_invalid_custom_ipa():
     check("BadApp" not in (lib.REPO_JSON.read_text(encoding="utf-8")
           if lib.REPO_JSON.exists() else ""),
           "repo.json has no BadApp entry")
+
+
+def test_custom_upload_version_and_release_changelog():
+    print("\n── add_custom_ipa: manual version + release changelog ──")
+    tmp = Path(tempfile.mkdtemp())
+    fake = build_fixture(tmp)
+    rel.GitHubRelease = FakeReleaseFactory(fake)
+    fake.add_repo(
+        "SideloadLabs/EeveeSpotifyReincarnated",
+        "Enhancing your Spotify experience on iOS",
+        "SideloadLabs",
+        [release("7.5.1", False,
+                 body="## What's New\n* Fixed playback\n")],
+    )
+    fake.add_download(
+        "https://up/eevee",
+        make_ipa("com.spotify.client", "9.2.4", "Spotify"),
+    )
+    rc = run_custom_upload(
+        "EeveeSpotifyReincarnated",
+        "7.5.1_9.2.4",
+        "https://up/eevee",
+        token="test",
+        release_url=(
+            "https://github.com/SideloadLabs/EeveeSpotifyReincarnated/"
+            "releases/tag/7.5.1"
+        ),
+    )
+    check(rc == 0, "custom upload with a release link exited 0")
+    repo = json.loads(lib.REPO_JSON.read_text(encoding="utf-8"))
+    spotify = next(
+        a for a in repo["apps"]
+        if a["bundleIdentifier"] == "com.spotify.client"
+    )
+    check(spotify["version"] == "7.5.1"
+          and spotify["versions"][0]["version"] == "7.5.1",
+          f"the tweak version overrides the IPA plist "
+          f"(got {spotify['version']!r})")
+    check(spotify["versions"][0].get("localizedDescription")
+          == "What's New\n• Fixed playback",
+          f"the linked release body becomes the changelog "
+          f"(got {spotify['versions'][0].get('localizedDescription')!r})")
+    check(spotify["downloadURL"].endswith(
+        "EeveeSpotifyReincarnated.rel-7.5.1_9.2.4.ipa"),
+        "the asset name keeps the full manual version")
+
+    rc = run_custom_upload(
+        "NoLink", "1.0", "https://up/balatro", token="test"
+    )
+    check(rc == 0, "custom upload without a release link exited 0")
+    repo = json.loads(lib.REPO_JSON.read_text(encoding="utf-8"))
+    nolink = next(
+        a for a in repo["apps"]
+        if a["bundleIdentifier"] == "com.example.balatro"
+    )
+    check(nolink["versions"][0].get("localizedDescription") == "",
+          "an empty release link leaves What's New blank")
+
+    (lib.IPAS_DIR / "NoLink.rel-1.0.ipa").unlink(missing_ok=True)
+    rc = run_custom_upload(
+        "BadLink", "1.0", "https://up/balatro", token="test",
+        release_url="https://github.com/not/a/release",
+    )
+    check(rc == 1, "a malformed release link fails the upload")
 
 
 def test_sync_release(fake: FakeGitHub):
@@ -1625,8 +1691,8 @@ def test_release_notes_become_the_changelog():
     check(notes == "What's new in 2.9.0: faster installs.",
           f"the release body becomes the changelog (got {notes!r})")
 
-    # A build with no notes must not carry the field at all: clients print
-    # the literal word "undefined" for an empty description.
+    # A build with no notes gets an empty string: clients show "undefined"
+    # when the field is missing, and leave the section blank when it is empty.
     fake.repos["claration/Feather"]["releases"][0] = release(
         "v2.10.0", False, ("Feather.ipa", 1000, "https://up/feather2"))
     fake.add_download("https://up/feather2",
@@ -1634,8 +1700,8 @@ def test_release_notes_become_the_changelog():
 
     worked, failures = update_source_report()
     check(failures == [], f"nothing failed ({failures})")
-    check("localizedDescription" not in feather_entry()["versions"][0],
-          "a build without notes has no changelog field")
+    check(feather_entry()["versions"][0].get("localizedDescription") == "",
+          "a build without notes has an empty changelog")
 
 
 def test_changelog_markdown_is_flattened():
@@ -1884,6 +1950,7 @@ def main():
     fake = test_update_source_bump_and_recovery()
     test_add_custom_ipa(fake)
     test_sync_release(fake)
+    test_custom_upload_version_and_release_changelog()
 
     print(f"\n✅ ALL {PASS} CHECKS PASSED")
 

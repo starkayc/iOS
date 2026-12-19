@@ -6,6 +6,7 @@ Usage:
     python scripts/add_custom_ipa.py \
         --name "Balatro" --version "1.0" --url "https://…/Balatro.ipa" \
         [--description "…"] [--subtitle "…"] [--developer "…"] \
+        [--release-url "https://github.com/owner/repo/releases/tag/1.0"] \
         [--token TOKEN] [--debug]
 """
 
@@ -18,6 +19,7 @@ import ipa
 import release as rel
 from generate_repo import generate_repo
 from sync_release import sync_release
+from update_source import release_changelog
 
 
 def run_custom_upload(
@@ -28,7 +30,19 @@ def run_custom_upload(
     subtitle: str = "",
     token: Optional[str] = None,
     developer: str = "",
+    release_url: str = "",
 ) -> int:
+    changelog = ""
+    if release_url.strip():
+        try:
+            changelog = release_changelog(release_url, token)
+        except Exception as ex:
+            cli.error(
+                f"could not read changelog from {release_url}: {ex}.  "
+                f"Nothing was uploaded."
+            )
+            return 1
+
     filename = lib.ipa_filename(name, version=version)
     lib.IPAS_DIR.mkdir(exist_ok=True)
     dest = lib.IPAS_DIR / filename
@@ -64,7 +78,16 @@ def run_custom_upload(
         f"developer={developer!r})"
     )
 
-    generate_repo(cleanup_losers=True)
+    generate_repo(
+        {
+            filename: {
+                "manual": True,
+                "version": version.split("_", 1)[0],
+                "changelog": changelog,
+            }
+        },
+        cleanup_losers=True,
+    )
 
     if not lib.repo_json_references(filename):
         cli.error(
@@ -96,6 +119,7 @@ def main(args) -> int:
         args.subtitle,
         token,
         args.developer,
+        args.release_url,
     )
 
 
@@ -110,5 +134,10 @@ if __name__ == "__main__":
     parser.add_argument("--subtitle", default="", help="AltStore subtitle")
     parser.add_argument(
         "--developer", default="", help="developer name AltStore shows"
+    )
+    parser.add_argument(
+        "--release-url",
+        default="",
+        help="GitHub release link used for the What's New changelog",
     )
     sys.exit(cli.run(parser, main))

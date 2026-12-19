@@ -173,13 +173,25 @@ class FakeGitHub:
 
     def api(self, url, token=None):
         if "/releases/tags/" in url:
-            self.tag_fetches += 1
-            return {
-                "id": 1,
-                "assets": [
-                    dict(a) for a in self.assets.values()
-                ],
-            }
+            repo, tag = url.split("/repos/", 1)[1].split(
+                "/releases/tags/", 1
+            )
+            tag = unquote(tag)
+            if repo == f"{lib.GITHUB_USER}/{lib.GITHUB_REPO}":
+                self.tag_fetches += 1
+                return {
+                    "id": 1,
+                    "assets": [
+                        dict(a) for a in self.assets.values()
+                    ],
+                }
+            if repo in self.repos:
+                for r in self.repos[repo]["releases"]:
+                    if r["tag_name"] == tag:
+                        return r
+            raise lib.GitHubError(
+                f"HTTP 404 Not Found for {url}", status=404
+            )
         if "/releases?per_page=100" in url:
             repo = url.split("/repos/", 1)[1].split("/releases", 1)[0]
             if repo not in self.repos:

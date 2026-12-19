@@ -36,7 +36,10 @@ def short_subtitle(text: str, limit: int = SUBTITLE_LIMIT) -> str:
     return line[:cut if cut > 0 else limit].rstrip(" ,;:-") + "…"
 
 
-COMPARED_VERSION = ("version", "buildVersion", "size", "minOSVersion")
+COMPARED_VERSION = (
+    "version", "buildVersion", "size", "minOSVersion",
+    "localizedDescription",
+)
 
 
 def load_existing_repo() -> Optional[dict]:
@@ -184,9 +187,11 @@ def generate_repo(
         # the published version matches the version in the file name.
         version_str = lib.sanitize_version(meta["version"])
         release_version = lib.sanitize_version(facts.get("version", ""))
-        if release_version and lib.parse_version_tuple(
-            release_version
-        ) > lib.parse_version_tuple(version_str):
+        if release_version and (
+            facts.get("manual")
+            or lib.parse_version_tuple(release_version)
+            > lib.parse_version_tuple(version_str)
+        ):
             version_str = release_version
         version_obj = {
             "downloadURL": download_url,
@@ -196,11 +201,9 @@ def generate_repo(
             "date": ipa_mtime.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "minOSVersion": meta["minOSVersion"],
         }
-        # A client prints "undefined" for an empty version description, so
-        # the field is only written when the release had notes.
-        changelog = facts.get("changelog", "")
-        if changelog:
-            version_obj["localizedDescription"] = changelog
+        # Clients show "undefined" when the field is missing; an empty
+        # string leaves the What's New section blank.
+        version_obj["localizedDescription"] = facts.get("changelog", "")
 
         custom_entry = custom_meta.get(ipa_path.name, {})
         override = facts.get("display_name", "")

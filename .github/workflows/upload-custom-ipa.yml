@@ -7,7 +7,7 @@ on:
         description: "App name (e.g. Balatro)"
         required: true
       version:
-        description: "Version (e.g. 1.0)"
+        description: "Version shown in AltStore; text after _ only names the asset (e.g. 7.5.1_9.2.4 shows 7.5.1)"
         required: true
       download_link:
         description: "Direct download link to the .ipa"
@@ -22,6 +22,10 @@ on:
         default: ""
       developer:
         description: "Developer name AltStore shows (optional)"
+        required: false
+        default: ""
+      release_url:
+        description: "GitHub release link for What's New (optional — blank shows nothing)"
         required: false
         default: ""
 
@@ -56,6 +60,7 @@ jobs:
           APP_DESCRIPTION: ${{ inputs.localized_description }}
           APP_SUBTITLE: ${{ inputs.subtitle }}
           APP_DEVELOPER: ${{ inputs.developer }}
+          APP_RELEASE_URL: ${{ inputs.release_url }}
         run: |
           python scripts/add_custom_ipa.py \
             --name="$APP_NAME" \
@@ -64,6 +69,7 @@ jobs:
             --description="$APP_DESCRIPTION" \
             --subtitle="$APP_SUBTITLE" \
             --developer="$APP_DEVELOPER" \
+            --release-url="$APP_RELEASE_URL" \
             --token="$GH_TOKEN"
 
       - name: Commit and push changes
