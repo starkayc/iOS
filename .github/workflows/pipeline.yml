@@ -37,44 +37,9 @@ jobs:
       - name: Run pipeline selftest
         run: python scripts/selftest.py
 
-  check-releases:
+  update:
     needs: test
     if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.13"
-
-      - name: Check for updates
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/check_releases.py --token="$GH_TOKEN"
-
-      - name: Commit changes
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-          git add current_releases.json
-
-          if git diff --cached --quiet; then
-            echo "No version changes."
-            exit 0
-          fi
-
-          git commit -m "chore: update current releases" -m "Automated update from GitHub Actions."
-          bash scripts/ci_push.sh
-
-  update-source:
-    needs: check-releases
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -82,8 +47,6 @@ jobs:
       pushed: ${{ steps.commit.outputs.pushed }}
 
     steps:
-      # ref: master, not github.sha: the check-releases job committed
-      # current_releases.json a moment ago and this job must see it.
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
@@ -102,7 +65,7 @@ jobs:
 
       - name: Sync IPA Assets release
         id: sync
-        if: always()
+        if: always() && (steps.update.outcome == 'success' || steps.update.outcome == 'failure')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           UPDATE_OUTCOME: ${{ steps.update.outcome }}
@@ -132,10 +95,8 @@ jobs:
           echo "pushed=true" >> "$GITHUB_OUTPUT"
 
   pages:
-    needs: update-source
-    # The push already rebuilds Pages (served from branch master), but the
-    # Pages builder sometimes skips GITHUB_TOKEN pushes, so ask anyway.
-    if: needs.update-source.outputs.pushed == 'true'
+    needs: update
+    if: needs.update.outputs.pushed == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write

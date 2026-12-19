@@ -2,6 +2,9 @@
 """
 Release checker.
 
+Standalone check and dry-run; the pipeline updates current_releases.json
+through update_source.py.
+
 Usage:
     python scripts/check_releases.py [--token TOKEN] [--dry-run]
 """
