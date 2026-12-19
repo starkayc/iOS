@@ -8,6 +8,70 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "EeveeSpotifyReincarnated",
+      "bundleIdentifier": "com.spotify.client",
+      "developerName": "SideloadLabs",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.spotify.client.png",
+      "localizedDescription": "Enhancing your Spotify experience on iOS",
+      "subtitle": "",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/EeveeSpotifyReincarnated.rel-7.5.1_9.2.2.ipa",
+          "size": 135655438,
+          "version": "7.5.1",
+          "buildVersion": "920202587",
+          "date": "2026-12-19T03:42:29Z",
+          "minOSVersion": "15.0",
+          "localizedDescription": "v7.5.1\n\nSupported Spotify: 9.2.0 and 9.2.2 (iOS 16.1+)\n\nSome notable stuff we did\n\n• Spotify 9.2.2 support — main tweak, Pixie (native downloads), custom lyrics button, Liquid Glass action rows, and Automix settings updated for 9.2.2.\n• Pixie Manager 1.4 — native downloads, audio export, and offline-device management for Spotify 9.2.0; offline lyrics are now saved for Pixie-downloaded tracks; Pixie downloads are preserved during cache resets; updates no longer require a clean install. (#239, #269, #288)\n• Speed & pitch controls + 15-band equalizer — ported from Vitrine: manual speed/pitch, auto-EQ headphone corrections, saved presets, draggable curve, smooth curve rendering, and a look-ahead limiter to prevent clipping. (#252)\n• Premium patching — unlocked queue, on-demand playback, and seeking on Spotify 9.2; consolidated premium product state onto the attribute source. (#241, #283)\n• Lyrics — custom lyrics button, romanized Japanese lyrics using Japanese readings, offline lyrics for Pixie downloads. (#275, #269, #277)\n• Home filters (opt-in) — hide podcast/video recommendations or reduce Home to shortcuts. (#249)\n• Liquid Glass / UI — fixed LG tab bar, custom tabs, settings-gear proportions, and miniplayer artwork insets; masked non-square now-playing video artwork; cleaned up Messages share links. (#223, #193, #171)\n• Restored crossfade on Spotify 9.2.2\n• Updated Hysan Easter Egg\n\nNotes\n\n• If downloads stop working after an update, do a clean install. (Downloads do not work when jailbroken and installing the  .deb .)\n• Jailbroken users: install the latest  .deb  plus the latest Spotify from the App Store, then reset data in EeveeSpotify settings to re-patch Premium.\n\nCredits\n\nThanks to contributors and PRs #223, #239, #241, #249, #252, #268, #269, #270, #275, #277, #283, #288, and others.\n\nLook at txt.txt :)"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "aps-environment",
+          "com.apple.developer.applesignin",
+          "com.apple.developer.associated-domains",
+          "com.apple.developer.carplay-audio",
+          "com.apple.developer.declared-age-range",
+          "com.apple.developer.game-center",
+          "com.apple.developer.group-session",
+          "com.apple.developer.healthkit",
+          "com.apple.developer.healthkit.access",
+          "com.apple.developer.networking.multicast",
+          "com.apple.developer.networking.wifi-info",
+          "com.apple.developer.siri",
+          "com.apple.developer.storekit.custom-purchase-link.allowed-regions",
+          "com.apple.developer.ubiquity-kvstore-identifier",
+          "com.apple.developer.usernotifications.communication",
+          "com.apple.security.application-groups",
+          "keychain-access-groups"
+        ],
+        "privacy": {
+          "NSAppleMusicUsageDescription": "This will let you play your imported music on Spotify.",
+          "NSBluetoothAlwaysUsageDescription": "This lets you unlock new ways of interacting with other devices compatible with Spotify via Bluetooth.",
+          "NSCalendarsUsageDescription": "This lets Spotify view and add events to your calendar.",
+          "NSCalendarsWriteOnlyAccessUsageDescription": "This lets Spotify add events to your calendar.",
+          "NSCameraUsageDescription": "This lets you use your camera to scan or upload images.",
+          "NSContactsUsageDescription": "This lets Spotify access calendars you may have shared with your contacts.",
+          "NSFaceIDUsageDescription": "This lets you set access restrictions using Face ID.",
+          "NSHealthShareUsageDescription": "Spotify will use HealthKit data to provide personalised audio recommendations for your workouts.",
+          "NSHealthUpdateUsageDescription": "Spotify will use HealthKit data to provide personalised audio recommendations for your workouts.",
+          "NSLocalNetworkUsageDescription": "This lets you listen on different devices. Spotify will also get access to local audio files.",
+          "NSLocationWhenInUseUsageDescription": "Your location is used to improve your recommendations and experience on Spotify.",
+          "NSMicrophoneUsageDescription": "This lets you control Spotify using your voice.",
+          "NSMotionUsageDescription": "We will use this to understand which audio motivates you most.",
+          "NSPhotoLibraryAddUsageDescription": "This lets you save images to your Photo Library.",
+          "NSPhotoLibraryUsageDescription": "This lets you select images from your Photo Library.",
+          "NSUserTrackingUsageDescription": "Your data will be used to deliver personalized ads or content to you."
+        }
+      },
+      "version": "7.5.1",
+      "versionDate": "2026-12-19T03:42:29Z",
+      "size": 135655438,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/EeveeSpotifyReincarnated.rel-7.5.1_9.2.2.ipa"
+    },
+    {
       "name": "WQ Files",
       "bundleIdentifier": "cz.kolbi.wqfiles",
       "developerName": "kolbicz",
