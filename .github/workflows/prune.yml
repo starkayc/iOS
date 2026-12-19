@@ -1,0 +1,33 @@
+name: Prune workflow runs
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: prune-workflow-runs
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prune workflow runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          IDS="$(gh api --paginate "/repos/${GITHUB_REPOSITORY}/actions/runs?per_page=100" \
+            --jq ".workflow_runs[] | select(.id != ${GITHUB_RUN_ID} and .status == \"completed\") | .id" \
+            | sort -n | sed -n '1,800p')"
+
+          deleted=0
+          for id in $IDS; do
+            gh api -X DELETE "/repos/${GITHUB_REPOSITORY}/actions/runs/${id}" > /dev/null
+            deleted=$((deleted + 1))
+          done
+          echo "Pruned ${deleted} workflow run(s)."
