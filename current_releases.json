@@ -120,7 +120,7 @@
   },
   "Osu": {
     "release_type": "any",
-    "version": "2026.1222.0-tachyon"
+    "version": "2026.1223.0-tachyon"
   },
   "Palladium": {
     "release_type": "stable",
@@ -136,7 +136,7 @@
   },
   "RewindBox": {
     "release_type": "stable",
-    "version": "0.0.11"
+    "version": "0.0.12"
   },
   "Roam Control": {
     "release_type": "stable",

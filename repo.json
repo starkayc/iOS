@@ -8,6 +8,81 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "osu!",
+      "bundleIdentifier": "sh.ppy.osulazer",
+      "developerName": "ppy",
+      "iconURL": "https://starkayc.github.io/iOS/icons/sh.ppy.osulazer.png",
+      "localizedDescription": "rhythm is just a *click* away!",
+      "subtitle": "",
+      "tintColor": "3c94fc",
+      "category": "games",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1223.0-tachyon.ipa",
+          "size": 269848663,
+          "version": "2026.1223.0-tachyon",
+          "buildVersion": "2026.1223.0",
+          "date": "2026-12-23T04:15:17Z",
+          "minOSVersion": "15.0",
+          "localizedDescription": "What's Changed\n• Update framework by @peppy in https://github.com/ppy/osu/pull/39399\n• First pass sound effects for new results screen by @nekodex in https://github.com/ppy/osu/pull/39398\n\nFull Changelog: https://github.com/ppy/osu/compare/2026.1222.0-tachyon...2026.1223.0-tachyon"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "beta-reports-active",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "We don't use Bluetooth.",
+          "NSCameraUsageDescription": "We don't use the camera.",
+          "NSMicrophoneUsageDescription": "We don't use the microphone."
+        }
+      },
+      "version": "2026.1223.0-tachyon",
+      "versionDate": "2026-12-23T04:15:17Z",
+      "size": 269848663,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1223.0-tachyon.ipa"
+    },
+    {
+      "name": "RewindBox",
+      "bundleIdentifier": "com.neogamelab.neostation",
+      "developerName": "TarbleFR",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.neogamelab.neostation.png",
+      "localizedDescription": "RewindBox 0.0.10 — independent iPhone/iPad emulation frontend forked from NeoStation, with embedded Libretro, MeloNX (Switch), Dolphin, ARMSX2 and RPCS3, HD textures, cheats and customizable controls.",
+      "subtitle": "RewindBox 0.0.10 — independent iPhone/iPad emulation…",
+      "tintColor": "3c94fc",
+      "category": "games",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/RewindBox.rel-0.0.12.ipa",
+          "size": 373145082,
+          "version": "0.0.12",
+          "buildVersion": "968",
+          "date": "2026-12-23T00:07:43Z",
+          "minOSVersion": "18.0",
+          "localizedDescription": "RewindBox 0.0.12 — Build 968\n\nIMPORTANT — BACK UP YOUR SAVES FIRST!\nBefore updating, please copy your save files outside the RewindBox app (via the Apple Files app → On My iPhone → RewindBox). Recent sideloading/certificate refresh issues can reset the iOS app container and wipe in-app saves or save states.\n\nEverything since RewindBox 0.0.11 (Build 721), brought together in one major update.\n\n✨ New Consoles & Native Apple Metal Engines\n\n• Switch 2 (S2Arm+) (experimental): Embedded Switch 2 engine (iPhone 16 Pro Max and newer) with .nup import, automatic GPU shader precompilation on import, and MetalFX Frame Interpolation.\n• Xbox 360 (XeniOS): Embedded Xbox 360 core (2.4.1) with its own playlist, JIT helper, touch controls, and in-game menu.\n• 3DS (Azahar+), PS1 (Beetle+) & DS (DeSmuME+): Brand-new standalone native Apple Metal engines with MetalFX Spatial, Frame Interpolation (up to 120 Hz on ProMotion), cheats, HD textures, live skins, AirPlay/dual-screen layouts, and RetroAchievements.\n\n🎮 Major Engine Upgrades\n\n• Switch (MeloNX+): New native Metal renderer (experimental) alongside MoltenVK, major RAM/GC optimizations, and redesigned Mods / Cheats menus.\n• GameCube & Wii (Dolphin+): Updated core, new fast CIR+ cached interpreter, Dual Core enabled by default, Metal 4 shader upgrades, visual controller mapper, and RetroAchievements.\n• PS3 (RPCS3+): Core 984 with native Metal 4 renderer (experimental), crash & stability fixes, and Artemis cheats.\n• PS2 (ARMSX2+): Full Metal graphics settings, Vulkan (MoltenVK) backend switcher, and PS2 patch catalog.\n• GBA & 2D (Libretro): Built-in HD 2D Mode (directional xBRZ on Metal, no external packs needed), GBA MetalFX resolution selector, Libretro JIT helper, and PSP right-stick camera profiles.\n\n🛠️ App & Features\n\n• RewindTranslation: Offline real-time on-device translation across all engines.\n• iPhone Duo Support: Compiled with Xcode 27.1 / iOS 27.1 SDK (UIRequiresFullScreen = false) + hinge-aware dual-screen layouts.\n• 100% Gamepad Menus: Full controller navigation across all 10 pause menus, customizable controller shortcut, and screen wake-lock while playing with a controller.\n• Unified Perf HUD & RetroAchievements: Shared HUD with live thermal load + in-game achievements, live progress, and active challenges across engines.\n• New Auto-Synced Catalogues & QoL: Expanded Cheats, Enhancements, HD Textures & Metal-verified Slang shaders, automatic .m3u multi-disc grouping, sharper 3D boxes, batch duplicate cleaner, lower-latency Chromecast receiver, and updated RewindBox Discord link in About.\n\nTesting and known limits\n\nThe Build 968 IPA (RewindBox-0.0.12.ipa, CI run 51195054559, trigger commit 2b4ce1f45) passed offline verification (passed-offline-checks, SHA256SUMS and signer receipt matched, 4/4 offline validators melonx, neoplay, shaders, and legal exited 0) and was compiled with Xcode 27.1 / iOS 27.1 SDK (UIRequiresFullScreen = false). The uploaded file matches the verified private Build 968 delivery byte for byte.\n\nFlutter and native CI test suites were marked not-run under the current delivery recipe. Automated and offline checks do not establish physical iPhone or iPhone Duo FPS, thermal, audio, or full-screen display behavior; this complete Build 968 package has not been gameplay-validated on a physical iPhone or iPhone Duo yet.\n\nSwitch 2 (S2Arm+), the MeloNX+ native Metal renderer, and the RPCS3+ native Metal 4 renderer remain experimental (Vulkan/MoltenVK remains available where supported). First-use shader compilation and game-specific issues may occur. Cheats and RetroAchievements depend on the game, region/revision, and engine.\n\nDownload and installation\n\nIPA: RewindBox-0.0.12.ipa\n\nSideStore / AltStore Classic source: source.json (also attached to this release)\n\n• Requires iOS 18.0 or later (Switch 2 / S2Arm+ targets iPhone 16 Pro Max and newer).…"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-debugging-memory-limit",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "com.apple.developer.sustained-execution",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "NeoStation connects to this iPhone's LocalDevVPN Remote Pairing endpoint to enable JIT.",
+          "NSMotionUsageDescription": "RewindBox uses device motion to simulate Wii Remote shakes while you play.",
+          "NSPhotoLibraryAddUsageDescription": "Save the game recordings you choose to your photo library."
+        }
+      },
+      "version": "0.0.12",
+      "versionDate": "2026-12-23T00:07:43Z",
+      "size": 373145082,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/RewindBox.rel-0.0.12.ipa"
+    },
+    {
       "name": "WQ Files",
       "bundleIdentifier": "cz.kolbi.wqfiles",
       "developerName": "kolbicz",
@@ -39,42 +114,6 @@
       "versionDate": "2026-12-22T12:24:13Z",
       "size": 4304521,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.90.ipa"
-    },
-    {
-      "name": "osu!",
-      "bundleIdentifier": "sh.ppy.osulazer",
-      "developerName": "ppy",
-      "iconURL": "https://starkayc.github.io/iOS/icons/sh.ppy.osulazer.png",
-      "localizedDescription": "rhythm is just a *click* away!",
-      "subtitle": "",
-      "tintColor": "3c94fc",
-      "category": "games",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1222.0-tachyon.ipa",
-          "size": 269731190,
-          "version": "2026.1222.0-tachyon",
-          "buildVersion": "2026.1222.0",
-          "date": "2026-12-21T17:34:22Z",
-          "minOSVersion": "15.0",
-          "localizedDescription": "What's Changed\n• Restore footer scaling behaviour (and fix osu! logo being not fully clickable at song select) by @peppy in https://github.com/ppy/osu/pull/39388\n• Fix song select scaling metrics no longer matching expectations by @peppy in https://github.com/ppy/osu/pull/39389\n• Make total score bouncing less frequent and more consistent by @peppy in https://github.com/ppy/osu/pull/39390\n• Reword animation sequencing setting to make a bit more sense by @peppy in https://github.com/ppy/osu/pull/39392\n• Increase height of \"no replay available\" placeholder to fit better by @peppy in https://github.com/ppy/osu/pull/39384\n• Add ability to toggle total score jumping animation by @peppy in https://github.com/ppy/osu/pull/39391\n• Add ability to toggle festivities off by @peppy in https://github.com/ppy/osu/pull/39387\n• Highlight pp cell in argon statistics grid if maxed out by @bdach in https://github.com/ppy/osu/pull/39395\n• Fix mod formatting in ScoreAttributeText by @bdach in https://github.com/ppy/osu/pull/39393\n• Fix positioning of shim ArgonResultsFooter component by @bdach in https://github.com/ppy/osu/pull/39394\n\nFull Changelog: https://github.com/ppy/osu/compare/2026.1219.1-tachyon...2026.1222.0-tachyon"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "beta-reports-active",
-          "get-task-allow"
-        ],
-        "privacy": {
-          "NSBluetoothAlwaysUsageDescription": "We don't use Bluetooth.",
-          "NSCameraUsageDescription": "We don't use the camera.",
-          "NSMicrophoneUsageDescription": "We don't use the microphone."
-        }
-      },
-      "version": "2026.1222.0-tachyon",
-      "versionDate": "2026-12-21T17:34:22Z",
-      "size": 269731190,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1222.0-tachyon.ipa"
     },
     {
       "name": "BCD",
@@ -1160,44 +1199,6 @@
       "versionDate": "2026-11-13T07:02:53Z",
       "size": 4445097,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/OpenParsec.rel-2.0.0.ipa"
-    },
-    {
-      "name": "RewindBox",
-      "bundleIdentifier": "com.neogamelab.neostation",
-      "developerName": "TarbleFR",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.neogamelab.neostation.png",
-      "localizedDescription": "RewindBox 0.0.10 — independent iPhone/iPad emulation frontend forked from NeoStation, with embedded Libretro, MeloNX (Switch), Dolphin, ARMSX2 and RPCS3, HD textures, cheats and customizable controls.",
-      "subtitle": "RewindBox 0.0.10 — independent iPhone/iPad emulation…",
-      "tintColor": "3c94fc",
-      "category": "games",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/RewindBox.rel-0.0.11.ipa",
-          "size": 267033667,
-          "version": "0.0.11",
-          "buildVersion": "721",
-          "date": "2026-11-10T19:41:55Z",
-          "minOSVersion": "18.0",
-          "localizedDescription": "RewindBox 0.0.11 — Build 721\n\nEverything since RewindBox 0.0.10 (Build 559), brought together in one update.\n\n🎮 PlayStation 3 — RPCS3\n\n• Assassin’s Creed: audio mixing corrections prevent audio periods from being discarded during waits.\n• Reduced redundant rendering interruptions and repeated graphics work, including changes to Vulkan/MoltenVK.\n• Improved texture caching to reuse more previously calculated results.\n• Black Ops II: corrections to SPU synchronization, memory reservations and waits involved in stalls.\n• Black Ops II: earlier submission of pending occlusion results, with a separate bounded budget, targets waits on the game’s main CPU threads.\n• Corrected short active-wait timing on iPhones with a 1 GHz system counter and adjusted the BO2 writer-lock wait path.\n• Assassin’s Creed: corrected an atomic SPU write that could overwrite a newer main-CPU value during game exit.\n• Improved SPU program preparation and cache reuse to reduce recompilation during gameplay.\n• God of War III: removed the unintended 30 FPS limit and reduced unnecessary texture validation.\n• God of War III v1.00: the optional MLAA bypass now applies on a fresh boot as well.\n• Assassin’s Creed IV and Dynasty Warriors 6: corrected game profiles to use the LLVM PPU recompiler.\n• Corrected texture coherence, partial graphics commands and CPU/GPU synchronization paths.\n• More reliable retention of mounted ISO images.\n• Corrected JIT memory reservation when the usual address range is unavailable, including on certain iOS beta versions.\n• Repositioned the Menu and Performance buttons to better respect touch controls and safe areas.\n• Expanded per-game settings and diagnostic tools to identify the causes of stalls more precisely.\n\n🕹️ Nintendo Switch — MeloNX\n\n• Support for the keyboard requested by games, plus touch access to L3/R3.\n• Corrected controller handling during sessions and when returning to the interface.\n• First-frame and GPU-transfer corrections targeting black screens at launch.\n• Graphics ordering corrections targeting stale frames, flickering and rendering artifacts.\n• Corrected shader resource declarations and compilation paths that could prevent parts of a scene from rendering.\n• JIT corrections covering branches, translation-block boundaries and register-state preservation.\n• Fewer repeated allocations, improved texture reuse and release of resources no longer needed.\n• Improved memory-pressure handling and cleanup of resources retained after closing a session.\n• More durable shader and pipeline caches: saves during gameplay and on pause, background loading and improved reuse between sessions.\n• Preparation of previously encountered graphics variants to reduce their reconstruction during gameplay.\n• Reduced redundant graphics-resource updates and improved sharing of Metal libraries between compilation workers.\n• Hogwarts Legacy corrections covering texture copies and handling of certain invalid graphics values.\n• Failure to start the iOS audio engine no longer directly aborts the application.\n• Compilation cancellation during teardown addresses sessions stuck on “closing,” including the SSBU path.\n• Corrected a MoltenVK presentation ownership race: an in-flight presentation retains the drawable it needs.\n• Added a fragmentation guard to avoid unnecessary blocking memory cleanup, targeting pauses reproduced from Super Smash Bros. Ultimate logs.\n\n🎨 Skins and touch controls\n\n• Added GameCube Pocket, Wii Pocket and PS2 Pocket skins.\n• Added Pocket — Original variants for GameCube, Wii and PS2 while keeping the existing designs.\n• Added Switch Pocket, available through Skins in the Switch playlist menu.\n• Portrait and landscape layouts, with orientation locking where supported by the selected skin and engine.\n• Corrected offsets between the drawn buttons and their touch areas.\n• Corrected rectangular press highlights, pressed states and analog-stick geometry.\n• GameCube/Wii analog sticks now move as a complete circle, including the C-stick.…"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.developer.kernel.extended-virtual-addressing",
-          "com.apple.developer.kernel.increased-debugging-memory-limit",
-          "com.apple.developer.kernel.increased-memory-limit",
-          "get-task-allow"
-        ],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "NeoStation connects to this iPhone's LocalDevVPN Remote Pairing endpoint to enable JIT.",
-          "NSMotionUsageDescription": "RewindBox uses device motion to simulate Wii Remote shakes while you play.",
-          "NSPhotoLibraryAddUsageDescription": "Save the game recordings you choose to your photo library."
-        }
-      },
-      "version": "0.0.11",
-      "versionDate": "2026-11-10T19:41:55Z",
-      "size": 267033667,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/RewindBox.rel-0.0.11.ipa"
     },
     {
       "name": "DolphiniOS",
