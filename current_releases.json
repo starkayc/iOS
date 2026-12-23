@@ -119,7 +119,7 @@
   },
   "Osu": {
     "release_type": "any",
-    "version": "2026.1223.0-tachyon"
+    "version": "2026.1223.1-lazer"
   },
   "Palladium": {
     "release_type": "stable",
@@ -172,14 +172,14 @@
   },
   "Vesper": {
     "release_type": "stable",
-    "version": "0.6"
+    "version": "0.7"
   },
   "WQFiles": {
     "release_type": "stable",
-    "version": "0.9.90"
+    "version": "0.9.91"
   },
   "Wrath": {
     "release_type": "stable",
-    "version": "0.1.5"
+    "version": "0.1.6"
   }
 }
