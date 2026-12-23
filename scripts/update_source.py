@@ -210,11 +210,21 @@ def update_source_report(
         if drop_file is not None:
             drop_file.unlink(missing_ok=True)
 
+    if not report["assets_known"]:
+        # Manual drops are invisible in this run, and the exit code is what
+        # keeps the sync step from deleting them as stale.
+        failures.append(f"{lib.RELEASE_TAG} release")
+
     published_stems = _published_stems(repo_assets)
 
     manual_candidates: set[str] = set()
-    for name in release_assets:
+    for name, asset in release_assets.items():
         if not name.lower().endswith(".ipa"):
+            continue
+        # The pipeline's own upload is never a manual drop.  Left alone it
+        # would bring back an app that was removed from repo.json by hand.
+        uploader = (asset.get("uploader") or {}).get("login", "")
+        if uploader == lib.PIPELINE_UPLOADER:
             continue
         local_name = lib.canonical_filename(name)
         if (lib.IPAS_DIR / local_name).exists():

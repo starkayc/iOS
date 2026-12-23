@@ -148,6 +148,7 @@ class FakeGitHub:
         self.download_store = {}
         self.downloads = []
         self.fail_downloads = {}
+        self.live_assets = set()
         self.tag_fetches = 0
         self.next_id = 100
 
@@ -319,6 +320,7 @@ def build_fixture(tmp: Path, feather_tag="v2.9.0", ksign_sha=SHA_KSIGN):
     lib.CURRENT_RELEASES_JSON = tmp / "current_releases.json"
     lib.github_api = fake.api
     lib.download_file = fake.download
+    lib.live_asset_names = lambda: fake.live_assets
     return fake
 
 

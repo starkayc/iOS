@@ -293,9 +293,25 @@ def generate_repo(
         processed_manual[bundle_id] = is_manual
         processed_file[bundle_id] = ipa_path
 
+    # A sources.json app owns its file name, so an older entry built from
+    # the same name is that app from before upstream changed its bundle ID.
+    sourced_stems = {
+        lib.parse_ipa_filename(path.name)[0]
+        for bid, path in processed_file.items()
+        if path.name in facts_by_file and not processed_manual[bid]
+    }
+
     external_count = 0
     for bid, app in existing_apps.items():
         if bid not in processed:
+            url = app.get("downloadURL", "")
+            stem = lib.parse_ipa_filename(unquote(url.rsplit("/", 1)[-1]))[0]
+            if url.startswith(f"{lib.RELEASE_BASE}/") and stem in sourced_stems:
+                changes.append(
+                    f"  🗑 {app.get('name', bid)}: dropped {bid} — "
+                    f"upstream changed the bundle ID"
+                )
+                continue
             print(f"  🔗 {app.get('name', bid)} (external — preserved)")
             processed[bid] = app
             external_count += 1

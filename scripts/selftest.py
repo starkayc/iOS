@@ -39,6 +39,7 @@ from selftest_fake import (  # noqa: E402
     make_ipa,
     make_ipa_with_icon,
     plain_png,
+    png_chunk,
     png_chunks,
     release,
     seed_current_releases,
@@ -50,6 +51,7 @@ cli.setup_stdio()
 
 _RealGithubApi = lib.github_api
 _RealDownloadFile = lib.download_file
+_RealLiveAssetNames = lib.live_asset_names
 _RealGitHubRelease = rel.GitHubRelease
 
 
@@ -173,6 +175,39 @@ def test_crushed_icon_png():
         and not (tmp / "escape.png").exists(),
         f"a traversing bundle ID stays inside icons/ (got {escaped})",
     )
+
+
+def test_png_metadata_is_stripped():
+    print("\n── strip_png_metadata: published icons carry no metadata ──")
+    clean = plain_png()
+    iend = clean.rindex(b"IEND") - 4
+    tagged = (clean[:iend] + png_chunk(b"tEXt", b"Author\x00Someone")
+              + png_chunk(b"eXIf", b"MM") + png_chunk(b"tIME", b"\x00" * 7)
+              + clean[iend:])
+    check(ipa.strip_png_metadata(tagged) == clean, "only metadata is dropped")
+    check(ipa.strip_png_metadata(tagged[:-6]) == tagged[:-6],
+          "a truncated PNG is left alone")
+    check(ipa.strip_png_metadata(b"\xff\xd8jpg") == b"\xff\xd8jpg",
+          "a non-PNG is left alone")
+
+
+def test_custom_upload_never_prints_the_link():
+    print("\n── add_custom_ipa: the link's secrets stay out of the log ──")
+    tmp = Path(tempfile.mkdtemp())
+    fake = build_fixture(tmp)
+    url = "https://files.example/a.ipa?sig=TOPSECRET"
+    fake.add_download(url, make_ipa("com.test.link", "1.0", "Link"))
+    rel_client, out, stdout = rel.GitHubRelease, io.StringIO(), sys.stdout
+    rel.GitHubRelease = FakeReleaseFactory(fake)
+    sys.stdout = out
+    try:
+        rc = run_custom_upload("Link", "1.0", url, token="t")
+    finally:
+        sys.stdout = stdout
+        rel.GitHubRelease = rel_client
+    check(rc == 0, "the upload worked")
+    check("TOPSECRET" not in out.getvalue()
+          and "files.example" in out.getvalue(), "only the host is printed")
 
 
 def test_prune_stale_icons():
@@ -357,7 +392,8 @@ def test_check_releases_all_fail():
     worked, failures = update_source_report()
     check(worked is False, "update_source did no work")
     check(sorted(failures)
-          == ["Feather", "Ferrite", "Ksign", "Nuvio Enhanced"],
+          == ["Feather", "Ferrite", "Ksign", "Nuvio Enhanced",
+              "ipa-assets release"],
           f"every unreadable app is a failure ({failures})")
 
 
@@ -451,7 +487,8 @@ def test_transient_error_still_fails_the_run():
     check(report["gone"] == [],
           f"a rate limit is not reported as gone (got {report['gone']})")
     _worked, failures = update_source_report()
-    check(sorted(failures) == ["Feather", "Ferrite", "Ksign", "Nuvio Enhanced"],
+    check(sorted(failures) == ["Feather", "Ferrite", "Ksign",
+                               "Nuvio Enhanced", "ipa-assets release"],
           f"a rate limit still fails every unreadable app ({failures})")
 
 
@@ -1160,6 +1197,164 @@ def test_ipa_problem_detects_junk():
           "an app bundle without an Info.plist is reported")
 
 
+def _corrupt_ipa() -> bytes:
+    """An IPA whose zip directory is fine but whose binary will not inflate."""
+    buf = io.BytesIO()
+    member = "Payload/App.app/binary"
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("Payload/App.app/Info.plist",
+                    b"<plist><dict><key>CFBundleIdentifier</key>"
+                    b"<string>com.x</string></dict></plist>")
+        zf.writestr(member, b"hello world " * 5000)
+    data = bytearray(buf.getvalue())
+    start = data.find(member.encode()) + len(member)
+    data[start:start + 20] = b"\xff" * 20
+    return bytes(data)
+
+
+def test_undecodable_archives_fail_one_app():
+    print("\n── update_source: archives that raise fail their app only ──")
+    tmp = Path(tempfile.mkdtemp())
+    fake = build_fixture(tmp)
+    seed_up_to_date(fake, tmp, feather="2.8.0", ferrite="0.7.3",
+                    ksign="aaaaaaa")
+    fake.download_store["https://up/feather"] = _corrupt_ipa()
+    fake.download_store["https://up/ferrite.zip"] = b"<html>not a zip</html>"
+
+    worked, failures = update_source_report()
+    check(sorted(failures) == ["Feather", "Ferrite"],
+          f"a bad deflate stream and a bad .ipa.zip are reported ({failures})")
+    check(worked is True, "the healthy app was still published")
+    check([p.name for p in lib.IPAS_DIR.iterdir()]
+          == ["Ksign.pre-03a3a9c.ipa"], "neither left a file behind")
+
+
+def test_unreadable_release_does_not_refetch_everything():
+    print("\n── update_source: an unreadable ipa-assets release ──")
+    tmp = Path(tempfile.mkdtemp())
+    fake = build_fixture(tmp)
+    seed_up_to_date(fake, tmp)
+
+    def flaky(url, token=None):
+        if f"{lib.GITHUB_REPO}/releases/tags/" in url:
+            raise lib.GitHubError("HTTP 502 for " + url, status=502)
+        return fake.api(url, token)
+
+    lib.github_api = flaky
+    worked, failures = update_source_report()
+    check(fake.downloads == [], f"nothing re-downloaded ({fake.downloads})")
+    check(worked is False, "nothing was published")
+    check(failures == ["ipa-assets release"],
+          f"the run fails, so the sync step may not delete ({failures})")
+
+
+def test_removed_app_stays_removed():
+    print("\n── update_source: an app removed by hand is not re-adopted ──")
+    tmp = Path(tempfile.mkdtemp())
+    fake = build_fixture(tmp)
+    seed_up_to_date(fake, tmp)
+    for name, bundle_id, login in (
+        ("Removed.rel-1.0.ipa", "com.test.removed", lib.PIPELINE_UPLOADER),
+        ("Dropped.rel-1.0.ipa", "com.test.dropped", "starkayc"),
+    ):
+        fake.seed_asset(name, 4096)
+        fake.assets[name]["uploader"] = {"login": login}
+        fake.add_download(asset_url(name), make_ipa(bundle_id, "1.0", "App"))
+
+    _worked, failures = update_source_report()
+    check(failures == [], f"nothing failed ({failures})")
+    ids = {a["bundleIdentifier"] for a in
+           json.loads(lib.REPO_JSON.read_text(encoding="utf-8"))["apps"]}
+    check("com.test.removed" not in ids, "the pipeline's own upload is ignored")
+    check("com.test.dropped" in ids, "a person's upload is still a manual drop")
+
+    check(sr.sync_release("t", client=FakeReleaseFactory(fake)("t")) == 0,
+          "sync_release exited 0")
+    check("Removed.rel-1.0.ipa" not in fake.assets, "its asset is cleaned up")
+
+
+def test_changed_bundle_id_replaces_the_old_entry():
+    print("\n── generate_repo: a new upstream bundle ID replaces the entry ──")
+    tmp = Path(tempfile.mkdtemp())
+    fake = build_fixture(tmp)
+    seed_up_to_date(fake, tmp, ksign="aaaaaaa")
+    fake.download_store["https://up/ksign"] = make_ipa(
+        "nya.asami.renamed", "1.7", "Ksign")
+
+    _worked, failures = update_source_report()
+    check(failures == [], f"nothing failed ({failures})")
+    ids = {a["bundleIdentifier"] for a in
+           json.loads(lib.REPO_JSON.read_text(encoding="utf-8"))["apps"]}
+    check(ids == {"nya.asami.renamed", "com.nuvio.enhancedmedia",
+                  "thewonderofyou.Feather", "me.kingbri.Ferrite"},
+          f"the old ID is gone and the other apps are kept ({ids})")
+
+
+def test_sync_keeps_assets_the_live_source_names():
+    print("\n── sync_release: a stale asset outlives the live repo.json ──")
+    tmp = Path(tempfile.mkdtemp())
+    fake = build_fixture(tmp)
+    seed_up_to_date(fake, tmp)
+    old = "Feather.rel-2.8.0.ipa"
+    fake.seed_asset(old, 4096)
+
+    def sync():
+        return sr.sync_release("t", client=FakeReleaseFactory(fake)("t"))
+
+    fake.live_assets = {old}
+    check(sync() == 0 and old in fake.assets, "kept while Pages names it")
+    fake.live_assets = None
+    check(sync() == 0 and old in fake.assets, "kept while Pages is unreadable")
+    fake.live_assets = {"Feather.rel-2.9.0.ipa"}
+    check(sync() == 0 and old not in fake.assets, "deleted once Pages moved on")
+
+    orig = lib.request_bytes
+    try:
+        body = json.dumps({"apps": [app_entry("a", "A", asset_url(old))]})
+        lib.request_bytes = lambda *_a, **_k: body.encode()
+        check(_RealLiveAssetNames() == {old}, "the live repo.json is parsed")
+        lib.request_bytes = lambda *_a, **_k: b"<html>"
+        check(_RealLiveAssetNames() is None, "a junk response reads as None")
+    finally:
+        lib.request_bytes = orig
+
+
+def test_rate_limits_are_retried():
+    print("\n── HTTP errors: a rate limit with a wait is retried ──")
+    orig_urlopen, orig_sleep = lib.urllib.request.urlopen, lib.time.sleep
+    waits: list[int] = []
+    calls = {"n": 0}
+
+    def attempts(code, headers):
+        calls["n"] = 0
+        waits.clear()
+
+        def fail(req, timeout=None):
+            calls["n"] += 1
+            raise urllib.error.HTTPError(
+                req.full_url, code, "Limited", headers, io.BytesIO(b"")
+            )
+
+        lib.urllib.request.urlopen = fail
+        try:
+            _RealGithubApi("https://api.github.com/repos/x/y")
+        except lib.GitHubError as e:
+            check(e.status == code, f"HTTP {code} still surfaces in the end")
+        return calls["n"]
+
+    lib.time.sleep = waits.append
+    try:
+        check(attempts(429, {}) == 3, "429 is retried")
+        check(attempts(403, {"Retry-After": "7"}) == 3 and waits == [7, 7],
+              f"403 with Retry-After waits as told ({waits})")
+        check(attempts(403, {}) == 1, "a plain 403 is not retried")
+        check(attempts(429, {"Retry-After": "3600"}) == 1,
+              "an hour-long wait fails at once")
+    finally:
+        lib.urllib.request.urlopen = orig_urlopen
+        lib.time.sleep = orig_sleep
+
+
 def test_corrupt_upstream_ipa():
     print("\n── update_source: non-zip upstream IPA fails cleanly ──")
     tmp = Path(tempfile.mkdtemp())
@@ -1234,6 +1429,8 @@ def test_token_never_leaves_github_hosts():
         check(lib._is_github_host("https://objects.githubusercontent.com/x")
               and not lib._is_github_host("https://evil-github.com/x"),
               "github host check covers subdomains only")
+        check(lib._auth("SECRET", "http://github.com/o/r/a.ipa") == {},
+              "no token over plain http")
     finally:
         lib.urllib.request.urlopen = orig_urlopen
 
@@ -1900,6 +2097,8 @@ def main():
     test_naming()
     test_ipa_without_dir_entries()
     test_crushed_icon_png()
+    test_png_metadata_is_stripped()
+    test_custom_upload_never_prints_the_link()
     test_prune_stale_icons()
     test_check_releases()
     test_check_releases_all_fail()
@@ -1937,6 +2136,12 @@ def main():
     test_prerelease_suffix_stays_out_of_the_version()
     test_asset_pattern_change_refetches_the_variant()
     test_corrupt_upstream_ipa()
+    test_undecodable_archives_fail_one_app()
+    test_unreadable_release_does_not_refetch_everything()
+    test_removed_app_stays_removed()
+    test_changed_bundle_id_replaces_the_old_entry()
+    test_sync_keeps_assets_the_live_source_names()
+    test_rate_limits_are_retried()
     test_per_app_failure_is_isolated()
     test_manual_drop_must_be_a_real_ipa()
     test_manual_drop_name_matches_stored_asset()

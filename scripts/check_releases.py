@@ -41,7 +41,13 @@ def run_check(token: Optional[str] = None, dry_run: bool = False) -> int:
             unchecked += 1
             if name in old_recorded:
                 new_recorded[name] = old_recorded[name]
-                print(f"  ⚠ {name}: could not check (API error)")
+                if e.get("gone"):
+                    reason = "repo is gone"
+                elif e.get("api_error"):
+                    reason = "could not check (API error)"
+                else:
+                    reason = "no release with an IPA in this channel"
+                print(f"  ⚠ {name}: {reason}")
             continue
 
         new_recorded[name] = lib.release_record(

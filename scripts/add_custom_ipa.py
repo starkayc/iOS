@@ -12,6 +12,7 @@ Usage:
 
 import sys
 from typing import Optional
+from urllib.parse import urlsplit
 
 import altstore_lib as lib
 import cli_common as cli
@@ -47,7 +48,9 @@ def run_custom_upload(
     lib.IPAS_DIR.mkdir(exist_ok=True)
     dest = lib.IPAS_DIR / filename
 
-    print(f"  ↓ downloading {url} … ", end="", flush=True)
+    # Actions logs are public and a direct link can carry a signature.
+    host = urlsplit(url).hostname or "?"
+    print(f"  ↓ downloading from {host} … ", end="", flush=True)
     problem = rel.ingest_ipa(url, dest, None, token)
     print("failed" if problem else "done")
     if problem:

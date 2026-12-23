@@ -9,4 +9,13 @@ ipas/*.ipa
 # In-progress downloads (atomic .part files from download_file).
 *.part
 
+# Never commit credentials, signing files or local tool state.
 .github-token
+.env
+.env.*
+*.p12
+*.pem
+*.key
+*.mobileprovision
+ipas/.custom_meta.json
+.pi/

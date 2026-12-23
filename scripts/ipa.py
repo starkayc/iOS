@@ -36,7 +36,10 @@ def ipa_problem(path: Path) -> str:
                 return f"corrupt entry in zip: {bad}"
     except zipfile.BadZipFile as ex:
         return f"broken zip (truncated or damaged): {ex}"
-    except OSError as ex:
+    except Exception as ex:
+        # testzip() lets zlib.error, NotImplementedError (compression
+        # method) and RuntimeError (encrypted entry) through.  Whatever a
+        # bad upload raises, it must fail that app and not the whole run.
         return f"unreadable: {type(ex).__name__}: {ex}"
     return ""
 
@@ -510,6 +513,32 @@ def _uncrush_png(data: bytes) -> bytes:
     return bytes(out)
 
 
+_PNG_METADATA = (b"tEXt", b"zTXt", b"iTXt", b"eXIf", b"tIME")
+
+
+def strip_png_metadata(data: bytes) -> bytes:
+    """Drop text, EXIF and timestamp chunks; the pixels stay untouched.
+
+    Editors store author names, paths and dates in them, and the icons are
+    published.  Anything that does not parse as a PNG is returned as is.
+    """
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        return data
+    out = bytearray(data[:8])
+    pos = 8
+    while pos + 12 <= len(data):
+        end = pos + 12 + struct.unpack(">I", data[pos:pos + 4])[0]
+        if end > len(data):
+            return data
+        ctype = data[pos + 4:pos + 8]
+        if ctype not in _PNG_METADATA:
+            out += data[pos:end]
+        pos = end
+        if ctype == b"IEND":
+            return bytes(out)
+    return data
+
+
 def extract_icon(
     ipa_path: Path,
     icon_paths: list[str],
@@ -530,7 +559,7 @@ def extract_icon(
             raw = zf.read(best)
 
         uncrushed = _uncrush_png(raw)
-        output_path.write_bytes(uncrushed)
+        output_path.write_bytes(strip_png_metadata(uncrushed))
 
         size_kb = output_path.stat().st_size // 1024
         tag = " (uncrushed)" if uncrushed != raw else ""

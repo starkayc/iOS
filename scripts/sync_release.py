@@ -59,6 +59,9 @@ def sync_release(
             print(f"failed: {e}")
             return 1
 
+    live_san: Optional[set[str]] = None
+    live_read = False
+    kept = 0
     for name, asset in sorted(assets.items()):
         if not name.lower().endswith(".ipa"):
             continue
@@ -66,13 +69,19 @@ def sync_release(
         if san in file_names_san:
             continue
         if san in referenced_san:
-            print(
-                f"  ⚠ {name}: referenced by repo.json but not in ipas/ — "
-                "keeping (external app)"
-            )
+            kept += 1
             continue
         if no_delete:
             print(f"  (would delete {name})")
+            continue
+        if not live_read:
+            live = lib.live_asset_names()
+            live_read = True
+            if live is not None:
+                live_san = {lib.github_asset_name(n) for n in live}
+        if live_san is None or san in live_san:
+            # Clients still get this URL until the new repo.json is live.
+            print(f"  ⏳ {name}: stale, but may still be live — next run")
             continue
         print(f"  🗑 deleting stale asset {name} … ", end="", flush=True)
         try:
@@ -81,6 +90,9 @@ def sync_release(
         except Exception as e:
             print(f"failed: {e}")
             return 1
+
+    if kept:
+        print(f"  ✓ {kept} published asset(s) unchanged")
 
     final = {
         lib.github_asset_name(a["name"]): a["size"]

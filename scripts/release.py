@@ -4,6 +4,7 @@ Release assets: finding, fetching and publishing the IPAs on GitHub.
 """
 
 import json
+import shutil
 import zipfile
 from pathlib import Path
 from typing import BinaryIO, NamedTuple, Optional, Union
@@ -37,14 +38,18 @@ def _pick_ipa_asset(release: dict, source: dict) -> Optional[dict]:
 
 
 def _extract_ipa(zip_path: Path, dest: Path, zip_name: str) -> str:
-    with zipfile.ZipFile(zip_path) as zf:
-        entry = next(
-            (n for n in zf.namelist() if n.lower().endswith(".ipa")), None
-        )
-        ipa_bytes = zf.read(entry) if entry else None
-    if ipa_bytes is None:
-        return f"no .ipa found inside {zip_name}"
-    dest.write_bytes(ipa_bytes)
+    try:
+        with zipfile.ZipFile(zip_path) as zf:
+            entry = next(
+                (n for n in zf.namelist() if n.lower().endswith(".ipa")), None
+            )
+            if entry is None:
+                return f"no .ipa found inside {zip_name}"
+            with zf.open(entry) as src, open(dest, "wb") as out:
+                shutil.copyfileobj(src, out, 1024 * 1024)
+    except Exception as ex:
+        dest.unlink(missing_ok=True)
+        return f"could not unpack {zip_name}: {type(ex).__name__}: {ex}"
     return ""
 
 

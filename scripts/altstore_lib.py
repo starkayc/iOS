@@ -37,6 +37,10 @@ PAGES_BASE = f"https://{GITHUB_USER}.github.io/{GITHUB_REPO}"
 RELEASE_TAG = "ipa-assets"
 RELEASE_BASE = f"https://github.com/{GITHUB_USER}/{GITHUB_REPO}/releases/download/{RELEASE_TAG}"
 
+# The login GitHub records as the uploader of everything the workflows
+# publish; a file dropped by hand carries a person's login instead.
+PIPELINE_UPLOADER = "github-actions[bot]"
+
 SOURCE_ICON_URL = f"https://github.com/{GITHUB_USER}.png"
 SOURCE_WEBSITE = "https://github.com/starkayc/iOS"
 SOURCE_TINT_COLOR = "3c94fc"
@@ -356,14 +360,35 @@ def _http_error(url: str, e: urllib.error.HTTPError) -> GitHubError:
     return GitHubError(message, status=e.code, body=detail)
 
 
+RETRYABLE_4XX = frozenset({408, 429})
+MAX_RETRY_AFTER = 60
+
+
+def _retry_after(e: urllib.error.HTTPError) -> int:
+    """Seconds the server asked to wait, or 0 when it gave no number."""
+    try:
+        return max(0, int(e.headers.get("Retry-After")))
+    except (AttributeError, TypeError, ValueError):
+        return 0
+
+
 def _retry(op, url: str, retries: int = 3):
     last_err: Optional[GitHubError] = None
     for attempt in range(1, retries + 1):
+        wait = 0
         try:
             return op()
         except urllib.error.HTTPError as e:
             err = _http_error(url, e)
-            if 400 <= e.code < 500:
+            wait = _retry_after(e)
+            # GitHub's secondary rate limit is a 403 that says how long to
+            # wait; any other 403 will not go away by asking again.
+            retryable = (
+                e.code >= 500
+                or e.code in RETRYABLE_4XX
+                or (e.code == 403 and wait > 0)
+            )
+            if not retryable or wait > MAX_RETRY_AFTER:
                 raise err
             last_err = err
         except _Retryable as e:
@@ -372,7 +397,7 @@ def _retry(op, url: str, retries: int = 3):
                 TimeoutError, ConnectionError, OSError) as e:
             last_err = GitHubError(f"{type(e).__name__}: {e} for {url}")
         if attempt < retries:
-            delay = 2 * attempt
+            delay = max(2 * attempt, wait)
             diag.debug(
                 f"retrying {url} in {delay}s "
                 f"(attempt {attempt}/{retries}): {last_err}"
@@ -418,7 +443,10 @@ def _auth(token: Optional[str], url: str) -> dict:
 
 
 def _is_github_host(url: str) -> bool:
-    host = urlsplit(url).hostname or ""
+    parts = urlsplit(url)
+    if parts.scheme != "https":
+        return False  # plain http would put the token on the wire
+    host = parts.hostname or ""
     return host == "github.com" or host.endswith(
         (".github.com", ".githubusercontent.com")
     )
@@ -654,6 +682,9 @@ def check_for_updates(token: Optional[str] = None) -> dict:
       }, …],
       "any_changed": bool,
       "release_assets": {asset name: asset dict} from ipa-assets,
+      "assets_known": False when ipa-assets could not be read; every
+          expected asset then counts as present, because calling them all
+          missing would re-download the whole source,
       "gone": [names of sources whose repo returned 404, skipped],
     }
     """
@@ -661,6 +692,7 @@ def check_for_updates(token: Optional[str] = None) -> dict:
     recorded = load_current_releases()
 
     release_assets: dict[str, dict] = {}
+    assets_known = True
     try:
         rel = github_api(
             f"{API_BASE}/repos/{GITHUB_USER}/{GITHUB_REPO}"
@@ -668,16 +700,12 @@ def check_for_updates(token: Optional[str] = None) -> dict:
             token,
         )
         release_assets = {a["name"]: a for a in (rel or {}).get("assets", [])}
-    except GitHubError as e:
-        if e.status == 404:
+    except Exception as e:
+        if isinstance(e, GitHubError) and e.status == 404:
             diag.debug(f"release {RELEASE_TAG} does not exist yet")
         else:
-            diag.warn(
-                f"could not read the {RELEASE_TAG} release — assuming it has "
-                f"no assets: {e}"
-            )
-    except Exception as e:
-        diag.warn(f"could not read the {RELEASE_TAG} release: {e}")
+            assets_known = False
+            diag.error(f"could not read the {RELEASE_TAG} release: {e}")
 
     entries = []
     any_changed = False
@@ -733,7 +761,7 @@ def check_for_updates(token: Optional[str] = None) -> dict:
             entry["recorded"] != entry["latest"]
             or old.get("asset_pattern", "") != source.get("asset_pattern", "")
         )
-        entry["asset_in_release"] = any(
+        entry["asset_in_release"] = not assets_known or any(
             github_asset_name(a) == github_asset_name(entry["expected_filename"])
             for a in release_assets
         )
@@ -746,6 +774,7 @@ def check_for_updates(token: Optional[str] = None) -> dict:
         "entries": entries,
         "any_changed": any_changed,
         "release_assets": release_assets,
+        "assets_known": assets_known,
         "gone": gone,
     }
 
@@ -777,16 +806,7 @@ def release_record(
     return record
 
 
-def repo_json_asset_names() -> set[str]:
-    """Asset names the downloadURLs in repo.json point at.
-
-    Only URLs under the ipa-assets release count.  A hand-added external
-    link is not ours to sync or delete.
-    """
-    if not REPO_JSON.exists():
-        return set()
-    with open(REPO_JSON, encoding="utf-8") as f:
-        repo = json.load(f)
+def _asset_names_in(repo: dict) -> set[str]:
     names: set[str] = set()
     for app in repo.get("apps", []):
         urls = [app.get("downloadURL", "")]
@@ -796,6 +816,33 @@ def repo_json_asset_names() -> set[str]:
             if RELEASE_TAG in url:
                 names.add(unquote(url.rsplit("/", 1)[-1]))
     return names
+
+
+def repo_json_asset_names() -> set[str]:
+    """Asset names the downloadURLs in repo.json point at.
+
+    Only URLs under the ipa-assets release count.  A hand-added external
+    link is not ours to sync or delete.
+    """
+    return _asset_names_in(_load_json(REPO_JSON, {}))
+
+
+def live_asset_names() -> Optional[set[str]]:
+    """Asset names the repo.json on Pages points at; None if unreadable.
+
+    Pages keeps serving the previous repo.json until the new commit is
+    pushed and built, so these assets are still being downloaded even when
+    the working copy has moved on.
+    """
+    try:
+        raw = request_bytes(
+            f"{PAGES_BASE}/repo.json",
+            {"User-Agent": "altstore-source-generator"},
+        )
+        return _asset_names_in(json.loads(raw or b""))
+    except Exception as e:
+        diag.warn(f"could not read the live repo.json: {e}")
+        return None
 
 
 def repo_json_references(
