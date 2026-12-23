@@ -1,4 +1,9 @@
-name: Pipeline
+name: Update Source
+run-name: >-
+  ${{ github.event_name == 'schedule' && 'Scheduled update'
+  || github.event_name == 'workflow_dispatch' && 'Manual update'
+  || github.event_name == 'pull_request' && format('Test PR: {0}', github.event.pull_request.title)
+  || 'Update after push' }}
 
 # Jobs, not separate workflows: a push made with GITHUB_TOKEN never
 # starts another workflow run, so chaining across files did not fire.
@@ -12,58 +17,60 @@ on:
     - cron: "23 */6 * * *"
   workflow_dispatch:
 
+# A group holds one waiting run and cancels the one before it, so pull
+# requests, which write nothing, must stay out of the write lock.
 concurrency:
-  group: altstore-source-write-lock
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'altstore-source-write-lock' }}
   cancel-in-progress: false
 
 jobs:
   test:
+    name: 1. Test scripts
     runs-on: ubuntu-latest
     permissions:
       contents: read
 
     steps:
-      - name: Checkout repository
+      - name: Check out the repo
         uses: actions/checkout@v7
 
-      - name: Set up Python
+      - name: Install Python
         uses: actions/setup-python@v7
         with:
           python-version: "3.13"
 
-      - name: Byte-compile all scripts
+      - name: Check script syntax
         run: python -m compileall -q scripts
 
-      - name: Run pipeline selftest
+      - name: Run the selftest
         run: python scripts/selftest.py
 
   update:
+    name: 2. Update and publish
     needs: test
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    outputs:
-      pushed: ${{ steps.commit.outputs.pushed }}
 
     steps:
-      - name: Checkout repository
+      - name: Check out the repo
         uses: actions/checkout@v7
         with:
           ref: master
 
-      - name: Set up Python
+      - name: Install Python
         uses: actions/setup-python@v7
         with:
           python-version: "3.13"
 
-      - name: Update source (fetch changed apps)
+      - name: Download new app versions and rebuild repo.json
         id: update
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/update_source.py --github-token="$GH_TOKEN"
+        run: python scripts/update_source.py
 
-      - name: Sync IPA Assets release
+      - name: Upload new IPAs and delete old ones
         id: sync
         if: always() && (steps.update.outcome == 'success' || steps.update.outcome == 'failure')
         env:
@@ -72,12 +79,11 @@ jobs:
         run: |
           extra=""
           if [ "$UPDATE_OUTCOME" != success ]; then extra=--no-delete; fi
-          python scripts/sync_release.py --token="$GH_TOKEN" $extra
+          python scripts/sync_release.py $extra
 
       # A failed upload must not publish the pointer: repo.json would name
       # an asset that never landed and every client's update would 404.
-      - name: Commit and push changes
-        id: commit
+      - name: Publish the updated source
         if: always() && steps.sync.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
@@ -91,25 +97,5 @@ jobs:
           fi
 
           git commit -m "chore: update AltStore source" -m "Automated update from GitHub Actions."
+          # Pages builds from the branch, so the push is the deploy.
           bash scripts/ci_push.sh
-          echo "pushed=true" >> "$GITHUB_OUTPUT"
-
-  pages:
-    needs: update
-    if: needs.update.outputs.pushed == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-    continue-on-error: true
-
-    steps:
-      - name: Trigger Pages build
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          curl -sS -X POST \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            -o /dev/null -w 'pages build request: %{http_code}\n' \
-            "https://api.github.com/repos/${{ github.repository }}/pages/builds"

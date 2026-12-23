@@ -35,23 +35,30 @@ concurrency:
 
 jobs:
   upload:
+    name: Add and publish the IPA
     runs-on: ubuntu-latest
     permissions:
       contents: write
 
     steps:
-      - name: Checkout repository
+      - name: Check out the repo
         uses: actions/checkout@v7
 
-      - name: Set up Python
+      - name: Install Python
         uses: actions/setup-python@v7
         with:
           python-version: "3.13"
 
+      # Logs are public, and a step's env is printed before it runs, so the
+      # link has to be masked by an earlier step that never puts it in env.
+      - name: Hide the download link from the logs
+        run: |
+          jq -r '.inputs.download_link | "::add-mask::" + .' "$GITHUB_EVENT_PATH"
+
       # Workflow inputs are attacker-controllable, so they are passed to
       # the script through the environment — never interpolated straight
       # into the run script (which would allow shell injection).
-      - name: Download, validate, update and sync
+      - name: Download, check and upload the IPA
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           APP_NAME: ${{ inputs.app_name }}
@@ -69,10 +76,9 @@ jobs:
             --description="$APP_DESCRIPTION" \
             --subtitle="$APP_SUBTITLE" \
             --developer="$APP_DEVELOPER" \
-            --release-url="$APP_RELEASE_URL" \
-            --token="$GH_TOKEN"
+            --release-url="$APP_RELEASE_URL"
 
-      - name: Commit and push changes
+      - name: Publish the updated source
         env:
           APP_NAME: ${{ inputs.app_name }}
           APP_VERSION: ${{ inputs.version }}
