@@ -13,8 +13,7 @@
   },
   "Apollo Reborn": {
     "release_type": "stable",
-    "version": "1.15.11_4.2.1",
-    "asset_pattern": "GLASS"
+    "version": "1.15.11_4.2.1"
   },
   "ARMSX2": {
     "release_type": "stable",

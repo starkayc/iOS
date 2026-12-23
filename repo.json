@@ -1661,32 +1661,6 @@
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Amethyst.rel-5.1.0.ipa"
     },
     {
-      "name": "Get More Ram",
-      "bundleIdentifier": "com.aigch.getMoreRam",
-      "developerName": "hugeBlack",
-      "iconURL": "https://starkayc.github.io/iOS/icons/placeholder.png",
-      "localizedDescription": "A simple AltSign wrapper app that allows you to enable \"Increased Memory Limit\" to your sideloaded apps without using Xcode",
-      "subtitle": "A simple AltSign wrapper app that allows you to enable…",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Get-More-Ram.pre-52f5e96.ipa",
-          "size": 2305445,
-          "version": "1.0",
-          "buildVersion": "1",
-          "date": "2026-09-12T14:39:53Z",
-          "localizedDescription": "This is a nightly release created automatically with GitHub Actions workflow.",
-          "minOSVersion": "16.0"
-        }
-      ],
-      "appPermissions": {},
-      "version": "1.0",
-      "versionDate": "2026-09-12T14:39:53Z",
-      "size": 2305445,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Get-More-Ram.pre-52f5e96.ipa"
-    },
-    {
       "name": "Sora",
       "bundleIdentifier": "me.cranci.sulfur",
       "developerName": "cranci1",

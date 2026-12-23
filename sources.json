@@ -18,8 +18,7 @@
     {
       "name": "Apollo Reborn",
       "repo": "Apollo-Reborn/Apollo-Reborn",
-      "release_type": "stable",
-      "asset_pattern": "GLASS"
+      "release_type": "stable"
     },
     {
       "name": "ARMSX2",
