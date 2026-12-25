@@ -8,6 +8,45 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "Andarium",
+      "bundleIdentifier": "com.imxieyi.andarium",
+      "developerName": "imxieyi",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.imxieyi.andarium.png",
+      "localizedDescription": "Run real Linux kernel natively on iOS",
+      "subtitle": "Run Android with real Linux kernel natively on iOS",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Kernarium.rel-andarium-1.4.ipa",
+          "size": 1288224509,
+          "version": "1.4",
+          "buildVersion": "27",
+          "date": "2026-12-25T17:17:42Z",
+          "minOSVersion": "26.0",
+          "localizedDescription": "What's new\n• Face ID and Touch ID: unlock Android and sign in to apps. Turn it on under Security on Home. After the next start, set a PIN and add a fingerprint in Android's settings.\n• Clipboard: Android and this device can share copied text in both directions. Turn it on under Capabilities on Home, where you can also see how to allow pasting without iOS asking each time.\n• Device discovery: Android apps can find printers, speakers and other devices on your local network. Turn it on under Capabilities on Home.\n• Performance: apps open up to 5% faster than in 1.3. With JIT, they open up to 23% faster than in 1.3 with JIT.\n• Screen readers: with VoiceOver on, the side keys move to the bottom of the screen (except on a folding iPhone), and you can turn on Android's screen reader from VoiceOver's Actions.\n• New languages: Arabic, French, German, Korean, Polish, Portuguese (Brazil), Russian, Turkish, Ukrainian and Vietnamese.\n• Fixes and improvements:\n• Android's security patch level is now December 1, 2026\n• New Android profiles use this device's language and text-to-speech voices by default\n• On iPhone, notices, Stats and the icons on the side keys rotate with Android\n• Settings is available from the side keys in Recovery\n• ADB over network can start with Android\n• Fixed crashes in some 32-bit apps that show web pages\n• Fixed Android sometimes having no sound\n• Fewer freezes while another app prepares its graphics\n\nThanks to @H644b for the first work on the Recovery controls, to @johanntan for the first work on reaching the side keys with VoiceOver, to @reece4277 for making ADB over network start with Android and for fixing a freeze with StikDebug, and to @Tux1996 for work on Android's network.\n\nSideloading\nSee Andarium's official site for the AltStore or SideStore source, install steps and requirements. If you install by hand, the IPA is attached below.\n\nPrebuilt artifacts\n• android-6.18-arm64-4k-20261223-kcrc3-android-arm64.tar.gz: the accepted Android kernel bundle. Extract it into .build/kernel/artifacts/.\n• lineage24-mainline6.18-4k-20261224-los24-r44.tar.gz: the accepted Android system release.\n• lineage24-mainline6.18-4k-20261224-los24-r44-aot.tar.gz: the AOT artifact of that release. Extract both anywhere, then run android/lineage-24/tools/install-release.py --source <dir>/lineage24-mainline6.18-4k-20261224-los24-r44 --aot-artifact <dir>/lineage24-mainline6.18-4k-20261224-los24-r44-aot."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSCameraUsageDescription": "Andarium uses the camera only when you turn on Camera, so that apps in the virtual machine can use it.",
+          "NSFaceIDUsageDescription": "Andarium uses Face ID only when you turn on Face ID in Android, so that apps in the virtual machine can check it's you.",
+          "NSLocalNetworkUsageDescription": "Apps running in Andarium use this to connect to devices on your local network. Internet access doesn't need it.",
+          "NSLocationWhenInUseUsageDescription": "Andarium shares this device's location only when you turn on Location, so that apps in the virtual machine can use it.",
+          "NSMicrophoneUsageDescription": "Andarium records from the microphone only when you turn on Microphone, so that apps in the virtual machine can use it."
+        }
+      },
+      "version": "1.4",
+      "versionDate": "2026-12-25T17:17:42Z",
+      "size": 1288224509,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Kernarium.rel-andarium-1.4.ipa"
+    },
+    {
       "name": "Apollo",
       "bundleIdentifier": "com.christianselig.Apollo",
       "developerName": "Apollo-Reborn",
@@ -571,45 +610,6 @@
       "versionDate": "2026-12-16T03:06:50Z",
       "size": 4678509,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/iRAM-Plus.rel-1.3.2.ipa"
-    },
-    {
-      "name": "Andarium",
-      "bundleIdentifier": "com.imxieyi.andarium",
-      "developerName": "imxieyi",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.imxieyi.andarium.png",
-      "localizedDescription": "Run real Linux kernel natively on iOS",
-      "subtitle": "Run Android with real Linux kernel natively on iOS",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Kernarium.rel-andarium-1.3.ipa",
-          "size": 1274099672,
-          "version": "1.3",
-          "buildVersion": "20",
-          "date": "2026-12-15T00:13:32Z",
-          "minOSVersion": "26.0",
-          "localizedDescription": "What's new\n• Profiles: keep several Androids on one device, each with its own apps, accounts, files and snapshots. Home's Snapshots row is now Profiles. A choice applies at the next start, so Andarium asks to be closed and reopened. Home Screen icons, Shortcuts and Search open apps only in the profile they belong to.\n• Display: Resolution, Screen area and 120 Hz now sit together under Display on Home (120 Hz moves out of Performance and shows on a ProMotion iPhone or iPad only for resolutions that support it).\n• Performance: apps open up to 20% faster than in 1.2. With JIT, apps open up to 51% faster than in 1.2, and 32-bit apps run up to 91% faster.\n• Security patch: Android's security patch level is now November 1, 2026 (1.2: October 1, 2026).\n• Clipboard: send text you copy on this device to Android's clipboard with one tap.\n• Port forwarding: reach a server running in Android from this device, or from other devices if you allow it, under Settings > Developer > Port forwarding. Up to 16 TCP or UDP forwards per profile; no Local Network permission is needed.\n• Text to speech: Android can now speak with this device's voices. Choose \"iOS voices\" in Android's text-to-speech settings (it is not chosen automatically); languages this device has no voice for fall back to Android's built-in engine (eSpeak NG).\n• Apple Pencil: on iPad, Apple Pencil works in Android as a stylus, with touch, hover, pressure, tilt, squeeze as the barrel button and double tap as the eraser. Not yet tested with a physical Apple Pencil.\n• Spanish (Spain): Andarium is now also in Spanish.\n• Screen readers: Andarium follows the screen reader Android used last, not only TalkBack, and Settings switches it on and off.\n• Text messages: \"Send text message…\" accepts sender names that use the GSM 7-bit alphabet, up to 11 characters (some symbols, such as €, count as two).\n• JIT (builds with JIT only): Stats shows whether Android runs on JIT. If you turned JIT on and it is not ready, Andarium asks before it starts without JIT.\n• Fixes and improvements:\n• Fixed apps and files added just before iOS closed Andarium sometimes being lost; Android now saves changes within about two seconds, and installs and imports wait for the save to finish\n• Sound no longer restarts after a short stall\n• With JIT: if StikDebug disconnects while JIT is being prepared, Andarium no longer gets stuck, and you can turn JIT on again from Home without relaunching\n• A start that fails for lack of the Increased Memory Limit capability now says so, and \"How to fix\" is its main button\n• Setting up a virtual machine no longer overwrites a folder that already holds virtual machine data; Andarium offers Repair or Erase Virtual Machine instead\n\nThanks to @jodansi90 for the Spanish translation and to @sahib453 for the first work on switching between Android profiles.\n\nSideloading\nYou can sideload the app with AltStore or SideStore. Add this source there to get updates:\n\nhttps://raw.githubusercontent.com/imxieyi/Kernarium/main/sideload/source.json\n\nSee the Sideloading page for the steps, the requirements and the memory capabilities.\n\nPrebuilt artifacts\n• android-6.18-arm64-4k-20261213-k61867r2-android-arm64.tar.gz: the accepted Android kernel bundle. Extract it into .build/kernel/artifacts/.\n• lineage24-mainline6.18-4k-20261214-los24-r39.tar.gz: the accepted Android system release.\n• lineage24-mainline6.18-4k-20261214-los24-r39-aot.tar.gz: the AOT artifact of that release. Extract both anywhere, then run android/lineage-24/tools/install-release.py --source <dir>/lineage24-mainline6.18-4k-20261214-los24-r39 --aot-artifact <dir>/lineage24-mainline6.18-4k-20261214-los24-r39-aot."
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.developer.kernel.extended-virtual-addressing",
-          "com.apple.developer.kernel.increased-memory-limit",
-          "get-task-allow"
-        ],
-        "privacy": {
-          "NSBluetoothAlwaysUsageDescription": "Andarium uses Bluetooth only when you turn on Bluetooth LE, so that apps in the virtual machine can use it.",
-          "NSCameraUsageDescription": "Andarium uses the camera only when you turn on Camera, so that apps in the virtual machine can use it.",
-          "NSLocalNetworkUsageDescription": "Apps running in Andarium use this to connect to devices on your local network. Internet access doesn't need it.",
-          "NSLocationWhenInUseUsageDescription": "Andarium shares this device's location only when you turn on Location, so that apps in the virtual machine can use it.",
-          "NSMicrophoneUsageDescription": "Andarium records from the microphone only when you turn on Microphone, so that apps in the virtual machine can use it."
-        }
-      },
-      "version": "1.3",
-      "versionDate": "2026-12-15T00:13:32Z",
-      "size": 1274099672,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Kernarium.rel-andarium-1.3.ipa"
     },
     {
       "name": "UTM",
