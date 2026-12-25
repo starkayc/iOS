@@ -13,7 +13,7 @@
   },
   "Apollo Reborn": {
     "release_type": "stable",
-    "version": "1.15.11_4.2.1"
+    "version": "1.15.11_4.3.0"
   },
   "ARMSX2": {
     "release_type": "stable",
@@ -90,7 +90,7 @@
   },
   "MiniWatts": {
     "release_type": "stable",
-    "version": "1.7.1"
+    "version": "1.8.0"
   },
   "Musly": {
     "release_type": "stable",
@@ -143,7 +143,7 @@
   },
   "RyukSign": {
     "release_type": "stable",
-    "version": "4.5.0"
+    "version": "4.8.0"
   },
   "SceneBox": {
     "release_type": "stable",
