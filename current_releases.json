@@ -155,7 +155,7 @@
   },
   "Stremio": {
     "release_type": "stable",
-    "version": "2.1.4b29",
+    "version": "2.1.5b30",
     "asset_pattern": "iOS"
   },
   "Stremio Origin": {
@@ -176,7 +176,7 @@
   },
   "WQFiles": {
     "release_type": "stable",
-    "version": "0.9.92"
+    "version": "0.9.93"
   },
   "Wrath": {
     "release_type": "stable",
