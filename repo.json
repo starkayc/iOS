@@ -18,13 +18,13 @@
       "category": "utilities",
       "versions": [
         {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Husk.rel-3.5.ipa",
-          "size": 316417852,
-          "version": "3.5",
-          "buildVersion": "150",
-          "date": "2026-12-27T05:00:57Z",
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Husk.rel-3.5.1.ipa",
+          "size": 316418382,
+          "version": "3.5.1",
+          "buildVersion": "151",
+          "date": "2026-12-27T22:20:24Z",
           "minOSVersion": "15.5",
-          "localizedDescription": "What's new?\n\n3.5 gets built-in JIT working on iOS 27, starts Ren'Py games, and adds an experimental Android 17 you can download inside Husk. The Library also gets folders and hidden apps, and a lot of crashes and memory problems are fixed.\n\nBuilt-in JIT on iOS 27\n• Husk's built-in JIT works on iOS 27, without a second app\n• Husk keeps the JIT provider you picked when it starts Java apps\n\nAndroid 17 (experimental)\n• A full Android 17, running on the Kernarium runtime. Download its disk image in Settings -> Android 17\n• The older emulated Android is still there\n• Husk is a bigger download because the Android 17 runtime comes with it. The disk image is separate, so you only download that if you want it\n\nMore Android apps\n• Ren'Py games start\n• Unity 6 games get past a crash at launch\n• Large APKs are no longer mapped into memory as one file\n• Apps can see the other APKs you've installed in Husk\n• Ports such as GTA V get shorter Android data paths, for games that reject long ones\n• Web apps load from the address Android gives them, and web pages inside apps show and scroll properly\n• The Enter key reaches SDL games\n\nLibrary and home\n• Put apps in folders, hide apps and folders, and lock hidden apps behind Face ID\n• Husk opens on its original tabs. A SpringBoard-style home screen is optional, in Settings -> Appearance\n\nLess \"out of memory\"\n• The older emulated Android is sized to the memory your device can actually give it\n• Large Java apps use less memory while loading\n\nAlso\n• New per-app switch that waits for each frame to be shown before the next is drawn\n• Clearer messages when an app can't start without JIT\n• More stability fixes\n\nKnown Issues\n• Android 17 can't share a session with JIT. If JIT is on or still turning on, Husk asks you to close it. Open it again and Android 17 starts by itself, without JIT\n• Android 17 can hit a GPU fault after it boots, which can close Husk. We've seen this on an iPad (10th generation)\n• Without JIT, Minecraft, some Flutter apps and some LÖVE games can fail\n• Browsers (Firefox, Brave, Opera) don't run yet because they need separate helper processes\n• Husk's Java runtime still has no garbage collector, so big apps can run out of memory in long sessions (#191)\n• Touch doesn't work yet in Godot 3 games (#200)\n• Apps with anti-tamper still won't run, and neither will apps that need Google Play services or a Google account\n• Winlator containers don't run\n• The older emulated Android is still slow. Use the translation layer for games\n\nThanks\nThanks to @RedsonBr140, @rakleed, @nanomolydev, @Na-Bian, @M1p0, @xiaoxin902, @younggglcy, @RageMC, @maojhx and @ruditimmermans for their work on this release, and to everyone who sent logs and crash reports ❤️\n\nLinks\n• Website: https://itslevii.dev"
+          "localizedDescription": "What's new?\n\n3.5.1 fixes the in-app file importer on iOS 27. Picking files never called back when the sheet listed files and folders together, so APKs and other files chosen that way never arrived.\n\nFile importer on iOS 27\n• The in-app picker finishes when you pick files from a sheet that also lists folders\n• Importing APKs and other files through that picker works again on iOS 27\n\nKnown Issues\n• Android 17 can't share a session with JIT. If JIT is on or still turning on, Husk asks you to close it. Open it again and Android 17 starts by itself, without JIT\n• Android 17 can hit a GPU fault after it boots, which can close Husk. We've seen this on an iPad (10th generation)\n• Without JIT, Minecraft, some Flutter apps and some LÖVE games can fail\n• Browsers (Firefox, Brave, Opera) don't run yet because they need separate helper processes\n• Husk's Java runtime still has no garbage collector, so big apps can run out of memory in long sessions (#191)\n• Touch doesn't work yet in Godot 3 games (#200)\n• Apps with anti-tamper still won't run, and neither will apps that need Google Play services or a Google account\n• Winlator containers don't run\n• The older emulated Android is still slow. Use the translation layer for games\n\nThanks\nThanks to @RedsonBr140, @rakleed, @nanomolydev, @Na-Bian, @M1p0, @xiaoxin902, @younggglcy, @RageMC, @maojhx and @ruditimmermans for their work on this release, and to everyone who sent logs and crash reports ❤️\n\nLinks\n• Website: https://itslevii.dev"
         }
       ],
       "appPermissions": {
@@ -38,10 +38,44 @@
           "NSFaceIDUsageDescription": "Husk uses Face ID to show the apps you have hidden."
         }
       },
-      "version": "3.5",
-      "versionDate": "2026-12-27T05:00:57Z",
-      "size": 316417852,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Husk.rel-3.5.ipa"
+      "version": "3.5.1",
+      "versionDate": "2026-12-27T22:20:24Z",
+      "size": 316418382,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Husk.rel-3.5.1.ipa"
+    },
+    {
+      "name": "WQ Files",
+      "bundleIdentifier": "cz.kolbi.wqfiles",
+      "developerName": "kolbicz",
+      "iconURL": "https://starkayc.github.io/iOS/icons/cz.kolbi.wqfiles.png",
+      "localizedDescription": "File browser, app data manager and cache cleaner for iOS 26 and 27 (worse_query, no jailbreak)",
+      "subtitle": "File browser, app data manager and cache cleaner for iOS 26…",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.94.ipa",
+          "size": 4429123,
+          "version": "0.9.94",
+          "buildVersion": "163",
+          "date": "2026-12-27T15:44:10Z",
+          "minOSVersion": "15.0",
+          "localizedDescription": "Requires: iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\nhotd0g needs: no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install WQFiles-trollstore.tipa, not WQFiles.ipa. On iOS 18 and later it needs a FileProvider carrier, which WQ Files now sets up by itself. See Signing: hotd0g.\n\nWorse Query Files 0.9.94\n\nYour photo, music and ringtone folders are better protected. You can delete photos and videos through the Photos library, so no thumbnail stays behind. Videos open without controls over them, and hotd0g Local Setup is now a simple check.\n\nNew\n\n• Delete from Photos (#149): when you delete photos or videos in DCIM, you can now choose Delete from Photos. It deletes them through the Photos library, so no thumbnail stays behind.\n• iOS asks for access to your photos the first time and confirms each delete.\n• The item moves to Recently Deleted in the Photos app, and iOS removes its file about 30 days later.\n• With iCloud Photos, it is deleted on all your devices.\n\nImproved\n\n• Photo and music folders (#147): WQ Files no longer deletes any folder inside DCIM, PhotoData or iTunes_Control in /private/var/mobile/Media, such as 100APPLE or Ringtones. Before, only these three folders themselves were protected. Purchases, Recordings and Books can't be deleted as a whole either. This also applies to shortcuts. You can still delete single files.\n• Opening Media (#147): with Automatic, WQ Files now tries hotd0g first for /private/var/mobile/Media. Unlike worse_query, it doesn't need a temporary link to the folder.\n• Cleaning in the Log (#147): the Log now names each app or folder the Cache Cleaner cleaned, and how much was freed. Clean All App Caches in Shortcuts logs each app it freed space from.\n• Videos open without controls (#144): tap once to show them. Swipe down to close the video.\n• Check hotd0g (#151): this replaces hotd0g Local Setup in Settings → Troubleshooting. It tests whether hotd0g can open the app folders, and asks you for a folder only if WQ Files couldn't set it up by itself.\n\nFixed\n\n• \"No access\" on files you can unlock (#152): some apps take away the read permission of their own files. WQ Files said that no app without root could open them. It now tells you which permissions to set.\n\nCredit\n\nBionicblood reported the video controls (#144) and the leftover thumbnails (#149). free-as-bird reported the problems with Local Setup (#151) and the wrong message (#152). zouyelin's report (#147) led to the stronger protection of photos and ringtones.\n\nSandbox escapes: worse_query by forcequit (@forcequitOS) and hotd0g by lost (@lost_fnm), both GPL-3.0-or-later."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Wi-Fi Sharing lets browsers on your network open the folder you share.",
+          "NSPhotoLibraryUsageDescription": "WQ Files needs this to delete photos and videos from Photos when you choose Delete from Photos."
+        }
+      },
+      "version": "0.9.94",
+      "versionDate": "2026-12-27T15:44:10Z",
+      "size": 4429123,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.94.ipa"
     },
     {
       "name": "OpenParsec",
@@ -99,39 +133,6 @@
       "versionDate": "2026-12-25T22:26:39Z",
       "size": 91333907,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Stremio.rel-2.1.5b30.ipa"
-    },
-    {
-      "name": "WQ Files",
-      "bundleIdentifier": "cz.kolbi.wqfiles",
-      "developerName": "kolbicz",
-      "iconURL": "https://starkayc.github.io/iOS/icons/cz.kolbi.wqfiles.png",
-      "localizedDescription": "File browser, app data manager and cache cleaner for iOS 26 and 27 (worse_query, no jailbreak)",
-      "subtitle": "File browser, app data manager and cache cleaner for iOS 26…",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.93.ipa",
-          "size": 4409193,
-          "version": "0.9.93",
-          "buildVersion": "162",
-          "date": "2026-12-25T22:20:46Z",
-          "minOSVersion": "15.0",
-          "localizedDescription": "Requires: iOS 15.0 or later (Shortcuts actions: iOS 16). iOS 26 and iOS 27 up to 27.3 beta 1 use worse_query when the signature has an App Group, and hotd0g otherwise; iOS 15 to 18 and iOS 27.3 beta 2+ use hotd0g.\nhotd0g needs: no special entitlement, but the signature must have an application-identifier (needed at least on iOS 16 and 17): with TrollStore or TrollStore Lite, install WQFiles-trollstore.tipa, not WQFiles.ipa. On iOS 18 and later it needs a FileProvider carrier, which WQ Files now sets up by itself. See Signing: hotd0g.\n\nWorse Query Files 0.9.93\n\nhotd0g no longer depends on finding a suitable folder on your device, so you shouldn't have to choose one in Local Setup any more. On iOS 26, WQ Files recognizes almost all app extensions. Full-screen pictures no longer have a ✕ over them. The text editor has line numbers, and you can create new files.\n\nNew\n\n• Line numbers (#148): the text editor shows the number of each line on the left, also for plists opened as text. A long line that wraps has one number. The numbers aren't part of the text, so they are never copied or saved.\n• New File (#148): a folder's ••• menu now has New File next to New Folder. It creates an empty file with the name you type; tap the file to write in it. An existing file is never replaced.\n\nImproved\n\n• hotd0g without choosing a folder: on iOS 18 and later, hotd0g needs a so-called carrier. On iOS 15, 16 and 17 it works without one, and on iOS 26 and iOS 27 up to 27.3 beta 1 worse_query usually does the work, so hotd0g is rarely needed there. WQ Files already looked for one in its own Documents folder and in iCloud Drive. If neither works, it now makes a placeholder itself.\n• Tested on iOS 15.8.8, 16.4, 17.3.1, 18.5, 26.7.1, 27.2.1 and 27.3.1.\n• The placeholder is used only if it really opens the app folders. Otherwise you can still choose a folder in Settings → Troubleshooting → hotd0g Local Setup.\n• If hotd0g already worked for you, nothing changes.\n• Nothing covers a picture (#144): the ✕ on full-screen pictures is gone. Close a picture by swiping from the left edge, or tap once and use the back arrow. If it isn't zoomed, you can also pull it down. With VoiceOver on, the ✕ stays.\n• Rename is on the left swipe (#145): swiping a file or folder left now shows Delete and Rename. Swiping right no longer shows Rename, so on iOS 26 and later it goes back to the previous folder, wherever you swipe.\n• Protected photo and music folders: DCIM, PhotoData and iTunes_Control in /private/var/mobile/Media hold your photos, videos, synced music and ringtones. WQ Files no longer deletes, moves or renames these folders. You can still delete what's inside, but WQ Files warns you first.\n\nFixed\n\n• Leaving a zoomed picture: swiping from the left edge now goes back there too. Before, it only moved the picture.\n• App extensions on iOS 26: WQ Files now reads a second kind of entry in the iOS app database, so it knows which extension a folder belongs to in more cases. On an iPhone with iOS 26.7.1, it matched 1,471 of 1,472 app and extension folders, up from 1,162 of 1,470.\n\nCredit\n\nThe placeholder follows the way Facet and GestaltX by huami1314 (GPL-3.0) use hotd0g. DoingDog's pull request (#142) prompted this change. Bionicblood suggested removing the ✕ from pictures (#144), and JackyVV moving Rename (#145). Seven17-s suggested line numbers and New File (#148).\n\nSandbox escapes: worse_query by forcequit (@forcequitOS) and hotd0g by lost (@lost_fnm), both GPL-3.0-or-later."
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.security.application-groups"
-        ],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "Wi-Fi Sharing lets browsers on your network open the folder you share."
-        }
-      },
-      "version": "0.9.93",
-      "versionDate": "2026-12-25T22:20:46Z",
-      "size": 4409193,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/WQFiles.rel-0.9.93.ipa"
     },
     {
       "name": "Andarium",

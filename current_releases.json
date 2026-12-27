@@ -57,7 +57,7 @@
   },
   "Husk": {
     "release_type": "stable",
-    "version": "3.5"
+    "version": "3.5.1"
   },
   "iRAM Plus": {
     "release_type": "stable",
@@ -176,7 +176,7 @@
   },
   "WQFiles": {
     "release_type": "stable",
-    "version": "0.9.93"
+    "version": "0.9.94"
   },
   "Wrath": {
     "release_type": "stable",
