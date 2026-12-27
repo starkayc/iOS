@@ -57,7 +57,7 @@
   },
   "Husk": {
     "release_type": "stable",
-    "version": "3.4"
+    "version": "3.5"
   },
   "iRAM Plus": {
     "release_type": "stable",
@@ -115,7 +115,7 @@
   },
   "OpenParsec": {
     "release_type": "stable",
-    "version": "2.0.0"
+    "version": "2.1.0"
   },
   "Osu": {
     "release_type": "any",

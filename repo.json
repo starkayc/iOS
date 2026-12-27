@@ -8,6 +8,73 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "Husk",
+      "bundleIdentifier": "com.husk.app",
+      "developerName": "Leviidev",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.husk.app.png",
+      "localizedDescription": "Run Android on iOS. Natively or Emulated.",
+      "subtitle": "Run Android on iOS. Natively or Emulated",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Husk.rel-3.5.ipa",
+          "size": 316417852,
+          "version": "3.5",
+          "buildVersion": "150",
+          "date": "2026-12-27T05:00:57Z",
+          "minOSVersion": "15.5",
+          "localizedDescription": "What's new?\n\n3.5 gets built-in JIT working on iOS 27, starts Ren'Py games, and adds an experimental Android 17 you can download inside Husk. The Library also gets folders and hidden apps, and a lot of crashes and memory problems are fixed.\n\nBuilt-in JIT on iOS 27\n• Husk's built-in JIT works on iOS 27, without a second app\n• Husk keeps the JIT provider you picked when it starts Java apps\n\nAndroid 17 (experimental)\n• A full Android 17, running on the Kernarium runtime. Download its disk image in Settings -> Android 17\n• The older emulated Android is still there\n• Husk is a bigger download because the Android 17 runtime comes with it. The disk image is separate, so you only download that if you want it\n\nMore Android apps\n• Ren'Py games start\n• Unity 6 games get past a crash at launch\n• Large APKs are no longer mapped into memory as one file\n• Apps can see the other APKs you've installed in Husk\n• Ports such as GTA V get shorter Android data paths, for games that reject long ones\n• Web apps load from the address Android gives them, and web pages inside apps show and scroll properly\n• The Enter key reaches SDL games\n\nLibrary and home\n• Put apps in folders, hide apps and folders, and lock hidden apps behind Face ID\n• Husk opens on its original tabs. A SpringBoard-style home screen is optional, in Settings -> Appearance\n\nLess \"out of memory\"\n• The older emulated Android is sized to the memory your device can actually give it\n• Large Java apps use less memory while loading\n\nAlso\n• New per-app switch that waits for each frame to be shown before the next is drawn\n• Clearer messages when an app can't start without JIT\n• More stability fixes\n\nKnown Issues\n• Android 17 can't share a session with JIT. If JIT is on or still turning on, Husk asks you to close it. Open it again and Android 17 starts by itself, without JIT\n• Android 17 can hit a GPU fault after it boots, which can close Husk. We've seen this on an iPad (10th generation)\n• Without JIT, Minecraft, some Flutter apps and some LÖVE games can fail\n• Browsers (Firefox, Brave, Opera) don't run yet because they need separate helper processes\n• Husk's Java runtime still has no garbage collector, so big apps can run out of memory in long sessions (#191)\n• Touch doesn't work yet in Godot 3 games (#200)\n• Apps with anti-tamper still won't run, and neither will apps that need Google Play services or a Google account\n• Winlator containers don't run\n• The older emulated Android is still slow. Use the translation layer for games\n\nThanks\nThanks to @RedsonBr140, @rakleed, @nanomolydev, @Na-Bian, @M1p0, @xiaoxin902, @younggglcy, @RageMC, @maojhx and @ruditimmermans for their work on this release, and to everyone who sent logs and crash reports ❤️\n\nLinks\n• Website: https://itslevii.dev"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.kernel.increased-memory-limit",
+          "dynamic-codesigning",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Husk uses the local network to pair with this iPhone for JIT, without a computer.",
+          "NSFaceIDUsageDescription": "Husk uses Face ID to show the apps you have hidden."
+        }
+      },
+      "version": "3.5",
+      "versionDate": "2026-12-27T05:00:57Z",
+      "size": 316417852,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Husk.rel-3.5.ipa"
+    },
+    {
+      "name": "OpenParsec",
+      "bundleIdentifier": "com.aigch.OpenParsec",
+      "developerName": "hugeBlack",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.aigch.OpenParsec.png",
+      "localizedDescription": "An open-source Parsec client for iOS/iPadOS. This repo implements mouse & keyboard & touch screen support.",
+      "subtitle": "An open-source Parsec client for iOS/iPadOS. This repo…",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/OpenParsec.rel-2.1.0.ipa",
+          "size": 2015703,
+          "version": "2.1.0",
+          "buildVersion": "347",
+          "date": "2026-12-26T23:17:12Z",
+          "minOSVersion": "15.0",
+          "localizedDescription": "knock knock\nwho's there?\n1k stars\n1k stars who?\n1k stars who's counting, WE'RE ALMOST THERE!!!\n\nWelcome to OpenParsec v2.1.0!\n\nThis is everything that's been on the nightly since 2.0.0 in november.\n\nWe now have background audio, clipboard sync, controller sticks on Windows hosts, partial iPhone Duo support, and a lot of cursor, keyboard and connection fixes.\n\nBefore you update:\n• iOS 15 or later is now required as our build environment runs on Xcode 27.3 to support iPhone Duo. if you're on iOS 14, stay on 2.0.0\n• controllers send their input a new way. if yours stops working, try settings > controller > Legacy Gamepad Input and tell us in #136\n• known issue same as 2.0.0, if the app freezes on Reconnecting, force quit and open it again\n\nstreaming\n• background audio setting, off by default, only the video pauses (#173)\n• picture setting: fit, fill or stretch (#174)\n• frame rate setting goes to the host too, 60 unless you change it (#158)\n• falls back to OpenGL when Metal can't draw the stream (#175)\n• Metal renderer rework (#155, #157)\n• picture refits when the window is resized while zoomed in, thanks @alessandrococciolo (#153)\n\ninput\n• controller sticks work on Windows hosts, thanks @k4lii (#171)\n• sync clipboard text with the host, off by default, thanks @alantangok (#135)\n• taps no longer get lost on Windows hosts (#154)\n• cursor catches up when a mouse on the host moves it, thanks @thtltntdmrhttn (#142)\n• cursor snaps to the screen edge for hot corners and window snapping, and clicks at the very edge go through (#174, #179)\n• tap to drag setting, and cursor momentum can be turned off, thanks @koboshchan (#152)\n• hardware keyboard settings: Windows Korean, and caps lock as esc / fn, thanks @zeberity123 (#102, #162)\n• keyboard closes when the stream drops or reconnects (#178)\n• ctrl, alt and shift on the key bar let go when the keyboard closes (#164)\n\napp\n• fills the open screen on iPhone Duo, host list scrolls from anywhere, thanks @nVitius (#184)\n• connecting no longer waits forever, and a failed connect says what to check on your network, thanks @bradmb (#124)\n• share the connection log from settings > developer (#165)\n• host list stays up after a stream instead of loading again from empty (#165)\n\nThanks to everyone who tested nightlies and sent logs, Merry Christmas!\n\nGenerated by GitHub\n\nWhat's Changed\n• Sync clipboard text with the host by @alantangok in https://github.com/NearFrame/OpenParsec/pull/135\n• Follow the host cursor on cursor events by @thtltntdmrhttn in https://github.com/NearFrame/OpenParsec/pull/142\n• Improve Local Network diagnostics, bounded retries, and log privacy by @bradmb in https://github.com/NearFrame/OpenParsec/pull/124\n• Cursor momentum and tap to drag config by @SandiyosDev in https://github.com/NearFrame/OpenParsec/pull/152\n• stream viewport resize by @SandiyosDev in https://github.com/NearFrame/OpenParsec/pull/153\n• fix #148 clicks drop from windows by @SandiyosDev in https://github.com/NearFrame/OpenParsec/pull/154\n• metal present only new frames by @SandiyosDev in https://github.com/NearFrame/OpenParsec/pull/155\n• metal render stats by @SandiyosDev in https://github.com/NearFrame/OpenParsec/pull/156\n• Metal render thread by @SandiyosDev in https://github.com/NearFrame/OpenParsec/pull/157\n• Host fps by @SandiyosDev in https://github.com/NearFrame/OpenParsec/pull/158\n• esc key text by @SandiyosDev in https://github.com/NearFrame/OpenParsec/pull/159\n• opq stream menu by @SandiyosDev in https://github.com/NearFrame/OpenParsec/pull/160\n• Alert tint by @SandiyosDev in https://github.com/NearFrame/OpenParsec/pull/161\n• log and settings prep by @SandiyosDev in https://github.com/NearFrame/OpenParsec/pull/163\n• kb and mouse fix by @SandiyosDev in https://github.com/NearFrame/OpenParsec/pull/164\n• Connect log share by @SandiyosDev in https://github.com/NearFrame/OpenParsec/pull/165\n• Small UI by @SandiyosDev in https://github.com/NearFrame/OpenParsec/pull/166…"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "OpenParsec connects directly to your computers on Wi-Fi to stream their desktop, audio, and controls."
+        }
+      },
+      "version": "2.1.0",
+      "versionDate": "2026-12-26T23:17:12Z",
+      "size": 2015703,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/OpenParsec.rel-2.1.0.ipa"
+    },
+    {
       "name": "Stremio",
       "bundleIdentifier": "com.stremio.pal",
       "developerName": "gorlev",
@@ -1175,32 +1242,6 @@
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Ketamine.rel-1.2.1.ipa"
     },
     {
-      "name": "OpenParsec",
-      "bundleIdentifier": "com.aigch.OpenParsec",
-      "developerName": "hugeBlack",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.aigch.OpenParsec.png",
-      "localizedDescription": "An open-source Parsec client for iOS/iPadOS. This repo implements mouse & keyboard & touch screen support.",
-      "subtitle": "An open-source Parsec client for iOS/iPadOS. This repo…",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/OpenParsec.rel-2.0.0.ipa",
-          "size": 4445097,
-          "version": "2.0.0",
-          "buildVersion": "262",
-          "date": "2026-11-13T07:02:53Z",
-          "minOSVersion": "14.0",
-          "localizedDescription": "Welcome to OpenParsec v2.0.0!\n\nThis is the release promised back in 1.4.0, with everything that's been on the nightly since october.\n\nWe now have a Metal renderer, streams that hold and reconnect by themselves, new connecting screens,reworked settings, and other control-related improvements.\n\nBefore you update:\n• auto reconnect is now switched on by default, see settings > developer for additional settings\n• everyone is now on the new Metal renderer. OpenGL is remains optional as a fallback\\\n• this is the last release for ios 14. it runs with some rough edges but remains functional. Future releases will be pinned, and we plan to require ios 15 starting from the next release. A seperate branch for iOS 14 will be created for backporting fixes as maintainer time allows\n\nstreaming\n• metal renderer, now the default (#118)\n• 120hz on ProMotion iphones (#118)\n• the stream stays connected in the background for as long as ios allows, and reconnects when you're back (#138)\n• the last frame stays up when the stream drops (#138)\n• auto reconnect waits for the network to come back, and reconnects right away on a wifi/cellular switch (#138)\n• resolution, bitrate and constant frame rate survive a reconnect (#119)\n\ninput\n• smoother trackpad scrolling, thanks @alantangok (#97)\n• reverse scrolling works for trackpad and mouse, thanks @MoustacheOff (#116)\n• menu edge swipe setting, thanks @alantangok (#100)\n• left edge swipe brings back a hidden menu button (#120)\n• show menu button off no longer hides the keyboard button (#120)\n• mouse side buttons (#120)\n• drag handle in direct mode when the keyboard covers the picture, three finger tap hides the keyboard (#120)\n• the next controller takes over when the active one disconnects (#120)\n\napp\n• settings rework, and settings open from the stream menu (#119, #129)\n• bitrate, constant frame rate and pinch to zoom are settings that carry over between streams (#119)\n• touch mode in the stream menu (#129)\n• connecting and reconnect screens match and show a live connection log (#130)\n• says right away when there's no network, retries once if the host doesn't answer (#117)\n• last host card stays after a disconnect, reconnect from the app icon (#117)\n• host list refresh no longer blocks the screen, long press a host to copy its name (#113)\n• new readme, contributing guide and issue templates (#139)\n\nThanks to everyone for making bug reports on nightly builds, and thank you for your support!\n\nGenerated by GitHub\n\nWhat's Changed\n• host list UX by @SandiyosDev in https://github.com/hugeBlack/OpenParsec/pull/113\n• Preserve fractional GCMouse scroll deltas by @alantangok in https://github.com/hugeBlack/OpenParsec/pull/97\n• Add opt-in iPad menu edge swipe by @alantangok in https://github.com/hugeBlack/OpenParsec/pull/100\n• last host reconnect optimization  by @SandiyosDev in https://github.com/hugeBlack/OpenParsec/pull/117\n• METAL RENDERER!!! by @SandiyosDev in https://github.com/hugeBlack/OpenParsec/pull/118\n• settings rework by @SandiyosDev in https://github.com/hugeBlack/OpenParsec/pull/119\n• input and keyboard fixes by @SandiyosDev in https://github.com/hugeBlack/OpenParsec/pull/120\n• token on altstore release fetch by @SandiyosDev in https://github.com/hugeBlack/OpenParsec/pull/127\n• Stream guards by @SandiyosDev in https://github.com/hugeBlack/OpenParsec/pull/128\n• Stream menu by @SandiyosDev in https://github.com/hugeBlack/OpenParsec/pull/129\n• Connect screens by @SandiyosDev in https://github.com/hugeBlack/OpenParsec/pull/130\n• fix: honor Reverse Scroll Direction for trackpad/mouse scrolling by @MoustacheOff in https://github.com/hugeBlack/OpenParsec/pull/116\n• Stream resume by @SandiyosDev in https://github.com/hugeBlack/OpenParsec/pull/138\n• prep 2.0 release by @SandiyosDev in https://github.com/hugeBlack/OpenParsec/pull/139\n\nNew Contributors\n• @alantangok made their first contribution in https://github.com/hugeBlack/OpenParsec/pull/97…"
-        }
-      ],
-      "appPermissions": {},
-      "version": "2.0.0",
-      "versionDate": "2026-11-13T07:02:53Z",
-      "size": 4445097,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/OpenParsec.rel-2.0.0.ipa"
-    },
-    {
       "name": "DolphiniOS",
       "bundleIdentifier": "me.oatmealdome.DolphiniOS-njb-patreon-beta",
       "developerName": "OatmealDome",
@@ -1326,42 +1367,6 @@
       "versionDate": "2026-09-14T23:13:23Z",
       "size": 1175175,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Fathom.rel-1.0.0.ipa"
-    },
-    {
-      "name": "Husk",
-      "bundleIdentifier": "com.husk.app",
-      "developerName": "Leviidev",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.husk.app.png",
-      "localizedDescription": "Run Android on iOS. Natively or Emulated.",
-      "subtitle": "Run Android on iOS. Natively or Emulated",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Husk.rel-3.4.ipa",
-          "size": 142303569,
-          "version": "3.4",
-          "buildVersion": "149",
-          "date": "2026-11-05T03:33:53Z",
-          "minOSVersion": "15.5",
-          "localizedDescription": "What's new?\n\n3.4 is a compatibility release. About 97% of the 472 F-Droid apps we test now run, up from 85%. On the 169 Play Store apps we test, about 90% run, not counting apps with anti-tamper or fraud protection, which Husk doesn't try to bypass. All of these numbers are from testing on a Mac.\n\nMore Android apps\n• Microsoft Word opens (Excel and PowerPoint share its libraries)\n• Slack, Gmail, Teams, Deezer, Flipboard and Picsart get past the crashes that stopped them\n• More engines and frameworks start: React Native's new architecture, Qt 6 / QML, and apps using JavaScriptCore\n• libGDX and other OpenGL apps draw again (3.3 broke these)\n• Apps that keep secrets in Android's secure key store work better\n• Apps with big bundled databases open\n• UPnP and network discovery apps can start\n• Apps that declare their launch screen in a split APK can start\n\nLooks better\n• Rounded buttons are proper pills instead of ellipses\n• Toolbars, window backgrounds and more color formats behave like they do on a phone\n\nLess \"out of memory\"\n• Fewer OutOfMemoryError: pthread_create crashes on installs without extended address space\n• Unity games use less address space on sideloaded installs, and keep their frame rate up\n• New in Settings -> Performance: see whether Increased Memory Limit and Extended Address Space are on for your install\n\nAlso\n• Japanese, thanks to @Yuki-1018\n• Fixed Husk crashing when importing a .p12, or at launch with one saved on iOS 27 (#220)\n• The Remove and Uninstall dialogs open next to their buttons on iPad (#218)\n• Winlator's Settings page no longer crashes\n• Husk builds with Xcode 27 and the iOS 27 SDK\n\nKnown Issues\n• Without JIT, Minecraft, some Flutter apps and some LÖVE games can fail. Use StikJIT for those for now\n• Browsers (Firefox, Brave, Opera) don't run yet because they need separate helper processes\n• Husk's Java runtime still has no garbage collector, so big apps can run out of memory in long sessions (#191)\n• Touch doesn't work yet in Godot 3 games (#200)\n• Apps with anti-tamper still won't run, and neither will apps that need Google Play services or a Google account\n• Winlator containers don't run\n• Full Android is still slow. Use the translation layer for games\n\nThanks\nThanks to @BartolomeoRusso9, @Dey410 and @Yuki-1018 for their pull requests, and to everyone who sent logs. Crash reports are what made this release possible ❤️\n\nLinks\n• Website: https://itslevii.dev"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.developer.kernel.extended-virtual-addressing",
-          "com.apple.developer.kernel.increased-memory-limit",
-          "dynamic-codesigning",
-          "get-task-allow"
-        ],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "Husk uses the local network to pair with this iPhone for JIT, without a computer."
-        }
-      },
-      "version": "3.4",
-      "versionDate": "2026-11-05T03:33:53Z",
-      "size": 142303569,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Husk.rel-3.4.ipa"
     },
     {
       "name": "PSX3IOS",
