@@ -107,7 +107,7 @@
   },
   "Nuvio Enhanced": {
     "release_type": "stable",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "Opaline": {
     "release_type": "stable",
@@ -172,7 +172,7 @@
   },
   "Vesper": {
     "release_type": "stable",
-    "version": "0.7"
+    "version": "0.8"
   },
   "WQFiles": {
     "release_type": "stable",
@@ -180,6 +180,6 @@
   },
   "Wrath": {
     "release_type": "stable",
-    "version": "0.1.6"
+    "version": "0.1.7"
   }
 }

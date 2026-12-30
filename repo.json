@@ -8,6 +8,104 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "Nuvio Enhanced",
+      "bundleIdentifier": "com.nuvio.enhancedmedia",
+      "developerName": "luqmanfadlli",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.nuvio.enhancedmedia.png",
+      "localizedDescription": "Unofficial Nuvio Mobile repository to build Nuvio with experimental features, improvements, and bug fixes not yet availabe in the official repository.",
+      "subtitle": "Unofficial Nuvio Mobile repository to build Nuvio with…",
+      "tintColor": "3c94fc",
+      "category": "entertainment",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Nuvio-Enhanced.rel-1.1.0.ipa",
+          "size": 101586680,
+          "version": "1.1.0",
+          "buildVersion": "172",
+          "date": "2026-12-30T13:34:24Z",
+          "minOSVersion": "16.1",
+          "localizedDescription": "Nuvio Enhanced 1.1.0\n\nThe second stable release. It brings together everything from 13 betas since 1.0.0, plus the latest changes from upstream Nuvio Mobile. Thank you to everyone who tested, reported bugs and contributed.\n\nWhat's new\n\n• SportsHub: live scores, stats, standings and replays from over 100 competitions, with sources from your sports addons and playlists in one place.\n• Smart Streams: sort and filter results from all addons in one list, and play the best match for your device with one tap.\n• Smart Downloads: download whole seasons, fetch the next episode automatically and clean up watched ones.\n• Cloud library: your debrid and WebDAV files as posters, with sorting, filters and title matching.\n• Live TV: channels grouped by category, a new design, and support for ClearKey and Widevine channels (Widevine on Android only).\n• Player: sleep timer, customizable buttons, stronger night mode options, faster seek previews on iOS, and Anime4K on iOS.\n• Personalization: your own app font, pinned home rows and a launch animation that matches your app icon.\n• In-app updates on iOS: download new versions inside the app and hand them to your sideloading app.\n\nImprovements\n\n• Faster startup and lower memory use, especially on iPhone.\n• More reliable playback, downloads, subtitles and watch progress.\n• Many fixes across the app.\n\nFrom upstream\n\n• Plex and Silo media servers\n• Built-in Usenet sources\n• Release calendar\n• Library statuses\n• Simkl rewatch tracking and a rebuilt Trakt sync\n• Offline torrent downloads\n• Better automatic subtitle sync\n• New and updated translations\n\nGood to know\n\n• Discord Rich Presence has been removed, because it relied on your full Discord account token. The saved login is deleted from your device when you first open this version.\n• A SportsHub tab may appear even without a playlist. You can hide it in Settings → Integrations → Live TV.\n• On Android, choose Stable or Beta in Settings → About → Update channel. If you are on a beta build, you stay on Beta until you switch.\n\nThanks\n\nTo @lalith14, @Azarm0, @robertontheair, @Scyte687, @peacefulnessisme, @SanpuiRonak, @Sam3110xavier and @raymondlo88 for their contributions to this fork, and to @tapframe and all upstream contributors. SportsHub is based on ideas and code from Nuvio + IPTV Mobile by homelessbrian (GPL-3.0).\n\nFull changelog: https://github.com/luqmanfadlli/NuvioMobile-Enhanced/compare/1.0.0...1.1.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSFaceIDUsageDescription": "Use biometric authentication to unlock your primary Nuvio profile.",
+          "NSLocalNetworkUsageDescription": "Nuvio connects to media servers on your local network."
+        }
+      },
+      "version": "1.1.0",
+      "versionDate": "2026-12-30T13:34:24Z",
+      "size": 101586680,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Nuvio-Enhanced.rel-1.1.0.ipa"
+    },
+    {
+      "name": "Vesper",
+      "bundleIdentifier": "app.vesper",
+      "developerName": "DjangoCustard225",
+      "iconURL": "https://starkayc.github.io/iOS/icons/app.vesper.png",
+      "localizedDescription": "Native iOS content hub.",
+      "subtitle": "Native iOS content hub",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Vesper.rel-0.8.ipa",
+          "size": 18578313,
+          "version": "0.8",
+          "buildVersion": "116",
+          "date": "2026-12-30T16:24:39Z",
+          "minOSVersion": "27.0",
+          "localizedDescription": "New\n• Info, cast and related titles in the player.\n• A Next Episode button near the end of an episode.\n• Remember Release Group picks the same release group for the next episode.\n• Streaming Cache lets you choose how much of a video loads ahead. It clears when you stop watching.\n• Downloads can keep going when your iPhone or iPad is locked.\n\nImproved\n• Scrolling is much smoother throughout the app.\n• Title, genre, cast and Downloads pages have a cleaner design.\n• Layouts make better use of the iPad screen.\n• Opening and closing videos, and moving between episodes, is smoother.\n• Resuming, watch history, and Trakt and SIMKL sync are more reliable.\n\nChanged\n• Ratings are now in the Information section of each title."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Vesper connects to add-ons and video sources on your local network."
+        }
+      },
+      "version": "0.8",
+      "versionDate": "2026-12-30T16:24:39Z",
+      "size": 18578313,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Vesper.rel-0.8.ipa"
+    },
+    {
+      "name": "Wrath",
+      "bundleIdentifier": "app.wrath.downloader",
+      "developerName": "DjangoCustard225",
+      "iconURL": "https://starkayc.github.io/iOS/icons/app.wrath.downloader.png",
+      "localizedDescription": "Native iOS media downloader",
+      "subtitle": "",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Wrath.rel-0.1.7.ipa",
+          "size": 27590482,
+          "version": "0.1.7",
+          "buildVersion": "118",
+          "date": "2026-12-30T17:32:47Z",
+          "minOSVersion": "17.0",
+          "localizedDescription": "What's new\n\n• Download playlists and channels, and choose which videos\n• Save audio as MP3, FLAC or WAV\n• Posts save their videos along with their photos\n• Built-in photo viewer and player\n• Sign in to any website, or import its cookies\n• Choose the save folder, and add downloads to Photos automatically\n• Faster streamed downloads and more accurate sizes\n• iPad layout, and a native iOS 17 look\n• Fixed a crash when retrying a download\n\nChoose ios17+ for iOS 17 to 25 or ios26+ for iOS 26 and later. Both IPAs are unsigned and require sideloading."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSFaceIDUsageDescription": "Use Face ID to unlock Wrath and verify your identity when resetting your app PIN.",
+          "NSLocalNetworkUsageDescription": "Download media from links on your local network.",
+          "NSPhotoLibraryAddUsageDescription": "Wrath adds the videos and photos you download to your photo library when you ask it to."
+        }
+      },
+      "version": "0.1.7",
+      "versionDate": "2026-12-30T17:32:47Z",
+      "size": 27590482,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Wrath.rel-0.1.7.ipa"
+    },
+    {
       "name": "MiniWatts",
       "bundleIdentifier": "org.zhaohe.MiniWatts",
       "developerName": "ResistanceTo",
@@ -349,72 +447,6 @@
       "versionDate": "2026-12-23T12:11:42Z",
       "size": 269844589,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1223.1-lazer.ipa"
-    },
-    {
-      "name": "Vesper",
-      "bundleIdentifier": "app.vesper",
-      "developerName": "DjangoCustard225",
-      "iconURL": "https://starkayc.github.io/iOS/icons/app.vesper.png",
-      "localizedDescription": "Native iOS content hub.",
-      "subtitle": "Native iOS content hub",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Vesper.rel-0.7.ipa",
-          "size": 18092871,
-          "version": "0.7",
-          "buildVersion": "83",
-          "date": "2026-12-23T15:46:44Z",
-          "minOSVersion": "27.0",
-          "localizedDescription": "New\n• No TMDB key needed. One is now built in, and you can still use your own.\n• Search has its own page, with trending titles and genres to browse.\n• Set your preferred audio and subtitle languages.\n• Resuming a video uses the same source as last time.\n• Picture in picture and volume controls in the player. Tap the middle of the screen to pause.\n\nImproved\n• Settings, setup and downloads are simpler and easier to use.\n• Returning to the app, downloads, and Trakt and SIMKL sync are more reliable.\n\nChanged\n• fanart.tv has been removed. Posters now come from TMDB.\n• The AirPlay button has been removed from the player. Use Control Center instead."
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "com.apple.security.application-groups"
-        ],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "Vesper connects to add-ons and video sources on your local network."
-        }
-      },
-      "version": "0.7",
-      "versionDate": "2026-12-23T15:46:44Z",
-      "size": 18092871,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Vesper.rel-0.7.ipa"
-    },
-    {
-      "name": "Wrath",
-      "bundleIdentifier": "app.wrath.downloader",
-      "developerName": "DjangoCustard225",
-      "iconURL": "https://starkayc.github.io/iOS/icons/app.wrath.downloader.png",
-      "localizedDescription": "Native iOS media downloader",
-      "subtitle": "",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Wrath.rel-0.1.6.ipa",
-          "size": 25367619,
-          "version": "0.1.6",
-          "buildVersion": "94",
-          "date": "2026-12-23T14:50:09Z",
-          "minOSVersion": "17.0",
-          "localizedDescription": "What's new\n\n• Parallel downloading, an option for faster YouTube downloads\n• Background downloads can stay alive with silent audio or Picture in Picture\n• Richer Live Activity\n• Downloads survive network drops, and Retry continues where they stopped\n• Fewer HTTP 403 errors\n• Simpler download options, with the estimated size\n• Instagram links that need an account now open the right sign-in page\n\nChoose ios17+ for compatibility or ios26+ for Liquid Glass. Both IPAs are unsigned and require sideloading."
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {
-          "NSFaceIDUsageDescription": "Use Face ID to unlock Wrath and verify your identity when resetting your app PIN.",
-          "NSLocalNetworkUsageDescription": "Download media from links on your local network.",
-          "NSPhotoLibraryAddUsageDescription": "Save photos or videos to your photo library when you choose Save from the share sheet."
-        }
-      },
-      "version": "0.1.6",
-      "versionDate": "2026-12-23T14:50:09Z",
-      "size": 25367619,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Wrath.rel-0.1.6.ipa"
     },
     {
       "name": "RewindBox",
@@ -1188,38 +1220,6 @@
       "versionDate": "2026-11-17T09:01:54Z",
       "size": 28504713,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Doer.rel-1.8.8.1.ipa"
-    },
-    {
-      "name": "Nuvio Enhanced",
-      "bundleIdentifier": "com.nuvio.enhancedmedia",
-      "developerName": "luqmanfadlli",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.nuvio.enhancedmedia.png",
-      "localizedDescription": "Unofficial Nuvio Mobile repository to build Nuvio with experimental features, improvements, and bug fixes not yet availabe in the official repository.",
-      "subtitle": "Unofficial Nuvio Mobile repository to build Nuvio with…",
-      "tintColor": "3c94fc",
-      "category": "entertainment",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Nuvio-Enhanced.rel-1.0.0.ipa",
-          "size": 75485382,
-          "version": "1.0.0",
-          "buildVersion": "157",
-          "date": "2026-11-16T06:50:50Z",
-          "minOSVersion": "16.1",
-          "localizedDescription": "Nuvio Enhanced 1.0.0\n\nThank you to everyone who has contributed to the project, tested the betas, and supported us along the way.\n\nThis is the first stable release. It has additional features and fixes from 0.6.13-beta:\n• feat(player): use the chosen More Like This source for end-of-movie picks @luqmanfadlli\n• fix(details): fall back to TMDB when Simkl has no related titles @luqmanfadlli\n• fix(simkl): look up More Like This titles through the Simkl API client @luqmanfadlli\n• fix(ios): render mpv at the screen's backing scale (#383) @luqmanfadlli\n• fix(streams): blend episode header artwork smoothly into background (#388) @chrisk325\n\nNote\nOn Android, choose Stable in Settings → About → Update channel for fewer updates and a more stable build. Choose Beta for frequent updates, with possible breaking changes. If you were already on a beta build, you stay on Beta until you switch."
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {
-          "NSFaceIDUsageDescription": "Use biometric authentication to unlock your primary Nuvio profile.",
-          "NSLocalNetworkUsageDescription": "Nuvio connects to media servers on your local network."
-        }
-      },
-      "version": "1.0.0",
-      "versionDate": "2026-11-16T06:50:50Z",
-      "size": 75485382,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Nuvio-Enhanced.rel-1.0.0.ipa"
     },
     {
       "name": "Ketamine",
