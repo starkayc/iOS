@@ -8,6 +8,73 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "Nuvio",
+      "bundleIdentifier": "com.nuvio.media",
+      "developerName": "NuvioMedia",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.nuvio.media.png",
+      "localizedDescription": "Official Nuvio Mobile Repository",
+      "subtitle": "",
+      "tintColor": "3c94fc",
+      "category": "entertainment",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Nuvio.rel-1.1.0.ipa",
+          "size": 93876117,
+          "version": "1.1.0",
+          "buildVersion": "172",
+          "date": "2026-12-31T11:31:20Z",
+          "minOSVersion": "16.1",
+          "localizedDescription": "Nuvio 1.1.0\n\nThank you to everyone who has contributed to the project, tested the betas, and supported us along the way.\n\nOn Android, choose Stable in Settings → About → Update channel for fewer updates and a more stable build. Choose Beta for frequent updates, with possible breaking changes. If you were already on a beta build, you stay on Beta until you switch.\n\nOn iOS, choose the stable or beta source in AltStore or SideStore.\n\nWhat's new\n\nEpisode calendar\n• See when new episodes air for shows you watch or have in your library. Switch between Agenda and Month views, with layouts for tablets and phones in landscape (@tapframe)\n• Calendar marks season premieres and hides shows marked On Hold or Dropped (@skoruppa)\n• Episode release alerts now follow the schedule in Calendar (@tapframe)\n• Continue Watching can show premieres of new series in your library, with shorter air dates on poster cards (@skoruppa, @Alr67)\n\nLibrary and tracking\n• Organize your Nuvio library by Watching, Plan to Watch, On Hold, Completed, or Dropped. Statuses update as you watch and sync across devices (@tapframe)\n• Filter by genre, year, and watched status. The library remembers the last list and content type you chose for each profile (@skoruppa)\n• Manage lists from the poster menu and see which titles you've saved with the optional In library badge (@tapframe, @skoruppa)\n• Track rewatches with Simkl PRO or VIP and pick up a rewatch from Continue Watching (@Judzim, @skoruppa)\n• Set the watched threshold for Simkl and MDBList. End credits markers take priority when available (@Judzim, @skoruppa)\n• Trakt now keeps a local copy of each profile's library, refreshes only changed lists, and has a Sync now button (@skoruppa)\n• Support for Stremio tracking add-ons, with a prompt before sharing your playback and library activity (@skoruppa)\n\nDownloads\n• Redesigned Downloads with transfer speeds, watched episode counts, and controls to pause or resume all downloads (@tapframe)\n• Download torrent streams for offline playback. Files from the same torrent queue up and download one at a time (@skoruppa)\n• Long-press a media server stream and choose Download file to save the original file from your server (@skoruppa)\n• Fixed retries on iOS and stopped incomplete downloads from showing as finished (@DAnaeto)\n\nPlex and Silo\n• Connect Plex Media Server or Silo to browse, search, and play your library on Android and iOS (@ysosrs123)\n• Choose a Plex Home user or Silo profile, resume playback, and sync watched status with your server (@ysosrs123)\n• Signing in to Jellyfin or Emby on one profile no longer signs you out of another (@skoruppa)\n\nBuilt-in Usenet\n• Add your own NNTP providers and Newznab indexers under Settings → Integrations → Usenet (@kernexshadow)\n• Choose how each indexer searches and labels results. Filter and sort by quality, size, and language (@kernexshadow)\n• Automatic Usenet fallback can try another release and keep your place if a stream fails (@kernexshadow)\n• Test providers and tune connection counts on Android (@kernexshadow)\n\nPlayer\n• Turn on Are you still watching? to pause after two to six auto-played episodes (@kvnshroom)\n• With Prefer Binge Group on, auto-play checks the current add-on first for the next episode. Source fallback now works between episodes too (@skoruppa)\n• Night Mode in ExoPlayer on Android makes dialogue and quiet sounds easier to hear at low volume (@kernexshadow)\n• Remember your player brightness between sessions. On iOS, Picture in Picture restores the screen's original brightness (@tapframe, @WhiteGiso)\n• Memory-only cache for torrent streaming (@skoruppa)\n• Play ClearKey streams from add-ons on Android and iOS (@WhiteGiso)\n• Better detection of opening and ending chapters. Next episode sources start loading before you skip to a post-credits scene (@skoruppa)\n• If a stream cuts out halfway through an episode, the player saves your place and leaves the episode unwatched (@kernexshadow, @DAnaeto)\n\nSubtitles…"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Nuvio connects to media servers on your local network."
+        }
+      },
+      "version": "1.1.0",
+      "versionDate": "2026-12-31T11:31:20Z",
+      "size": 93876117,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Nuvio.rel-1.1.0.ipa"
+    },
+    {
+      "name": "osu!",
+      "bundleIdentifier": "sh.ppy.osulazer",
+      "developerName": "ppy",
+      "iconURL": "https://starkayc.github.io/iOS/icons/sh.ppy.osulazer.png",
+      "localizedDescription": "rhythm is just a *click* away!",
+      "subtitle": "",
+      "tintColor": "3c94fc",
+      "category": "games",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1231.0-lazer.ipa",
+          "size": 269884865,
+          "version": "2026.1231.0-lazer",
+          "buildVersion": "2026.1231.0",
+          "date": "2026-12-31T10:33:33Z",
+          "minOSVersion": "15.0",
+          "localizedDescription": "Nothing major!\n\nFull Changelog: https://github.com/ppy/osu/compare/2026.1223.1-lazer...2026.1231.0-lazer"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "beta-reports-active",
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "We don't use Bluetooth.",
+          "NSCameraUsageDescription": "We don't use the camera.",
+          "NSMicrophoneUsageDescription": "We don't use the microphone."
+        }
+      },
+      "version": "2026.1231.0-lazer",
+      "versionDate": "2026-12-31T10:33:33Z",
+      "size": 269884865,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1231.0-lazer.ipa"
+    },
+    {
       "name": "Nuvio Enhanced",
       "bundleIdentifier": "com.nuvio.enhancedmedia",
       "developerName": "luqmanfadlli",
@@ -411,42 +478,6 @@
       "versionDate": "2026-12-24T22:45:37Z",
       "size": 55602180,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/RyukSign.rel-4.8.0.ipa"
-    },
-    {
-      "name": "osu!",
-      "bundleIdentifier": "sh.ppy.osulazer",
-      "developerName": "ppy",
-      "iconURL": "https://starkayc.github.io/iOS/icons/sh.ppy.osulazer.png",
-      "localizedDescription": "rhythm is just a *click* away!",
-      "subtitle": "",
-      "tintColor": "3c94fc",
-      "category": "games",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1223.1-lazer.ipa",
-          "size": 269844589,
-          "version": "2026.1223.1-lazer",
-          "buildVersion": "2026.1223.1",
-          "date": "2026-12-23T12:11:42Z",
-          "minOSVersion": "15.0",
-          "localizedDescription": "What's Changed\n• Move PlaylistsRoomFreestyleSelect to dedicated Playlists namespace by @diquoks in https://github.com/ppy/osu/pull/39190\n• Allow issuing duels from any screen by @LiquidPL in https://github.com/ppy/osu/pull/39204\n• Add ranked play tier progress bar by @LiquidPL in https://github.com/ppy/osu/pull/39134\n• Show multiplayer/playlists header inside title wedge on freestyle select screens by @diquoks in https://github.com/ppy/osu/pull/39214\n• Fix skin.ini not always reloading correctly after an external edit by @peppy in https://github.com/ppy/osu/pull/39217\n• Do not immediately disconnect from spectator server when API requests start failing by @bdach in https://github.com/ppy/osu/pull/39218\n• Fix imports failing due to lack of thread safety on global importers list by @bdach in https://github.com/ppy/osu/pull/39224\n• Fix \"disposed object\" errors on disconnecting from spectator server hubs by @bdach in https://github.com/ppy/osu/pull/39225\n• Rework user beatmap tag picker to match web by @LiquidPL in https://github.com/ppy/osu/pull/36989\n• Fix \"failed to calculate beatmap difficulty\" notifications when displaying empty beatmap in song select with flashlight active by @bdach in https://github.com/ppy/osu/pull/39231\n• Fix Target Practice failing to apply to some beatmaps due to indexing out of range by @bdach in https://github.com/ppy/osu/pull/39232\n• Remove cancel and clear button keywords from keybinding search by @Joehuu in https://github.com/ppy/osu/pull/39230\n• Exclude more noisy connectivity exceptions from logging to sentry by @bdach in https://github.com/ppy/osu/pull/39240\n• Add animation for conveying ranked queueing state by @LiquidPL in https://github.com/ppy/osu/pull/39024\n• Improve settings validation in ModUtils.InstantiateValidModsForRuleset() by @bdach in https://github.com/ppy/osu/pull/39241\n• Add medium value size to ProfileValueDisplay by @LiquidPL in https://github.com/ppy/osu/pull/39236\n• Add localisation support to online play screens' headers by @diquoks in https://github.com/ppy/osu/pull/39216\n• formdropdown - contentcontainer resize so it fits inside the border by @JanGolicnik in https://github.com/ppy/osu/pull/38707\n• Improve estimation of legacy maximum score on some maps via a closer-to-stable calculation of DifficultyPeppyStars by @bdach in https://github.com/ppy/osu/pull/39172\n• Introduce SettingsFilterableGroup to store inseparable settings by @diquoks in https://github.com/ppy/osu/pull/38114\n• Ensure buttons don't overlap when resized mid-footer content change by @LiquidPL in https://github.com/ppy/osu/pull/39125\n• Add overall statistics update panel for extended score statistics view by @bdach in https://github.com/ppy/osu/pull/39243\n• Add timing statistics panel for extended score statistics view by @bdach in https://github.com/ppy/osu/pull/39248\n• Add solo play card for new profile design by @LiquidPL in https://github.com/ppy/osu/pull/39252\n• Fix tooltip multiline spacing (and adjust design slightly) by @peppy in https://github.com/ppy/osu/pull/39254\n• Show awarded date on badge tooltips by @LiquidPL in https://github.com/ppy/osu/pull/39258\n• Pass entire user stats object to TierProgressBar by @LiquidPL in https://github.com/ppy/osu/pull/39265\n• Add web localisation support to various pluralisable strings across overlays by @diquoks in https://github.com/ppy/osu/pull/39256\n• Unify ranking tier colours by @LiquidPL in https://github.com/ppy/osu/pull/39246\n• Publish RoomID and RoomName for matchmaking rooms by @smoogipoo in https://github.com/ppy/osu/pull/39266\n• Add ruleset-specific statistics to extended score statistics view by @bdach in https://github.com/ppy/osu/pull/39255\n• Add support for online offset by @bdach in https://github.com/ppy/osu/pull/39259\n• Add health graph to extended score statistics view by @bdach in https://github.com/ppy/osu/pull/39269…"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [
-          "beta-reports-active",
-          "get-task-allow"
-        ],
-        "privacy": {
-          "NSBluetoothAlwaysUsageDescription": "We don't use Bluetooth.",
-          "NSCameraUsageDescription": "We don't use the camera.",
-          "NSMicrophoneUsageDescription": "We don't use the microphone."
-        }
-      },
-      "version": "2026.1223.1-lazer",
-      "versionDate": "2026-12-23T12:11:42Z",
-      "size": 269844589,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Osu.rel-2026.1223.1-lazer.ipa"
     },
     {
       "name": "RewindBox",
@@ -1114,37 +1145,6 @@
       "versionDate": "2026-11-24T14:07:46Z",
       "size": 39981676,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Debrify.pre-a8dfae2.ipa"
-    },
-    {
-      "name": "Nuvio",
-      "bundleIdentifier": "com.nuvio.media",
-      "developerName": "NuvioMedia",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.nuvio.media.png",
-      "localizedDescription": "Official Nuvio Mobile Repository",
-      "subtitle": "",
-      "tintColor": "3c94fc",
-      "category": "entertainment",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Nuvio.rel-1.0.1.ipa",
-          "size": 69936384,
-          "version": "1.0.1",
-          "buildVersion": "160",
-          "date": "2026-11-21T14:50:47Z",
-          "minOSVersion": "16.1",
-          "localizedDescription": "• c31c30e1 fix(player): ignore gesture insets for bottom controls on android @skoruppa\n• 4baf886e fix(ios): keep downloads out of iCloud and computer backups @claude\n• f81edc65 fix(debrid): match TorBox alternative-hash cache answers @WhiteGiso\n• 103c5e07 fix(trakt): prevent unbounded library refresh queue @enricopro"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "Nuvio connects to media servers on your local network."
-        }
-      },
-      "version": "1.0.1",
-      "versionDate": "2026-11-21T14:50:47Z",
-      "size": 69936384,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Nuvio.rel-1.0.1.ipa"
     },
     {
       "name": "Mangayomi",
