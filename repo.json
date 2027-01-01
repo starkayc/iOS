@@ -8,6 +8,39 @@
   "tintColor": "3c94fc",
   "apps": [
     {
+      "name": "ARMSX2",
+      "bundleIdentifier": "com.armsx2.ios",
+      "developerName": "ARMSX2",
+      "iconURL": "https://starkayc.github.io/iOS/icons/com.armsx2.ios.png",
+      "localizedDescription": "ARMSX2 - The Playstation 2 Emulator for ARM64 Platforms",
+      "subtitle": "",
+      "tintColor": "3c94fc",
+      "category": "utilities",
+      "versions": [
+        {
+          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/ARMSX2.rel-iOSv2.7.0.ipa",
+          "size": 57033854,
+          "version": "2.7.0",
+          "buildVersion": "270",
+          "date": "2027-01-01T08:50:08Z",
+          "minOSVersion": "17.4",
+          "localizedDescription": "Everything below is compared with 2.6.1.\n\nNew\n\nPS2 Mode. (@J1coding) A new button in the library opens the console's own menu, drawn from your BIOS: the startup, the Browser with your memory cards and saves in 3D, and System Configuration with every page of the app's settings. It also has a CD player, a DVD player and a pause menu in the same style. Nothing from the BIOS ships with the app, so you need your own.\n\nSettings overhaul. (@J1coding) Settings has a new list with search, shorter pages, and an info button that explains each emulation setting. A game's own settings no longer need a switch to turn them on, and only save what you changed. Settings that Android already had are here too, such as cropping, vertical stretch, the video aspect ratio and a custom internal resolution.\n\nLibrary folders and search. (@J1coding, @henyckma) You can put games in folders, move them into your own order and search the library. Favourites come first, also inside a folder. Games in subfolders are listed, games show their title instead of the file name, and an .m3u playlist counts as one game with several discs.\n\nMacro Studio. (@J1coding, @henyckma) The touch pad can have buttons for macros, rapid fire, fast forward, save states, screenshots and the overlay. Record a macro or put it together step by step.\n\nPressure-sensitive buttons. (@J1coding) Hold a controller button or the new P½ touch button to press the other buttons softly, for games that react to how hard you press. You can set the strength for all games or for one. Both start switched off.\n\nRetroAchievements, much further. (@J1coding) Challenges, progress and timers now show during a game. The achievement list is split by set and has filters, leaderboards can be browsed, and Game Info shows your progress. You can restart into Hardcore from the panel in a game.\n\nDiscord status. (@J1coding) Sign in under Settings > Games and Saves > Discord to show the game you are playing. The page also lists friends who have ARMSX2 open.\n\nCompress games to CHD. (@J1coding) The app can turn ISO, CSO, ZSO and GZ games into smaller CHD files, one at a time or all together. Every new file is checked before the app asks if the original may go.\n\nTexture pack browser. (@J1coding) Texture packs show as covers with a page for each pack, and can be uninstalled from there. Uninstalling a pack leaves textures you added yourself alone, except for packs installed before this version.\n\nContinue and back up. (@J1coding) A game that was cut off offers to continue from its auto-save. All memory cards and save states can be backed up to one file and restored. A save state can be opened from Files or shared with someone else.\n\nCheats and saves from the web. (@J1coding, @henyckma) Cheats and patches can be added one at a time from the database. PS2 saves can be imported from a file or found in the Apollo Save Database.\n\nMetalFX quality. (@J1coding) MetalFX now has three quality levels. The iPhone and iPad start at 85%, which gives the GPU less work than before. Choose 100% for the old picture.\n\nMore aspect ratios. (@J1coding) 21:9, 20:9, 19.5:9 and a custom ratio.\n\nSorani Kurdish. (@J1coding) The app is available in Sorani Kurdish, and many texts that were still in English are now translated in the other languages.\n\nControls and menus\n\nTouch pad that fits the screen. (@J1coding) The default pad is now sized for the device it is on, so an iPad no longer gets tiny buttons far from the edge. A layout you changed keeps its places.\n\nSkins. (@J1coding, @henyckma) Button skins have their own page with a picture of each. There is a new built-in skin, Pearl Frost. A skin can leave room for the screen, be partly see-through and bring its own pause button. Buttons that a full skin leaves out can be added.\n\nKeyboard and controllers. (@J1coding) A hardware keyboard works as a controller. Each kind of controller keeps its own button mapping, L2 and R2 can be mapped, and buttons can be mapped with the controller itself.…"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "ARMSX2 uses local network access for PS2 online play through DEV9 sockets.",
+          "NSMotionUsageDescription": "ARMSX2 uses device motion to control the emulated right analog stick when Gyroscope Camera is enabled.",
+          "NSPhotoLibraryAddUsageDescription": "ARMSX2 saves screenshots of your games to Photos."
+        }
+      },
+      "version": "2.7.0",
+      "versionDate": "2027-01-01T08:50:08Z",
+      "size": 57033854,
+      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/ARMSX2.rel-iOSv2.7.0.ipa"
+    },
+    {
       "name": "Apollo",
       "bundleIdentifier": "com.christianselig.Apollo",
       "developerName": "Apollo-Reborn",
@@ -1082,38 +1115,6 @@
       "versionDate": "2026-11-30T19:57:32Z",
       "size": 15039389,
       "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/Aidoku.rel-0.9.1.ipa"
-    },
-    {
-      "name": "ARMSX2",
-      "bundleIdentifier": "com.armsx2.ios",
-      "developerName": "ARMSX2",
-      "iconURL": "https://starkayc.github.io/iOS/icons/com.armsx2.ios.png",
-      "localizedDescription": "ARMSX2 - The Playstation 2 Emulator for ARM64 Platforms",
-      "subtitle": "",
-      "tintColor": "3c94fc",
-      "category": "utilities",
-      "versions": [
-        {
-          "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/ARMSX2.rel-iOSv2.6.1.ipa",
-          "size": 41420239,
-          "version": "2.6.1",
-          "buildVersion": "261",
-          "date": "2026-11-25T19:03:43Z",
-          "minOSVersion": "17.4",
-          "localizedDescription": "Everything below is compared with 2.6.0.\n\nNew\n\nReport a Problem. (@J1coding: #1032) Settings has a new Diagnostics page and the pause menu has a Report a Problem row. They bundle recent logs, settings, crash files, a photo and the paused frame into one report, with sensitive details redacted. After a crash, a freeze or a failed start, the next launch asks once whether you want to send one.\n\nAutomatic Performance Tuning. (@bmdhacks) A new switch in the emulator settings tries lower resolution, blending accuracy and other options on its own when a game runs slow. It keeps what helps and tells you on screen. It can also lower the emulated CPU clock when the device can't keep up. It is off by default.\n\nRebuilt pad layout editor. (@J1coding: #1065) The old editor is gone, and every entry point now opens the new one: Settings > Virtual Pad > Edit Layout, the pause menu, Per-Game Settings > Pad and the library's game menu. It works with a controller and VoiceOver. You can move, resize and fade pad pieces from 10 percent to full opacity, including the whole D-pad or face button cluster as one piece.\n\nFloating sticks and L3/R3 in layouts. (@J1coding: #1065) Each stick can float or stay put, overriding the global Dynamic Thumbsticks setting, and can have its own touch zone. L3 and R3 buttons can be shown, placed and sized like Select and Start. They start hidden, so your existing layouts play as before.\n\niPhone Duo support. (@J1coding) The pause card and in-game panels now lay themselves out around the hinge and fold. Folding or unfolding with the pause card open keeps the item your controller had selected instead of jumping back to Resume. The on-screen pad is refit to the shorter portrait screens, OrbitKeys sizes its keys by window size so the inner screen no longer gets phone-sized keys, and the library, pad editor and menus no longer flip between portrait and landscape when the on-screen keyboard shrinks the window.\n\nControls and menus\n\nHeld keys keep moving. (@J1coding: #1060) Holding an arrow key on a keyboard now keeps moving through menus the way a held D-pad does. In the Use Controller Navigation? alert, Return and space press the highlighted button.\n\nHaptic Feedback follows the setting. (@J1coding: #907, #1040, #1053) Turning it off in the middle of a game now stops the phone rumble at the next rumble change, instead of at the next game. The switch now also covers the iPhone game rumble, which ignored it before.\n\nHidden pad stays hidden. (@J1coding: #1002) A virtual pad you hid stays hidden after you open and close the menu.\n\nSpeed shortcut keeps its place. (@J1coding: #909, #1002) After a trip to the menu, the speed shortcut keeps stepping from the speed the game is really running at.\n\nGame Library fixes. (@J1coding: #1002) Renamed games stay in their sorted place when you favorite or unfavorite them. A long press on a card no longer sometimes boots the game after a rotation. The library also decides portrait or landscape in one place, so card settings, layout and the launch animation agree.\n\nRight-to-left and VoiceOver. (@J1coding) In languages such as Arabic, the controller focus ring is no longer drawn mirrored away from the control it belongs to. There are also small VoiceOver and layout fixes on every device.\n\nVersion opens About. (@J1coding: #1002) The Version row in the Settings list now opens the About page, the same way Licenses and Help open their pages.\n\nSpeed\n\nNew VU1 compiler, on by default. (@bmdhacks) A new whole-program compiler for the PS2's vector unit 1 now runs on top of the existing one. It builds its code on a background thread and falls back to the old compiler when it has to. Compiled code is saved per game and kept in memory, so slow storage no longer stalls save state loads or quitting, and games that move their routines around in memory no longer make it compile the same routine over and over. Turning the compiler off clears the code it saved.…"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {
-          "NSLocalNetworkUsageDescription": "ARMSX2 uses local network access for PS2 online play through DEV9 sockets.",
-          "NSMotionUsageDescription": "ARMSX2 uses device motion to control the emulated right analog stick when Gyroscope Camera is enabled."
-        }
-      },
-      "version": "2.6.1",
-      "versionDate": "2026-11-25T19:03:43Z",
-      "size": 41420239,
-      "downloadURL": "https://github.com/starkayc/iOS/releases/download/ipa-assets/ARMSX2.rel-iOSv2.6.1.ipa"
     },
     {
       "name": "Debrify",

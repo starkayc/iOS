@@ -17,7 +17,7 @@
   },
   "ARMSX2": {
     "release_type": "stable",
-    "version": "iOSv2.6.1"
+    "version": "iOSv2.7.0"
   },
   "BCD": {
     "release_type": "any",
