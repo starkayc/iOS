@@ -13,7 +13,7 @@
   },
   "Apollo Reborn": {
     "release_type": "stable",
-    "version": "1.15.11_4.3.0"
+    "version": "1.15.11_4.3.1"
   },
   "ARMSX2": {
     "release_type": "stable",
@@ -53,7 +53,7 @@
   },
   "Get More Ram": {
     "release_type": "prerelease",
-    "commit": "f9f483b"
+    "commit": "597c808"
   },
   "Husk": {
     "release_type": "stable",
@@ -61,7 +61,7 @@
   },
   "iRAM Plus": {
     "release_type": "stable",
-    "version": "1.3.2"
+    "version": "1.3.3"
   },
   "iTorrent": {
     "release_type": "stable",
